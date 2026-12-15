@@ -2,6 +2,9 @@
 // Общее подключение к базе. Секреты — вне веб-корня.
 declare(strict_types=1);
 
+// Версия текста согласия /soglasie/. Меняется вместе с текстом документа.
+const TN_CONSENT_VERSION = '2026-12-15';
+
 function tn_config(): array {
     $path = '/opt/terranova-config/config.php';
     if (!is_file($path)) {

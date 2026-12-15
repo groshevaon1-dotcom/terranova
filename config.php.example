@@ -1,0 +1,48 @@
+<?php
+// =====================================================================
+// Образец config.php для terranov.ru. НАСТОЯЩИЙ файл лежит на сервере
+// в /opt/terranova-config/config.php (вне веб-корня) и в git не попадает.
+// Здесь только заглушки. Реальные ключи сюда не вписывать.
+// =====================================================================
+return [
+    // --- База (уже есть на сервере) ---
+    'db_host' => 'localhost',
+    'db_name' => 'terranova',
+    'db_user' => 'terranova',
+    'db_pass' => 'CHANGE_ME',
+
+    // --- Уведомления в Telegram без персональных данных (уже есть) ---
+    'telegram_token'   => '',
+    'telegram_chat_id' => '',
+
+    // --- Админка (уже есть): только хеш пароля ---
+    'admin_hash' => '$2y$10$CHANGE_ME',
+
+    // --- НОВОЕ: гайды ---
+    'site_url'             => 'https://terranov.ru',
+    'guides_dir'           => '/opt/terranova-guides',   // PDF-файлы, вне веб-корня
+    'download_ttl_days'    => 7,
+    'download_max'         => 5,
+    'guides_contact_email' => 'guides@terranov.ru',      // [ЗАПОЛНИТЬ] куда писать о возврате и ссылках
+    'allow_example_guides' => false,                     // true только на тестовом магазине
+
+    // --- НОВОЕ: ЮKassa (Интеграция → Ключи API в личном кабинете) ---
+    'yookassa' => [
+        'shop_id'         => '',          // [ЗАПОЛНИТЬ] сначала тестовый магазин
+        'secret_key'      => '',          // [ЗАПОЛНИТЬ] test_... или live_...
+        'payment_subject' => 'service',   // признак предмета расчета в чеке, согласовать с бухгалтером
+    ],
+
+    // --- НОВОЕ: SMTP для служебных писем (почта домена на Beget) ---
+    'smtp' => [
+        'host'       => 'smtp.beget.com',
+        'port'       => 465,
+        'encryption' => 'ssl',            // ssl для 465, starttls для 587
+        'user'       => 'noreply@terranov.ru',  // [ЗАПОЛНИТЬ] ящик, созданный в панели Beget
+        'pass'       => '',                     // [ЗАПОЛНИТЬ]
+        'from'       => 'noreply@terranov.ru',
+        'from_name'  => 'Terra Nova · Ольга Грошева',
+        'reply_to'   => 'guides@terranov.ru',   // [ЗАПОЛНИТЬ] живой ящик для ответов
+        'timeout'    => 15,
+    ],
+];

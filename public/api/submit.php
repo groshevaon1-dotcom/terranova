@@ -83,10 +83,10 @@ try {
         'INSERT INTO consents (person_id, purpose, given, doc_version, page_url, given_at)
          VALUES (?,?,?,?,?,NOW())'
     );
-    $st->execute([$personId, 'processing', 1, '2026-09', '/#zayavka']);
+    $st->execute([$personId, 'processing', 1, TN_CONSENT_VERSION, '/#zayavka']);
 
     // Согласие на рассылку — по галочке
-    $st->execute([$personId, 'marketing', $consent_mail ? 1 : 0, '2026-09', '/#zayavka']);
+    $st->execute([$personId, 'marketing', $consent_mail ? 1 : 0, TN_CONSENT_VERSION, '/#zayavka']);
 
     $db->commit();
 
