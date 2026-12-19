@@ -210,7 +210,7 @@ header('Content-Type: text/html; charset=utf-8');
 }
 .mat-bundle-grid{
   display:grid;
-  grid-template-columns:1.15fr .85fr;
+  grid-template-columns:1.12fr .88fr;
   gap:24px;
   align-items:stretch;
 }
@@ -273,13 +273,13 @@ header('Content-Type: text/html; charset=utf-8');
   margin:0 0 24px;
   padding:0;
   display:grid;
-  gap:8px;
+  gap:10px;
 }
 .mat-checklist li{
   position:relative;
   padding-left:20px;
   font-size:14.5px;
-  line-height:1.45;
+  line-height:1.5;
   color:var(--text);
 }
 .mat-checklist li::before{
@@ -320,7 +320,7 @@ header('Content-Type: text/html; charset=utf-8');
   text-decoration:line-through;
 }
 
-/* ===== Темная витрина категорий (в духе референса) ===== */
+/* ===== Темная витрина категорий (в духе референса с реальными превью) ===== */
 .mat-catalog{
   background:var(--forest);
   background-image:
@@ -365,13 +365,16 @@ header('Content-Type: text/html; charset=utf-8');
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:12px;
+  padding:8px;
 }
-.mat-doc-preview svg{
+.mat-doc-preview img{
   width:100%;
   height:auto;
-  display:block;
-  filter:drop-shadow(0 16px 28px rgba(7,18,12,.38));
+  border-radius:4px;
+  background:#FBFAF6;
+  padding:6px;
+  transform:rotate(-1.2deg);
+  box-shadow:0 18px 36px rgba(7,18,12,.45);
 }
 .mat-scheme-info h3{
   color:var(--text-inv);
@@ -382,33 +385,34 @@ header('Content-Type: text/html; charset=utf-8');
 .mat-scheme-info__sub{
   color:#D9A773;
   font-size:15px;
-  margin:0 0 16px;
+  margin:0 0 14px;
 }
 .mat-scheme-info p{
-  color:rgba(244,243,238,.86);
+  color:rgba(244,243,238,.88);
   font-size:15.5px;
-  line-height:1.6;
+  line-height:1.58;
 }
-.mat-scheme-list{
+.mat-dark-list{
   list-style:none;
-  margin:16px 0 24px;
+  margin:14px 0 22px;
   padding:0;
   display:grid;
   gap:8px;
 }
-.mat-scheme-list li{
+.mat-dark-list li{
   position:relative;
-  padding-left:18px;
-  font-size:14.5px;
-  color:rgba(244,243,238,.88);
+  padding-left:16px;
+  font-size:14px;
+  line-height:1.48;
+  color:rgba(244,243,238,.84);
 }
-.mat-scheme-list li::before{
+.mat-dark-list li::before{
   content:"";
   position:absolute;
   left:0;
-  top:9px;
-  width:6px;
-  height:6px;
+  top:8px;
+  width:5px;
+  height:5px;
   border-radius:50%;
   background:#D9A773;
 }
@@ -428,7 +432,7 @@ header('Content-Type: text/html; charset=utf-8');
   color:var(--text-inv);
 }
 
-/* Пособия 2x2 */
+/* Пособия 2x2 с реальными превью страниц */
 .mat-manuals-grid{
   display:grid;
   grid-template-columns:repeat(2, 1fr);
@@ -440,23 +444,37 @@ header('Content-Type: text/html; charset=utf-8');
   background:rgba(251,250,246,.06);
   border:1px solid rgba(207,224,198,.18);
   border-radius:var(--radius-md);
-  padding:24px;
+  padding:26px;
 }
 .mat-manual-card__head{
   display:grid;
-  grid-template-columns:136px 1fr;
-  gap:20px;
+  grid-template-columns:156px 1fr;
+  gap:22px;
   align-items:start;
-  margin-bottom:18px;
+  margin-bottom:14px;
 }
-.mat-manual-card__cover{
-  width:136px;
+.mat-sheet{
+  position:relative;
+  padding:4px 8px 6px 2px;
 }
-.mat-manual-card__cover svg{
+.mat-sheet::before{
+  content:"";
+  position:absolute;
+  inset:0 2px 10px 10px;
+  border:1px solid rgba(244,243,238,.3);
+  border-radius:3px;
+  transform:rotate(3deg);
+  pointer-events:none;
+}
+.mat-sheet img{
+  position:relative;
   width:100%;
   height:auto;
-  display:block;
-  filter:drop-shadow(0 12px 20px rgba(7,18,12,.36));
+  border-radius:3px;
+  background:#FBFAF6;
+  padding:3px;
+  transform:rotate(-1.8deg);
+  box-shadow:0 14px 26px rgba(7,18,12,.42);
 }
 .mat-manual-card__meta{
   font-size:13px;
@@ -472,8 +490,8 @@ header('Content-Type: text/html; charset=utf-8');
 }
 .mat-manual-card__desc{
   font-size:14.5px;
-  line-height:1.55;
-  color:rgba(244,243,238,.82);
+  line-height:1.52;
+  color:rgba(244,243,238,.88);
   margin:0;
 }
 .mat-manual-card__foot{
@@ -487,7 +505,7 @@ header('Content-Type: text/html; charset=utf-8');
   flex-wrap:wrap;
 }
 
-/* Рабочие инструменты (3) */
+/* Рабочие инструменты (3) с реальными превью */
 .mat-tools-grid{
   display:grid;
   grid-template-columns:repeat(3, 1fr);
@@ -495,7 +513,7 @@ header('Content-Type: text/html; charset=utf-8');
 }
 .mat-tool-card{
   display:grid;
-  grid-template-columns:76px 1fr;
+  grid-template-columns:92px 1fr;
   gap:16px;
   align-items:start;
   background:rgba(251,250,246,.05);
@@ -503,11 +521,14 @@ header('Content-Type: text/html; charset=utf-8');
   border-radius:14px;
   padding:18px;
 }
-.mat-tool-card__icon svg{
-  width:76px;
+.mat-tool-card__thumb img{
+  width:92px;
   height:auto;
-  display:block;
-  filter:drop-shadow(0 8px 14px rgba(7,18,12,.35));
+  border-radius:3px;
+  background:#FBFAF6;
+  padding:2px;
+  transform:rotate(-1.5deg);
+  box-shadow:0 10px 18px rgba(7,18,12,.38);
 }
 .mat-tool-card h3{
   color:var(--text-inv);
@@ -518,8 +539,13 @@ header('Content-Type: text/html; charset=utf-8');
 .mat-tool-card p{
   font-size:13.5px;
   line-height:1.5;
-  color:rgba(244,243,238,.78);
+  color:rgba(244,243,238,.8);
   margin:0 0 10px;
+}
+.mat-tool-card__note{
+  font-size:12.5px;
+  color:#D9A773;
+  margin:0 0 8px;
 }
 .mat-tool-card__link{
   display:inline-block;
@@ -748,8 +774,9 @@ header('Content-Type: text/html; charset=utf-8');
   .mat-routes__grid{ grid-template-columns:1fr; }
   .mat-bundle{ padding:22px; }
   .mat-scheme-card{ padding:20px; }
+  .mat-manual-card{ padding:20px; }
   .mat-manual-card__head{ grid-template-columns:1fr; }
-  .mat-manual-card__cover{ width:148px; }
+  .mat-sheet{ width:170px; }
   .mat-buy-card{ padding:22px; }
   .mat-info-card{ padding:22px; }
 }
@@ -937,77 +964,14 @@ header('Content-Type: text/html; charset=utf-8');
     <?php if ($scheme): ?>
     <div class="mat-cat-label" id="scheme">Схема (1)</div>
     <article class="mat-scheme-card">
-      <div class="mat-doc-preview" aria-hidden="true">
-        <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
-          <g transform="rotate(-1.8 230 150)">
-            <rect x="14" y="14" width="432" height="272" rx="6" fill="#F8F6F0" stroke="#D2D6C9" stroke-width="1.5"/>
-            <rect x="26" y="24" width="408" height="22" rx="3" fill="#EEF2EA"/>
-            <rect x="34" y="31" width="128" height="7" rx="2" fill="#1E3D2B"/>
-            <rect x="366" y="31" width="58" height="7" rx="2" fill="#B2622D" opacity=".8"/>
-            <!-- 12 блоков схемы -->
-            <rect x="28" y="56" width="92" height="64" rx="4" fill="#FFFFFF" stroke="#D2D6C9"/>
-            <rect x="34" y="63" width="48" height="6" rx="2" fill="#1E3D2B"/>
-            <rect x="34" y="74" width="76" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="34" y="83" width="68" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="34" y="96" width="34" height="12" rx="2" fill="#CFE0C6"/>
-            <rect x="74" y="96" width="36" height="12" rx="2" fill="#F2E2D0"/>
-
-            <rect x="132" y="56" width="92" height="64" rx="4" fill="#FFFFFF" stroke="#D2D6C9"/>
-            <rect x="138" y="63" width="54" height="6" rx="2" fill="#2C6382"/>
-            <rect x="138" y="75" width="76" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="138" y="84" width="62" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="138" y="96" width="78" height="12" rx="2" fill="#DDE7EC"/>
-
-            <rect x="236" y="56" width="92" height="64" rx="4" fill="#FFFFFF" stroke="#D2D6C9"/>
-            <rect x="242" y="63" width="56" height="6" rx="2" fill="#B2622D"/>
-            <rect x="242" y="75" width="78" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="242" y="84" width="66" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="242" y="96" width="78" height="12" rx="2" fill="#F2E2D0"/>
-
-            <rect x="340" y="56" width="92" height="64" rx="4" fill="#FFFFFF" stroke="#D2D6C9"/>
-            <rect x="346" y="63" width="50" height="6" rx="2" fill="#2C5439"/>
-            <rect x="346" y="75" width="76" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="346" y="84" width="70" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="346" y="96" width="78" height="12" rx="2" fill="#CFE0C6"/>
-
-            <!-- Второй ряд -->
-            <rect x="28" y="132" width="130" height="66" rx="4" fill="#FFFFFF" stroke="#D2D6C9"/>
-            <rect x="36" y="140" width="64" height="6" rx="2" fill="#1E3D2B"/>
-            <rect x="36" y="152" width="110" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="36" y="162" width="98" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="36" y="174" width="52" height="12" rx="2" fill="#CFE0C6"/>
-            <rect x="96" y="174" width="52" height="12" rx="2" fill="#DDE7EC"/>
-
-            <rect x="168" y="132" width="124" height="66" rx="4" fill="#FFFFFF" stroke="#D2D6C9"/>
-            <rect x="176" y="140" width="68" height="6" rx="2" fill="#2C6382"/>
-            <rect x="176" y="152" width="104" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="176" y="162" width="92" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="176" y="174" width="106" height="12" rx="2" fill="#DDE7EC"/>
-
-            <rect x="302" y="132" width="130" height="66" rx="4" fill="#FFFFFF" stroke="#D2D6C9"/>
-            <rect x="310" y="140" width="62" height="6" rx="2" fill="#B2622D"/>
-            <rect x="310" y="152" width="110" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="310" y="162" width="96" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="310" y="174" width="112" height="12" rx="2" fill="#F2E2D0"/>
-
-            <!-- Нижний ряд + штамп Terra Nova -->
-            <rect x="28" y="210" width="290" height="60" rx="4" fill="#FFFFFF" stroke="#D2D6C9"/>
-            <rect x="36" y="218" width="92" height="6" rx="2" fill="#1E3D2B"/>
-            <rect x="36" y="230" width="268" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="36" y="240" width="234" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="36" y="250" width="110" height="10" rx="2" fill="#CFE0C6"/>
-
-            <rect x="328" y="210" width="104" height="60" rx="4" fill="#1E3D2B"/>
-            <rect x="340" y="226" width="80" height="7" rx="2" fill="#F4F3EE"/>
-            <rect x="340" y="240" width="54" height="5" rx="1.5" fill="#D9A773"/>
-          </g>
-        </svg>
+      <div class="mat-doc-preview">
+        <img src="/assets/materials/scheme.webp" width="1100" height="805" loading="lazy" alt="Полная схема работы с землей — 12 блоков стратегий на одном листе">
       </div>
       <div class="mat-scheme-info">
         <h3><?= tn_h((string)$scheme['title']) ?></h3>
         <p class="mat-scheme-info__sub">Все стратегии на одном большом листе, 12 блоков, формат PDF</p>
         <p><?= tn_h((string)$scheme['description']) ?></p>
-        <ul class="mat-scheme-list">
+        <ul class="mat-dark-list">
           <?php foreach ((array)($scheme['inside'] ?? []) as $line): ?>
           <li><?= tn_h((string)$line) ?></li>
           <?php endforeach; ?>
@@ -1026,28 +990,24 @@ header('Content-Type: text/html; charset=utf-8');
       <?php
       $manualOrder = [
         'pocket-navigator' => [
-          'meta' => '39 страниц, PDF',
-          'accent' => '#2C5439',
-          'tint' => '#CFE0C6',
-          'layout' => 'cols',
+          'meta' => '39 страниц, 150+ ответов, PDF',
+          'img'  => '/assets/materials/navigator.webp',
+          'alt'  => 'Превью страницы пособия «Карманный навигатор по земле»',
         ],
         'refusals-guide' => [
-          'meta' => '30 страниц, шаблоны документов, PDF',
-          'accent' => '#B2622D',
-          'tint' => '#F2E2D0',
-          'layout' => 'flow',
+          'meta' => '30 страниц, 4 шаблона документов, PDF',
+          'img'  => '/assets/materials/otkazy.webp',
+          'alt'  => 'Превью страницы пособия «Работа с отказами»',
         ],
         'bankruptcy-auctions' => [
-          'meta' => '26 страниц, PDF',
-          'accent' => '#2C6382',
-          'tint' => '#DDE7EC',
-          'layout' => 'grid',
+          'meta' => '26 страниц (2 PDF: 21 и 5 стр.), ZIP-архив',
+          'img'  => '/assets/materials/bankruptcy.webp',
+          'alt'  => 'Превью страницы пособия «Банкротные торги и проверка рисков»',
         ],
         'auction-psychology' => [
-          'meta' => 'PDF 17+1 стр. и XLSX на 3 вкладки (ZIP-архив)',
-          'accent' => '#1E3D2B',
-          'tint' => '#CFE0C6',
-          'layout' => 'table',
+          'meta' => 'PDF 17+1 стр. и XLSX на 3 вкладки, ZIP-архив',
+          'img'  => '/assets/materials/psychology.webp',
+          'alt'  => 'Превью страницы пособия «Психология торгов»',
         ],
       ];
       foreach ($manualOrder as $mCode => $mCfg):
@@ -1056,48 +1016,8 @@ header('Content-Type: text/html; charset=utf-8');
       ?>
       <article class="mat-manual-card">
         <div class="mat-manual-card__head">
-          <div class="mat-manual-card__cover" aria-hidden="true">
-            <svg viewBox="0 0 150 198" xmlns="http://www.w3.org/2000/svg">
-              <!-- Контур второго листа сзади -->
-              <rect x="20" y="6" width="122" height="172" rx="4" fill="none" stroke="rgba(244,243,238,.28)" stroke-width="1.2" transform="rotate(3 80 92)"/>
-              <!-- Основной лист бумаги -->
-              <g transform="rotate(-2 72 100)">
-                <rect x="8" y="14" width="124" height="172" rx="4" fill="#FBFAF6" stroke="#D2D6C9" stroke-width="1.2"/>
-                <rect x="18" y="26" width="66" height="6" rx="2" fill="<?= $mCfg['accent'] ?>"/>
-                <rect x="18" y="36" width="96" height="3.5" rx="1.5" fill="#B2B9AE"/>
-                <?php if ($mCfg['layout'] === 'cols'): ?>
-                  <rect x="18" y="48" width="48" height="34" rx="3" fill="<?= $mCfg['tint'] ?>"/>
-                  <rect x="72" y="48" width="48" height="34" rx="3" fill="#EEF2EA"/>
-                  <rect x="18" y="90" width="48" height="38" rx="3" fill="#EEF2EA"/>
-                  <rect x="72" y="90" width="48" height="38" rx="3" fill="<?= $mCfg['tint'] ?>"/>
-                  <rect x="18" y="136" width="102" height="36" rx="3" fill="#F4F3EE" stroke="#D2D6C9"/>
-                <?php elseif ($mCfg['layout'] === 'flow'): ?>
-                  <rect x="18" y="48" width="102" height="22" rx="3" fill="<?= $mCfg['tint'] ?>"/>
-                  <rect x="38" y="80" width="62" height="18" rx="9" fill="#1E3D2B"/>
-                  <line x1="69" y1="98" x2="69" y2="110" stroke="#B2622D" stroke-width="2"/>
-                  <rect x="28" y="110" width="82" height="20" rx="3" fill="#F2E2D0" stroke="#B2622D"/>
-                  <line x1="69" y1="130" x2="69" y2="142" stroke="#B2622D" stroke-width="2"/>
-                  <rect x="18" y="142" width="102" height="28" rx="3" fill="#EEF2EA"/>
-                <?php elseif ($mCfg['layout'] === 'grid'): ?>
-                  <rect x="18" y="48" width="30" height="26" rx="3" fill="<?= $mCfg['tint'] ?>"/>
-                  <rect x="54" y="48" width="30" height="26" rx="3" fill="<?= $mCfg['tint'] ?>"/>
-                  <rect x="90" y="48" width="30" height="26" rx="3" fill="<?= $mCfg['tint'] ?>"/>
-                  <rect x="18" y="84" width="102" height="10" rx="2" fill="#E6ECEF"/>
-                  <rect x="18" y="100" width="102" height="10" rx="2" fill="#F4F3EE"/>
-                  <rect x="18" y="116" width="102" height="10" rx="2" fill="#E6ECEF"/>
-                  <rect x="18" y="132" width="102" height="10" rx="2" fill="#F4F3EE"/>
-                  <rect x="18" y="148" width="76" height="18" rx="3" fill="#2C6382" opacity=".2"/>
-                <?php else: ?>
-                  <rect x="18" y="48" width="102" height="26" rx="3" fill="#1E3D2B"/>
-                  <rect x="24" y="56" width="54" height="4" rx="1.5" fill="#F4F3EE"/>
-                  <rect x="24" y="63" width="36" height="3.5" rx="1.5" fill="#D9A773"/>
-                  <rect x="18" y="82" width="102" height="14" rx="2" fill="<?= $mCfg['tint'] ?>"/>
-                  <rect x="18" y="102" width="102" height="14" rx="2" fill="#F4F3EE"/>
-                  <rect x="18" y="122" width="102" height="14" rx="2" fill="<?= $mCfg['tint'] ?>"/>
-                  <rect x="18" y="144" width="102" height="26" rx="3" fill="#F2E2D0"/>
-                <?php endif; ?>
-              </g>
-            </svg>
+          <div class="mat-sheet">
+            <img src="<?= tn_h($mCfg['img']) ?>" width="560" height="792" loading="lazy" alt="<?= tn_h($mCfg['alt']) ?>">
           </div>
           <div>
             <p class="mat-manual-card__meta"><?= tn_h($mCfg['meta']) ?></p>
@@ -1105,6 +1025,11 @@ header('Content-Type: text/html; charset=utf-8');
             <p class="mat-manual-card__desc"><?= tn_h((string)$m['description']) ?></p>
           </div>
         </div>
+        <ul class="mat-dark-list">
+          <?php foreach ((array)($m['inside'] ?? []) as $line): ?>
+          <li><?= tn_h((string)$line) ?></li>
+          <?php endforeach; ?>
+        </ul>
         <div class="mat-manual-card__foot">
           <span class="mat-price-light"><?= tn_h(tn_rub((int)$m['price_rub'])) ?></span>
           <button class="btn btn--primary btn--sm" type="button" data-buy="<?= tn_h($mCode) ?>">Купить за <?= tn_h(tn_rub((int)$m['price_rub'])) ?></button>
@@ -1117,63 +1042,38 @@ header('Content-Type: text/html; charset=utf-8');
     <div class="mat-cat-label" id="tools">Рабочие инструменты (3)</div>
     <div class="mat-tools-grid">
       <article class="mat-tool-card">
-        <div class="mat-tool-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 80 104" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="68" height="92" rx="4" fill="#FBFAF6" stroke="#D2D6C9" stroke-width="1.2" transform="rotate(-2 40 52)"/>
-            <rect x="15" y="18" width="42" height="5" rx="1.5" fill="#1E3D2B"/>
-            <rect x="15" y="30" width="50" height="4" rx="1.5" fill="#B2B9AE"/>
-            <rect x="15" y="39" width="44" height="4" rx="1.5" fill="#B2B9AE"/>
-            <rect x="15" y="50" width="50" height="14" rx="2" fill="#CFE0C6"/>
-            <rect x="15" y="70" width="50" height="14" rx="2" fill="#F2E2D0"/>
-          </svg>
+        <div class="mat-tool-card__thumb">
+          <img src="/assets/materials/shpar.webp" width="360" height="509" loading="lazy" alt="Шпаргалка по психологии торгов (PDF)">
         </div>
         <div>
           <h3>Шпаргалка по психологии торгов</h3>
-          <p>Одностраничная памятка PDF перед заходом на аукцион. Входит в набор «Психология торгов» за 1 500 ₽ и в полный комплект.</p>
-          <button class="mat-tool-card__link" type="button" data-buy="auction-psychology">Выбрать набор за 1 500 ₽</button>
+          <p>Одностраничный лист PDF для рабочего стола на время аукциона. Помогает вовремя сделать паузу и остановиться ровно на заранее посчитанном лимите.</p>
+          <p class="mat-tool-card__note">Входит в набор «Психология торгов» за 1&nbsp;500&nbsp;₽ и в полный комплект</p>
+          <button class="mat-tool-card__link" type="button" data-buy="auction-psychology">Выбрать набор за 1&nbsp;500&nbsp;₽</button>
         </div>
       </article>
 
       <article class="mat-tool-card">
-        <div class="mat-tool-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 80 104" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="68" height="92" rx="4" fill="#FBFAF6" stroke="#D2D6C9" stroke-width="1.2" transform="rotate(1.5 40 52)"/>
-            <rect x="15" y="18" width="44" height="5" rx="1.5" fill="#2C6382"/>
-            <rect x="15" y="32" width="8" height="8" rx="1.5" fill="#2C5439"/>
-            <rect x="28" y="34" width="36" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="15" y="48" width="8" height="8" rx="1.5" fill="#2C5439"/>
-            <rect x="28" y="50" width="32" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="15" y="64" width="8" height="8" rx="1.5" fill="#2C5439"/>
-            <rect x="28" y="66" width="36" height="4" rx="1.5" fill="#9DA79A"/>
-            <rect x="15" y="80" width="8" height="8" rx="1.5" fill="#B2622D"/>
-            <rect x="28" y="82" width="28" height="4" rx="1.5" fill="#9DA79A"/>
-          </svg>
+        <div class="mat-tool-card__thumb">
+          <img src="/assets/materials/checklist.webp" width="360" height="509" loading="lazy" alt="Список проверки участка (PDF)">
         </div>
         <div>
           <h3>Список проверки участка</h3>
-          <p>Последовательный список пунктов PDF для проверки участка до задатка. Идет бонусом в полном комплекте «Вся система Terra Nova».</p>
+          <p>Одностраничный список PDF для осмотра и проверки земли по 5 блокам: юридическое, градостроительство, физическое состояние, коммуникации, финансы и торги.</p>
+          <p class="mat-tool-card__note">Идет бонусом в обоих комплектах</p>
           <button class="mat-tool-card__link" type="button" data-buy="full-system">Выбрать полный комплект</button>
         </div>
       </article>
 
       <article class="mat-tool-card">
-        <div class="mat-tool-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 80 104" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="68" height="92" rx="4" fill="#FBFAF6" stroke="#D2D6C9" stroke-width="1.2" transform="rotate(-1.5 40 52)"/>
-            <rect x="14" y="16" width="52" height="12" rx="2" fill="#B2622D"/>
-            <rect x="14" y="34" width="24" height="10" rx="1.5" fill="#DDE7EC"/>
-            <rect x="42" y="34" width="24" height="10" rx="1.5" fill="#EEF2EA"/>
-            <rect x="14" y="48" width="24" height="10" rx="1.5" fill="#F4F3EE"/>
-            <rect x="42" y="48" width="24" height="10" rx="1.5" fill="#CFE0C6"/>
-            <rect x="14" y="62" width="24" height="10" rx="1.5" fill="#DDE7EC"/>
-            <rect x="42" y="62" width="24" height="10" rx="1.5" fill="#EEF2EA"/>
-            <rect x="14" y="76" width="52" height="12" rx="2" fill="#1E3D2B"/>
-          </svg>
+        <div class="mat-tool-card__thumb">
+          <img src="/assets/materials/calc.webp" width="360" height="339" loading="lazy" alt="Калькулятор предельной цены на торгах (XLSX)">
         </div>
         <div>
           <h3>Калькулятор предельной цены</h3>
-          <p>Таблица XLSX на 3 вкладки с формулами для расчета потолка ставки на торгах. Входит в набор «Психология торгов» за 1 500 ₽ и в полный комплект.</p>
-          <button class="mat-tool-card__link" type="button" data-buy="auction-psychology">Выбрать набор за 1 500 ₽</button>
+          <p>Готовая таблица XLSX на 3 вкладки: заполняете выделенные ячейки и сразу видите свой финансовый потолок по сделке с учетом всех скрытых расходов после покупки.</p>
+          <p class="mat-tool-card__note">Входит в набор «Психология торгов» за 1&nbsp;500&nbsp;₽ и в полный комплект</p>
+          <button class="mat-tool-card__link" type="button" data-buy="auction-psychology">Выбрать набор за 1&nbsp;500&nbsp;₽</button>
         </div>
       </article>
     </div>
