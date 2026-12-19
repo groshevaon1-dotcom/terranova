@@ -711,17 +711,35 @@ a:hover{ color:var(--forest); }
   background:#F4EAE1; border:1px solid #E2C4A8;
   display:flex; flex-direction:column; gap:8px; align-items:flex-start;
 }
-.free-inline__tag{
+.free-inline__tag,
+.card .free-inline__tag{
   font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
   color:#8C5225; margin:0;
 }
-.free-inline__text{ margin:0; font-size:14px; line-height:1.45; color:#1B221C; }
+.free-inline__text,
+.card .free-inline__text{ margin:0; font-size:14px; line-height:1.45; color:#1B221C; }
 .free-inline__btn{
-  appearance:none; background:#FFFFFF; color:#8C491A; border:1px solid #C89B75;
+  appearance:none; display:inline-flex; align-items:center; text-decoration:none;
+  background:#FFFFFF; color:#8C491A; border:1px solid #C89B75;
   border-radius:999px; padding:7px 14px; font:600 13px/1.2 var(--font-sans, "IBM Plex Sans", sans-serif);
   cursor:pointer; transition:background .15s, color .15s, border-color .15s;
 }
-.free-inline__btn:hover{ background:#B2622D; color:#FFFFFF; border-color:#B2622D; }
+.free-inline__btn:hover{ background:#B2622D; color:#FFFFFF; border-color:#B2622D; text-decoration:none; }
+
+/* На темных карточках двух путей — полупрозрачная вставка в тон */
+.way .free-inline{
+  margin-top:18px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.22);
+}
+.way .free-inline__tag{ color:#F2D8BC; }
+.way .free-inline__text{ color:#F4F3EE; }
+.way .free-inline__btn{
+  background:rgba(255,255,255,.14); color:#FFFFFF; border-color:rgba(255,255,255,.38);
+}
+.way .free-inline__btn:hover{
+  background:#FFFFFF; color:#1E3D2B; border-color:#FFFFFF;
+}
 
 /* ===== Модальное окно выдачи бесплатного PDF за e-mail ===== */
 .tn-fmodal[hidden]{ display:none !important; }
