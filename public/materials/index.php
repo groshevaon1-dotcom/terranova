@@ -740,19 +740,6 @@ header('Content-Type: text/html; charset=utf-8');
       <?php endforeach; ?>
     </div>
 
-    <!-- Подсекция 3: РАБОЧИЕ ИНСТРУМЕНТЫ (2) -->
-    <div class="mat-cat-label" id="tools">Рабочие инструменты (2)</div>
-    <div class="mat-tools-grid">
-      <article class="mat-tool-card">
-        <button class="mat-zoom-btn mat-tool-card__thumb" type="button" data-zoom="/assets/materials/shpar.webp" data-zoom-title="Шпаргалка по психологии торгов (PDF, 1 стр.)" aria-label="Увеличить превью: Шпаргалка по психологии торгов">
-          <img src="/assets/materials/shpar.webp" width="360" height="509" loading="lazy" alt="Шпаргалка по психологии торгов (PDF)">
-        </button>
-        <div>
-          <h3>Шпаргалка по психологии торгов</h3>
-          <p>Одностраничный лист PDF для рабочего стола на время аукциона. Помогает вовремя сделать паузу и остановиться ровно на заранее посчитанном лимите.</p>
-          <p class="mat-tool-card__note">Входит в набор «Психология торгов + Шпаргалка + Калькулятор предельной цены»<?= $sales_open ? ' (1&nbsp;500&nbsp;₽)' : '' ?> и в полный комплект</p>
-          <?= tn_cta($sales_open, 'auction-psychology', 'Выбрать набор за 1 500 ₽', 'mat-tool-card__link') ?>
-        </div>
       </article>
 
       <article class="mat-tool-card">
