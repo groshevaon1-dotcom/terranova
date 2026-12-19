@@ -483,7 +483,7 @@ header('Content-Type: text/html; charset=utf-8');
   display:grid; grid-template-columns:84px 1fr; gap:16px; align-items:center;
   padding:16px 18px; background:#F8F6F1; border:1px solid #DED9CD; border-radius:16px;
 }
-.mat-free-item__thumb{
+.mat-free-item__thumb{ pointer-events:none; cursor:default; 
   padding:0; border:1px solid #D2D6C9; border-radius:10px; overflow:hidden;
   background:#FFFFFF; cursor:pointer; display:block; position:relative;
 }
@@ -651,37 +651,37 @@ header('Content-Type: text/html; charset=utf-8');
     $free_items = [
       [
         'slug'  => 'karta-proverki',
-        'img'   => '/assets/materials/karta-proverki.webp?v=2',
+        'img'   => '/assets/materials/karta-proverki.webp?v=3',
         'title' => 'Карта проверки участка',
         'desc'  => 'Пять блоков перед покупкой, заявлением или торгами: юридическая чистота, градостроительство, физика участка, коммуникации и финансы.',
       ],
       [
         'slug'  => 'zemlya-bez-torgov',
-        'img'   => '/assets/materials/zemlya-bez-torgov.webp?v=2',
+        'img'   => '/assets/materials/zemlya-bez-torgov.webp?v=3',
         'title' => 'Земля у государства без торгов от 2 500 ₽: короткий маршрут',
         'desc'  => 'Обзорная памятка из 6 этапов по предварительному согласованию: кому подходит механизм, с чего начать и где чаще всего спотыкаются.',
       ],
       [
         'slug'  => '7-krasnyh-flagov',
-        'img'   => '/assets/materials/7-krasnyh-flagov.webp?v=2',
+        'img'   => '/assets/materials/7-krasnyh-flagov.webp?v=3',
         'title' => '7 красных флагов на участке, из-за которых лучше пройти мимо',
         'desc'  => 'Семь самых частых причин подозрительно низкой цены: охранные зоны, отсутствие законного подъезда и скрытые ограничения.',
       ],
       [
         'slug'  => 'slovar-sokrashcheniy',
-        'img'   => '/assets/materials/slovar-sokrashcheniy.webp?v=2',
+        'img'   => '/assets/materials/slovar-sokrashcheniy.webp?v=3',
         'title' => 'Словарь земельных сокращений на одном листе',
         'desc'  => '18 терминов, которые встречаются в выписках, градостроительных планах и извещениях о торгах, объясненных простым языком.',
       ],
       [
         'slug'  => '5-shagov-torgi',
-        'img'   => '/assets/materials/5-shagov-torgi.webp?v=2',
+        'img'   => '/assets/materials/5-shagov-torgi.webp?v=3',
         'title' => '5 шагов перед первыми торгами на torgi.gov.ru',
         'desc'  => 'Подготовительный маршрут до подачи заявки: электронная подпись, регистрация и настройка рабочего места без технической спешки.',
       ],
       [
         'slug'  => 'chek-list-proverki',
-        'img'   => '/assets/materials/chek-list-proverki.webp?v=2',
+        'img'   => '/assets/materials/chek-list-proverki.webp?v=3',
         'title' => 'Чек-лист проверки участка',
         'desc'  => 'Лист для распечатки и выезда на осмотр с полями под адрес, кадастровый номер, площадь и ключевые пункты проверки на месте.',
       ],
@@ -691,9 +691,9 @@ header('Content-Type: text/html; charset=utf-8');
     <div class="mat-free-grid">
       <?php foreach ($free_items as $fi): ?>
       <article class="mat-free-item" id="free-<?= htmlspecialchars($fi['slug'], ENT_QUOTES, 'UTF-8') ?>">
-        <button class="mat-free-item__thumb" type="button" data-zoom="<?= htmlspecialchars($fi['img'], ENT_QUOTES, 'UTF-8') ?>" data-zoom-title="<?= htmlspecialchars($fi['title'] . ' (PDF, 1 стр.)', ENT_QUOTES, 'UTF-8') ?>" aria-label="Увеличить превью: <?= htmlspecialchars($fi['title'], ENT_QUOTES, 'UTF-8') ?>">
-          <img src="<?= htmlspecialchars($fi['img'], ENT_QUOTES, 'UTF-8') ?>" width="260" height="367" loading="lazy" alt="<?= htmlspecialchars($fi['title'] . ' (PDF)', ENT_QUOTES, 'UTF-8') ?>">
-        </button>
+        <div class="mat-free-item__thumb" aria-hidden="true">
+          <img src="<?= htmlspecialchars($fi['img'], ENT_QUOTES, 'UTF-8') ?>" width="240" height="340" loading="lazy" alt="<?= htmlspecialchars($fi['title'] . ' (PDF)', ENT_QUOTES, 'UTF-8') ?>">
+        </div>
         <div class="mat-free-item__body">
           <span class="mat-free-item__tag">Бесплатно, PDF 1 стр.</span>
           <h3><?= htmlspecialchars($fi['title'], ENT_QUOTES, 'UTF-8') ?></h3>
