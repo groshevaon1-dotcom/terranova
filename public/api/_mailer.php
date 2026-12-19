@@ -68,7 +68,8 @@ final class TnMailer
         $this->sock = $sock;
 
         $this->expect([220]);
-        $ehloHost = (string)($this->c['ehlo'] ?? (parse_url((string)($this->c['site_url'] ?? ''), PHP_URL_HOST) ?: 'localhost'));
+        $fromDomain = substr((string)strrchr((string)$this->c['from'], '@'), 1) ?: 'localhost';
+        $ehloHost = (string)($this->c['ehlo'] ?? (parse_url((string)($this->c['site_url'] ?? ''), PHP_URL_HOST) ?: $fromDomain));
         $this->cmd('EHLO ' . $ehloHost, [250]);
 
         if ($this->c['encryption'] === 'starttls') {
@@ -128,7 +129,8 @@ final class TnMailer
         // RFC 2047: одно закодированное слово не длиннее 75 символов, режем по целым символам UTF-8
         $words = [];
         $chunk = '';
-        foreach (mb_str_split($s, 1, 'UTF-8') as $ch) {
+        $chars = function_exists('mb_str_split') ? mb_str_split($s, 1, 'UTF-8') : (preg_split('//u', $s, -1, PREG_SPLIT_NO_EMPTY) ?: str_split($s));
+        foreach ($chars as $ch) {
             if (strlen($chunk . $ch) > 45) { $words[] = '=?UTF-8?B?' . base64_encode($chunk) . '?='; $chunk = ''; }
             $chunk .= $ch;
         }

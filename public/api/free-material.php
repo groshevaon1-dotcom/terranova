@@ -1,19 +1,23 @@
 <?php
-// Выдача бесплатных PDF-материалов Terra Nova за e-mail (152-ФЗ и 38-ФЗ).
+// Выдача бесплатных PDF-материалов Terra Nova строго на e-mail (152-ФЗ и 38-ФЗ).
 // POST: валидация email + обязательного согласия на ПДн + необязательного согласия на рассылку,
-//       запись лида в БД/защищенный журнал, выдача подписанной ссылки на скачивание и хук SMTP.
+//       запись лида в БД и резервный журнал, отправка фирменного письма со ссылкой на PDF (24 часа).
 // GET ?dl=<token>: проверка подписи и отдача PDF.
 declare(strict_types=1);
 
 const TN_FREE_TOKEN_TTL = 86400; // 24 часа
 
 function tn_free_substr(string $s, int $start, int $len): string {
-    return function_exists('mb_substr') ? tn_free_substr($s, $start, $len) : substr($s, $start, $len);
-}
-function tn_free_strlen(string $s): int {
-    return function_exists('mb_strlen') ? tn_free_strlen($s) : strlen($s);
+    return function_exists('mb_substr') ? mb_substr($s, $start, $len, 'UTF-8') : substr($s, $start, $len);
 }
 
+function tn_free_strlen(string $s): int {
+    return function_exists('mb_strlen') ? mb_strlen($s, 'UTF-8') : strlen($s);
+}
+
+function tn_free_h(string $s): string {
+    return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+}
 
 function tn_free_catalog(): array {
     return [
@@ -32,10 +36,20 @@ function tn_free_catalog(): array {
             'file'     => '03_7_krasnyh_flagov_na_uchastke_Terra_Nova.pdf',
             'download' => 'Terra-Nova-7-krasnyh-flagov.pdf',
         ],
+        'slovar-sokrashcheniy' => [
+            'title'    => 'Словарь земельных сокращений на одном листе',
+            'file'     => '04_Slovar_zemelnyh_sokrashcheniy_Terra_Nova.pdf',
+            'download' => 'Terra-Nova-Slovar-zemelnyh-sokrashcheniy.pdf',
+        ],
         '5-shagov-torgi' => [
             'title'    => '5 шагов перед первыми торгами на torgi.gov.ru',
             'file'     => '05_5_shagov_pered_torgami_torgi_gov_Terra_Nova.pdf',
             'download' => 'Terra-Nova-5-shagov-pered-torgami.pdf',
+        ],
+        'chek-list-proverki' => [
+            'title'    => 'Чек-лист проверки участка',
+            'file'     => '06_Chek_list_proverki_uchastka_Terra_Nova.pdf',
+            'download' => 'Terra-Nova-Chek-list-proverki-uchastka.pdf',
         ],
     ];
 }
@@ -142,8 +156,68 @@ function tn_free_append_log(array $record, ?array $cfg): void {
     }
 }
 
+function tn_free_build_email(string $name, string $title, string $fullUrl, bool $marketingConsent): array {
+    $greet = $name !== '' ? "Здравствуйте, {$name}!" : 'Здравствуйте!';
+    $subject = 'Ваш материал от Terra Nova: «' . $title . '»';
+    $footerNote = $marketingConsent
+        ? 'Вы разрешили получать полезные разборы Terra Nova. Отписаться можно в любой момент, ответив на это письмо словом «Отписка».'
+        : 'Вы получили это письмо, потому что запросили материал на terranov.ru. Другие письма без вашего согласия приходить не будут.';
+
+    $text = "{$greet}\n\n"
+        . "Вот ваш бесплатный одностраничный материал «{$title}».\n"
+        . "Скачать PDF можно по ссылке (действует 24 часа):\n"
+        . "{$fullUrl}\n\n"
+        . "Если захотите разобраться глубже или разобрать конкретный участок, все материалы и разборы есть на https://terranov.ru/materials/ и в Telegram-канале https://t.me/terranova_zemlya\n\n"
+        . "Ольга Грошева, Terra Nova, info@terranov.ru\n\n"
+        . "{$footerNote}\n";
+
+    $hGreet = tn_free_h($greet);
+    $hTitle = tn_free_h($title);
+    $hUrl = tn_free_h($fullUrl);
+    $hFooter = tn_free_h($footerNote);
+    $hSubject = tn_free_h($subject);
+
+    $html = '<!doctype html><html lang="ru"><head>'
+        . '<meta charset="utf-8">'
+        . '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        . '<meta name="color-scheme" content="light only">'
+        . '<title>' . $hSubject . '</title>'
+        . '</head><body style="margin:0;padding:0;background:#F4F3EE;">'
+        . '<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Ссылка на скачивание PDF «' . $hTitle . '» внутри письма.</div>'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4F3EE;">'
+        . '<tr><td align="center" style="padding:32px 12px;">'
+        . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FBFAF6;border:1px solid #D2D6C9;border-radius:16px;overflow:hidden;">'
+        . '<tr><td bgcolor="#1E3D2B" style="background:#1E3D2B;padding:18px 26px;font-family:Literata,Georgia,\'Times New Roman\',serif;font-size:18px;font-weight:600;line-height:1.1;color:#F4F3EE;">Terra Nova</td></tr>'
+        . '<tr><td style="padding:28px 26px 26px;">'
+        . '<p style="margin:0 0 14px;font-family:\'IBM Plex Sans\',Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1B221C;">' . $hGreet . '</p>'
+        . '<p style="margin:0 0 22px;font-family:\'IBM Plex Sans\',Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1B221C;">Вот ваш бесплатный одностраничный материал <strong>«' . $hTitle . '»</strong>. Ссылка на скачивание действует 24 часа.</p>'
+        . '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px;">'
+        . '<tr><td align="center" bgcolor="#B2622D" style="background:#B2622D;border-radius:999px;">'
+        . '<a href="' . $hUrl . '" style="display:inline-block;padding:14px 28px;font-family:\'IBM Plex Sans\',Arial,Helvetica,sans-serif;font-size:16px;font-weight:600;line-height:1.2;color:#FFFFFF;text-decoration:none;border-radius:999px;">Скачать PDF</a>'
+        . '</td></tr></table>'
+        . '<p style="margin:0 0 24px;font-family:\'IBM Plex Sans\',Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#5C6659;">Если кнопка не открывается, скопируйте ссылку в браузер:<br>'
+        . '<a href="' . $hUrl . '" style="color:#2C6382;text-decoration:underline;word-break:break-all;">' . $hUrl . '</a></p>'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px;">'
+        . '<tr><td bgcolor="#F0EDE4" style="background:#F0EDE4;border:1px solid #DED9CD;border-radius:12px;padding:16px 18px;font-family:\'IBM Plex Sans\',Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#2E382F;">'
+        . 'Если захотите разобраться глубже или разобрать конкретный участок, все материалы и разборы есть на '
+        . '<a href="https://terranov.ru/materials/" style="color:#2C6382;text-decoration:underline;">terranov.ru/materials/</a>'
+        . ' и в Telegram-канале '
+        . '<a href="https://t.me/terranova_zemlya" style="color:#2C6382;text-decoration:underline;">t.me/terranova_zemlya</a>.'
+        . '</td></tr></table>'
+        . '<p style="margin:0 0 20px;font-family:\'IBM Plex Sans\',Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1B221C;">Ольга Грошева, Terra Nova, <a href="mailto:info@terranov.ru" style="color:#2C6382;text-decoration:underline;">info@terranov.ru</a></p>'
+        . '<p style="margin:0;padding-top:16px;border-top:1px solid #E2DED4;font-family:\'IBM Plex Sans\',Arial,Helvetica,sans-serif;font-size:12px;line-height:1.55;color:#5C6659;">' . $hFooter . '</p>'
+        . '</td></tr></table>'
+        . '</td></tr></table></body></html>';
+
+    return [
+        'subject' => $subject,
+        'text'    => $text,
+        'html'    => $html,
+    ];
+}
+
 // =====================================================================
-// 1. GET ?dl=<token> — выдача PDF по подписанной ссылке
+// 1. GET ?dl=<token> : выдача PDF по подписанной ссылке
 // =====================================================================
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && isset($_GET['dl'])) {
     $cfg = tn_free_try_config();
@@ -175,7 +249,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && isset($_GET['dl'])) {
 }
 
 // =====================================================================
-// 2. POST — прием формы выдачи бесплатного материала за e-mail
+// 2. POST : прием формы выдачи бесплатного материала строго на e-mail
 // =====================================================================
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     tn_free_json(405, ['ok' => false, 'error' => 'Используйте POST-запрос.']);
@@ -198,6 +272,7 @@ if (trim((string)($input['website'] ?? '')) !== '') {
 $slug = trim((string)($input['slug'] ?? ''));
 $email = trim((string)($input['email'] ?? ''));
 $name = trim((string)($input['name'] ?? ''));
+$name = preg_replace('/[\r\n]+/', ' ', $name) ?? '';
 $pageUrl = trim((string)($input['page_url'] ?? '/materials/'));
 if ($pageUrl === '' || $pageUrl[0] !== '/') {
     $pageUrl = '/materials/';
@@ -215,7 +290,7 @@ if ($email === '' || tn_free_strlen($email) > 255 || filter_var($email, FILTER_V
     tn_free_json(400, ['ok' => false, 'error' => 'Укажите корректный адрес электронной почты.']);
 }
 if (!$pdnConsent) {
-    tn_free_json(400, ['ok' => false, 'error' => 'Без согласия на обработку персональных данных мы не сможем выдать файл.']);
+    tn_free_json(400, ['ok' => false, 'error' => 'Без согласия на обработку персональных данных мы не сможем отправить файл.']);
 }
 
 $item = $catalog[$slug];
@@ -226,9 +301,12 @@ $ua = tn_free_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 255);
 $tz = new DateTimeZone('Europe/Moscow');
 $nowMsk = (new DateTimeImmutable('now', $tz))->format('Y-m-d H:i:s P');
 
+$consentVersion = '2026-12-19';
+
 // Ограничение частоты и запись в основную БД (если на сервере подключен config.php)
 if ($cfg !== null) {
     require_once __DIR__ . '/_db.php';
+    $consentVersion = TN_CONSENT_VERSION;
     try {
         $db = tn_db();
         $st = $db->prepare(
@@ -274,7 +352,7 @@ if ($cfg !== null) {
         if (isset($db) && $db->inTransaction()) {
             $db->rollBack();
         }
-        // Не роняем выдачу файла, дублируем лид в защищенный журнал ниже
+        // Дублируем лид в резервный журнал ниже
     }
 }
 
@@ -286,7 +364,7 @@ tn_free_append_log([
     'slug'              => $slug,
     'pdn_consent'       => true,
     'marketing_consent' => $marketingConsent,
-    'consent_version'   => '2026-12-19',
+    'consent_version'   => $consentVersion,
     'page_url'          => $pageUrl,
     'ip'                => $ip,
     'ua'                => $ua,
@@ -297,30 +375,38 @@ $downloadPath = '/api/free-material.php?dl=' . rawurlencode($token);
 $siteUrl = rtrim((string)($cfg['site_url'] ?? 'https://terranov.ru'), '/');
 $fullUrl = $siteUrl . $downloadPath;
 
-// Хук отправки письма через SMTP (заработает автоматически, когда будет указан пароль smtp в config.php)
-$mailSent = false;
-if ($cfg !== null && !empty($cfg['smtp']['pass']) && is_file(__DIR__ . '/_mailer.php')) {
-    require_once __DIR__ . '/_mailer.php';
-    try {
-        $mailer = new TnMailer($cfg['smtp']);
-        $greet = $name !== '' ? "Здравствуйте, {$name}!" : 'Здравствуйте!';
-        $subject = 'Ваш материал Terra Nova: ' . $item['title'];
-        $text = "{$greet}\n\n"
-            . "Вы запросили бесплатный материал «{$item['title']}».\n"
-            . "Скачать PDF можно по ссылке (действует 24 часа):\n{$fullUrl}\n\n"
-            . "Если появятся вопросы по конкретному участку, напишите на info@terranov.ru.\n"
-            . "Ольга Грошева, Terra Nova (https://terranov.ru)\n";
-        $mailer->send($email, $subject, $text);
-        $mailSent = true;
-    } catch (Throwable $e) {
-        $mailSent = false;
+// Строгий режим доставки: ссылка на PDF уходит только в письме через SMTP
+$mailError = 'Не удалось отправить письмо на указанный адрес. Проверьте e-mail или напишите на info@terranov.ru';
+if ($cfg === null || empty($cfg['smtp']) || !is_array($cfg['smtp']) || empty($cfg['smtp']['pass']) || !is_file(__DIR__ . '/_mailer.php')) {
+    if ($cfg !== null && function_exists('tn_log')) {
+        tn_log('free_material_mail_fail', $slug . ' smtp_not_configured');
     }
+    tn_free_json(500, ['ok' => false, 'error' => $mailError]);
+}
+
+require_once __DIR__ . '/_mailer.php';
+try {
+    $smtpCfg = $cfg['smtp'];
+    $smtpCfg['from_name'] = 'Ольга Грошева, Terra Nova';
+    if (empty($smtpCfg['site_url'])) {
+        $smtpCfg['site_url'] = $siteUrl;
+    }
+    $mailer = new TnMailer($smtpCfg);
+    $mail = tn_free_build_email($name, $item['title'], $fullUrl, $marketingConsent);
+    $mailer->send($email, $mail['subject'], $mail['text'], $mail['html']);
+    if (function_exists('tn_log')) {
+        tn_log('free_material_mail_ok', $slug);
+    }
+} catch (Throwable $e) {
+    if (function_exists('tn_log')) {
+        tn_log('free_material_mail_fail', $slug . ' ' . tn_free_substr($e->getMessage(), 0, 120));
+    }
+    tn_free_json(500, ['ok' => false, 'error' => $mailError]);
 }
 
 tn_free_json(200, [
-    'ok'           => true,
-    'slug'         => $slug,
-    'title'        => $item['title'],
-    'download_url' => $downloadPath,
-    'mail_sent'    => $mailSent,
+    'ok'    => true,
+    'sent'  => true,
+    'email' => $email,
+    'title' => $item['title'],
 ]);

@@ -11,7 +11,7 @@ $contact = (string)($cfg['guides_contact_email'] ?? 'info@terranov.ru');
 
 // Продажи: false = витрина без оплаты ("Скоро в продаже"), true = кнопки и форма оплаты.
 $sales_open = false;
-$free_open = false;
+$free_open = true;
 
 function tn_cta(bool $open, string $code, string $label, string $class): string {
     if ($open) {
@@ -700,7 +700,7 @@ header('Content-Type: text/html; charset=utf-8');
           <p><?= htmlspecialchars($fi['desc'], ENT_QUOTES, 'UTF-8') ?></p>
           <div class="mat-free-item__foot">
             <?php if ($free_open): ?>
-              <button class="btn btn--primary btn--sm" type="button" data-free-slug="<?= htmlspecialchars($fi['slug'], ENT_QUOTES, 'UTF-8') ?>" data-free-title="<?= htmlspecialchars($fi['title'], ENT_QUOTES, 'UTF-8') ?>">Получить бесплатно на почту</button>
+              <button class="btn btn--primary btn--sm" type="button" data-free-slug="<?= htmlspecialchars($fi['slug'], ENT_QUOTES, 'UTF-8') ?>" data-free-title="<?= htmlspecialchars($fi['title'], ENT_QUOTES, 'UTF-8') ?>">Получить на почту</button>
             <?php else: ?>
               <span class="mat-free-soon">Скоро можно будет скачать</span>
             <?php endif; ?>
@@ -1130,7 +1130,7 @@ header('Content-Type: text/html; charset=utf-8');
 </div>
 
 <script src="/assets/js/main.js?v=20261219b"></script>
-<script src="/assets/js/free-modal.js?v=20261219b" defer></script>
+<script src="/assets/js/free-modal.js?v=20261219e" defer></script>
 <script>
 (function(){
   var items = <?= json_encode($jsCatalog, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;

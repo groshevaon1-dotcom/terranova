@@ -1,5 +1,5 @@
 /* ============================================================
-   Terra Nova: выдача бесплатных PDF-материалов за e-mail.
+   Terra Nova: выдача бесплатных PDF-материалов строго на e-mail.
    Без зависимостей. Работает на /materials/ и на главной.
    ============================================================ */
 (function () {
@@ -9,7 +9,9 @@
     'karta-proverki': 'Карта проверки участка',
     'zemlya-bez-torgov': 'Земля у государства без торгов от 2 500 ₽: короткий маршрут',
     '7-krasnyh-flagov': '7 красных флагов на участке, из-за которых лучше пройти мимо',
-    '5-shagov-torgi': '5 шагов перед первыми торгами на torgi.gov.ru'
+    'slovar-sokrashcheniy': 'Словарь земельных сокращений на одном листе',
+    '5-shagov-torgi': '5 шагов перед первыми торгами на torgi.gov.ru',
+    'chek-list-proverki': 'Чек-лист проверки участка'
   };
 
   var modal = null;
@@ -56,13 +58,13 @@
             '<span>Хочу получать полезные разборы и новости о материалах и услугах Terra Nova (отписаться можно в один клик). Необязательно</span>' +
           '</label>' +
           '<p class="tn-fmodal__err" id="tn-fm-err" role="alert" hidden></p>' +
-          '<button class="btn btn--primary tn-fmodal__submit" id="tn-fm-submit" type="submit">Получить PDF бесплатно</button>' +
+          '<button class="btn btn--primary tn-fmodal__submit" id="tn-fm-submit" type="submit">Получить на почту</button>' +
         '</form>' +
         '<div class="tn-fmodal__done" id="tn-fm-done" hidden>' +
-          '<p class="tn-fmodal__done-title">Материал готов к скачиванию</p>' +
+          '<p class="tn-fmodal__done-title" id="tn-fm-done-title">Ссылка отправлена на почту</p>' +
           '<p class="tn-fmodal__done-sub" id="tn-fm-done-sub"></p>' +
-          '<a class="btn btn--primary tn-fmodal__dl" id="tn-fm-dl" href="#" download>Скачать PDF сейчас</a>' +
-          '<p class="tn-fmodal__done-note">Ссылка действует 24 часа. Если файл не открылся, напишите на <a href="mailto:info@terranov.ru">info@terranov.ru</a>.</p>' +
+          '<button class="btn btn--primary tn-fmodal__dl" id="tn-fm-done-close" type="button">Закрыть</button>' +
+          '<p class="tn-fmodal__done-note">Ссылка в письме действует 24 часа. Если письмо не пришло, проверьте папки «Спам» и «Промоакции» или напишите на <a href="mailto:info@terranov.ru">info@terranov.ru</a>.</p>' +
         '</div>' +
       '</div>';
 
@@ -70,12 +72,13 @@
     modal = wrap;
 
     var closeBtn = wrap.querySelector('#tn-fm-close');
+    var doneCloseBtn = wrap.querySelector('#tn-fm-done-close');
     var form = wrap.querySelector('#tn-fm-form');
     var errEl = wrap.querySelector('#tn-fm-err');
     var submitBtn = wrap.querySelector('#tn-fm-submit');
     var doneEl = wrap.querySelector('#tn-fm-done');
+    var doneTitle = wrap.querySelector('#tn-fm-done-title');
     var doneSub = wrap.querySelector('#tn-fm-done-sub');
-    var dlLink = wrap.querySelector('#tn-fm-dl');
 
     function close() {
       wrap.hidden = true;
@@ -86,6 +89,7 @@
     }
 
     closeBtn.addEventListener('click', close);
+    doneCloseBtn.addEventListener('click', close);
     wrap.addEventListener('click', function (e) {
       if (e.target === wrap) close();
     });
@@ -119,7 +123,7 @@
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Готовим ссылку...';
+      submitBtn.textContent = 'Отправляем письмо...';
 
       fetch('/api/free-material.php', {
         method: 'POST',
@@ -134,18 +138,20 @@
           page_url: window.location.pathname || '/materials/'
         })
       })
-        .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+        .then(function (r) {
+          return r.json().then(function (d) { return { status: r.status, data: d }; });
+        })
         .then(function (res) {
           if (!res.data || !res.data.ok) {
-            throw new Error((res.data && res.data.error) || 'Не удалось подготовить файл. Попробуйте еще раз.');
+            throw new Error((res.data && res.data.error) || 'Не удалось отправить письмо. Попробуйте еще раз.');
           }
-          dlLink.href = res.data.download_url;
-          doneSub.textContent = res.data.mail_sent
-            ? 'Мы отправили ссылку на ' + email + ', а прямо сейчас файл можно забрать по кнопке ниже.'
-            : 'Нажмите на кнопку ниже, чтобы скачать «' + (res.data.title || TITLES[slug] || 'материал') + '».';
+          var sentEmail = res.data.email || email;
+          var sentTitle = res.data.title || TITLES[slug] || 'материал';
+          doneTitle.textContent = 'Ссылка отправлена на ' + sentEmail;
+          doneSub.textContent = 'Мы отправили PDF «' + sentTitle + '» на указанную почту. Если письма нет во входящих, проверьте папки «Спам» или «Промоакции».';
           form.hidden = true;
           doneEl.hidden = false;
-          dlLink.focus();
+          doneCloseBtn.focus();
         })
         .catch(function (err) {
           errEl.textContent = err && err.message ? err.message : 'Ошибка соединения. Попробуйте еще раз.';
@@ -153,7 +159,7 @@
         })
         .finally(function () {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Получить PDF бесплатно';
+          submitBtn.textContent = 'Получить на почту';
         });
     });
 
