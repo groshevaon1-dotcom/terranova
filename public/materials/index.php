@@ -271,7 +271,24 @@ header('Content-Type: text/html; charset=utf-8');
 }
 
 /* Рабочие инструменты (3) */
-.mat-tools-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+.mat-tools-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; }
+.mat-free-card{
+  background:#FFFFFF; border:1.5px solid rgba(30,61,43,.22); border-radius:16px;
+  padding:24px 26px; display:grid; grid-template-columns:116px 1fr; gap:24px; align-items:center;
+  box-shadow:0 8px 28px rgba(30,61,43,.06);
+}
+.mat-free-card__thumb img{
+  width:116px; height:auto; display:block; border-radius:6px;
+  border:1px solid rgba(30,61,43,.14); box-shadow:0 6px 18px rgba(30,61,43,.10);
+}
+.mat-free-card__badge{
+  display:inline-flex; align-items:center; padding:4px 11px; border-radius:999px;
+  background:rgba(30,61,43,.10); color:#1E3D2B; font-size:11px; font-weight:700;
+  letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px;
+}
+.mat-free-card h3{ color:#1E3D2B; font-size:21px; line-height:1.25; margin:0 0 8px; }
+.mat-free-card p{ font-size:14.5px; line-height:1.55; color:#4A554A; margin:0 0 12px; max-width:64ch; }
+.mat-free-card__foot{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
 .mat-tool-card{
   display:grid; grid-template-columns:96px 1fr; gap:16px; align-items:start;
   background:#FFFFFF; border:1px solid #D8DDD4; border-radius:14px; padding:18px;
@@ -427,6 +444,8 @@ header('Content-Type: text/html; charset=utf-8');
   .mat-manual-card__head{ grid-template-columns:1fr; }
   .mat-sheet{ max-width:200px; }
   .mat-tool-card{ grid-template-columns:76px 1fr; padding:16px; }
+  .mat-free-card{ grid-template-columns:84px 1fr; gap:16px; padding:18px; align-items:start; }
+  .mat-free-card__thumb img{ width:84px; }
   .mat-tool-card__thumb img{ width:76px; }
   .mat-buy-card{ padding:22px; }
   .mat-info-card{ padding:22px; }
@@ -721,8 +740,8 @@ header('Content-Type: text/html; charset=utf-8');
       <?php endforeach; ?>
     </div>
 
-    <!-- Подсекция 3: РАБОЧИЕ ИНСТРУМЕНТЫ (3) -->
-    <div class="mat-cat-label" id="tools">Рабочие инструменты (3)</div>
+    <!-- Подсекция 3: РАБОЧИЕ ИНСТРУМЕНТЫ (2) -->
+    <div class="mat-cat-label" id="tools">Рабочие инструменты (2)</div>
     <div class="mat-tools-grid">
       <article class="mat-tool-card">
         <button class="mat-zoom-btn mat-tool-card__thumb" type="button" data-zoom="/assets/materials/shpar.webp" data-zoom-title="Шпаргалка по психологии торгов (PDF, 1 стр.)" aria-label="Увеличить превью: Шпаргалка по психологии торгов">
@@ -733,18 +752,6 @@ header('Content-Type: text/html; charset=utf-8');
           <p>Одностраничный лист PDF для рабочего стола на время аукциона. Помогает вовремя сделать паузу и остановиться ровно на заранее посчитанном лимите.</p>
           <p class="mat-tool-card__note">Входит в набор «Психология торгов + Шпаргалка + Калькулятор предельной цены»<?= $sales_open ? ' (1&nbsp;500&nbsp;₽)' : '' ?> и в полный комплект</p>
           <?= tn_cta($sales_open, 'auction-psychology', 'Выбрать набор за 1 500 ₽', 'mat-tool-card__link') ?>
-        </div>
-      </article>
-
-      <article class="mat-tool-card">
-        <button class="mat-zoom-btn mat-tool-card__thumb" type="button" data-zoom="/assets/materials/checklist.webp" data-zoom-title="Список проверки участка (PDF, 1 стр.)" aria-label="Увеличить превью: Список проверки участка">
-          <img src="/assets/materials/checklist.webp" width="360" height="509" loading="lazy" alt="Список проверки участка (PDF)">
-        </button>
-        <div>
-          <h3>Список проверки участка</h3>
-          <p>Одностраничный список PDF для осмотра и проверки земли по 5 блокам: юридическое, градостроительство, физическое состояние, коммуникации, финансы и торги.</p>
-          <p class="mat-tool-card__note">Скоро бесплатно за почту, также идет бонусом в обоих комплектах</p>
-          <?= tn_cta($sales_open, 'full-system', 'Выбрать полный комплект', 'mat-tool-card__link') ?>
         </div>
       </article>
 
@@ -760,6 +767,23 @@ header('Content-Type: text/html; charset=utf-8');
         </div>
       </article>
     </div>
+
+    <!-- Подсекция 4: НАЧАТЬ БЕСПЛАТНО -->
+    <div class="mat-cat-label" id="free-materials">Начать бесплатно</div>
+    <article class="mat-free-card" id="item-checklist">
+      <button class="mat-zoom-btn mat-free-card__thumb" type="button" data-zoom="/assets/materials/checklist.webp" data-zoom-title="Чек-лист проверки участка (PDF, 1 стр.)" aria-label="Увеличить превью: Чек-лист проверки участка">
+        <img src="/assets/materials/checklist.webp" width="360" height="509" loading="lazy" alt="Чек-лист проверки участка (PDF)">
+        <span class="mat-zoom-pill" aria-hidden="true">Увеличить</span>
+      </button>
+      <div>
+        <span class="mat-free-card__badge">Бесплатно</span>
+        <h3>Чек-лист проверки участка</h3>
+        <p>Одностраничный PDF для осмотра и проверки земли по 5 блокам: юридическое, градостроительство, физическое состояние, коммуникации, финансы и торги.</p>
+        <div class="mat-free-card__foot">
+          <span class="mat-soon-badge" aria-disabled="true">Скоро бесплатно за почту</span>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
