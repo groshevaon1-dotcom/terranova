@@ -63,7 +63,7 @@ header('Content-Type: text/html; charset=utf-8');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Рабочие материалы Terra Nova — пособия, схема и инструменты по земле</title>
-<meta name="description" content="8 готовых материалов для самостоятельной работы с землей: полная схема стратегий, 4 подробных пособия, шаблоны документов, список проверки участка и калькулятор предельной цены.">
+<meta name="description" content="Готовые материалы для самостоятельной работы с землей: полная схема стратегий, подробные пособия, шаблоны документов, чек-лист проверки участка и калькулятор предельной цены.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@ header('Content-Type: text/html; charset=utf-8');
       <a href="/#uslugi">Личные цели</a>
       <a href="/biznes/">Бизнес-задачи</a>
       <a href="/nastavnichestvo/">Наставничество</a>
-      <a href="/materials/" class="nav__materials is-active" aria-current="page">Материалы <span class="nav__count" aria-hidden="true">8</span></a>
+      <a href="/materials/" class="nav__materials is-active" aria-current="page">Материалы</a>
       <a href="/#kak">Как работаю</a>
       <a href="/#sdelki">Сделки</a>
       <a href="/#faq">Вопросы</a>
@@ -501,7 +501,7 @@ header('Content-Type: text/html; charset=utf-8');
 <!-- ===================== HERO И ПРЕАМБУЛА ===================== -->
 <section class="mat-hero">
   <div class="wrap">
-    <p class="mat-hero__eyebrow">8 готовых материалов для самостоятельной работы</p>
+    <p class="mat-hero__eyebrow">Готовые материалы для самостоятельной работы</p>
     <h1>Рабочие материалы Terra Nova</h1>
     <p class="mat-hero__sub">Пособия, схема и рабочие инструменты для тех, кто разбирается с землей самостоятельно</p>
     <?php if ($sales_open): ?>
@@ -574,7 +574,7 @@ header('Content-Type: text/html; charset=utf-8');
       <?php if ($full): ?>
       <article class="mat-bundle mat-bundle--featured" id="item-full-system">
         <div class="mat-bundle__top">
-          <span class="mat-badge mat-badge--brass"><?= $sales_open ? tn_h((string)($full['badge'] ?? 'Новогодняя скидка -27%')) : 'Все 8 материалов' ?></span>
+          <span class="mat-badge mat-badge--brass"><?= $sales_open ? tn_h((string)($full['badge'] ?? 'Новогодняя скидка -27%')) : 'Полная библиотека' ?></span>
           <span class="mat-format"><?= tn_h((string)($full['format'] ?? 'ZIP-архив (PDF и XLSX)')) ?></span>
         </div>
         <h3><?= tn_h((string)$full['title']) ?></h3>
@@ -636,7 +636,7 @@ header('Content-Type: text/html; charset=utf-8');
 <section class="mat-catalog" id="catalog">
   <div class="wrap">
     <p class="mat-hero__eyebrow">Отдельные позиции и состав библиотеки</p>
-    <h2>8 готовых материалов</h2>
+    <h2>Готовые материалы</h2>
     <p class="mat-catalog__hint">Нажмите на любое превью, чтобы открыть страницу крупно и рассмотреть верстку.</p>
 
     <!-- Подсекция 1: СХЕМА (1) -->
