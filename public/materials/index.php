@@ -9,6 +9,16 @@ $days = max(1, (int)($cfg['download_ttl_days'] ?? 7));
 $max = max(1, (int)($cfg['download_max'] ?? 5));
 $contact = (string)($cfg['guides_contact_email'] ?? 'info@terranov.ru');
 
+// Продажи: false = витрина без оплаты ("Скоро в продаже"), true = кнопки и форма оплаты.
+$sales_open = false;
+
+function tn_cta(bool $open, string $code, string $label, string $class): string {
+    if ($open) {
+        return '<button class="' . tn_h($class) . '" type="button" data-buy="' . tn_h($code) . '">' . tn_h($label) . '</button>';
+    }
+    return '<span class="mat-soon-badge" aria-disabled="true">Скоро в продаже</span>';
+}
+
 $catalog = [];
 foreach (tn_guides_catalog() as $code => $g) {
     if (empty($g['active'])) continue;
@@ -91,6 +101,13 @@ header('Content-Type: text/html; charset=utf-8');
 }
 .mat-hero h1{ color:#1E3D2B; font-size:clamp(34px, 4.6vw, 54px); line-height:1.06; max-width:18ch; }
 .mat-hero__sub{ font-size:clamp(18px, 1.8vw, 22px); line-height:1.45; color:#4A554A; max-width:56ch; margin:16px 0 0; }
+.mat-soon{ display:inline-flex; align-items:center; gap:10px; margin:14px 0 0; padding:8px 16px; border:1px solid #1E3D2B; border-radius:999px; background:#E8EFE6; color:#1E3D2B; font-weight:600; font-size:15px; }
+.mat-soon__dot{ width:8px; height:8px; border-radius:50%; background:#B2622D; flex:0 0 auto; }
+.mat-soon-badge{ display:inline-flex; align-items:center; justify-content:center; padding:10px 18px; border:1px dashed #9AA79A; border-radius:999px; background:#F4F1EA; color:#4A554A; font-weight:600; font-size:14px; cursor:default; user-select:none; }
+.mat-soon-card{ display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
+.mat-soon-card .mat-soon{ margin:0; }
+.mat-soon-card h3{ margin:0; color:#1E3D2B; }
+.mat-soon-card p{ margin:0; line-height:1.5; }
 .mat-promo{
   display:inline-flex; align-items:center; gap:12px; margin:22px 0 0;
   padding:10px 18px 10px 10px; background:#F4EAE1; border:1px solid #E2C4A8;
@@ -469,6 +486,7 @@ header('Content-Type: text/html; charset=utf-8');
     <h1>Рабочие материалы Terra Nova</h1>
     <p class="mat-hero__sub">Пособия, схема и рабочие инструменты для тех, кто разбирается с землей самостоятельно</p>
     <p class="mat-promo"><span class="mat-promo__tag">-27%</span><span>Новогоднее предложение: скидка 27% на все материалы в честь 2027 года. Цены на странице уже указаны со скидкой</span></p>
+    <?php if (!$sales_open): /*sales*/ ?><p class="mat-soon"><span class="mat-soon__dot" aria-hidden="true"></span>Скоро открытие продаж</p><?php endif; /*sales*/ ?>
 
     <div class="mat-preamble">
       <p class="mat-preamble__lead">
@@ -501,13 +519,13 @@ header('Content-Type: text/html; charset=utf-8');
           <span class="mat-route__q">Подобрать участок с нуля</span>
           <span class="mat-route__a"><span>Комплект «Старт и подбор»</span><span class="mat-route__arrow" aria-hidden="true">→</span></span>
         </a>
-        <a class="mat-route" href="#item-bankruptcy-auctions" data-select="bankruptcy-auctions" data-focus="item-bankruptcy-auctions">
-          <span class="mat-route__q">Идете на торги или банкротство</span>
-          <span class="mat-route__a"><span>«Психология» и «Банкротные торги»</span><span class="mat-route__arrow" aria-hidden="true">→</span></span>
-        </a>
         <a class="mat-route" href="#item-refusals-guide" data-select="refusals-guide" data-focus="item-refusals-guide">
           <span class="mat-route__q">Пришел отказ администрации</span>
           <span class="mat-route__a"><span>Пособие «Работа с отказами»</span><span class="mat-route__arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="mat-route" href="#item-bankruptcy-auctions" data-select="bankruptcy-auctions" data-focus="item-bankruptcy-auctions">
+          <span class="mat-route__q">Идете на торги или банкротство</span>
+          <span class="mat-route__a"><span>«Психология» и «Банкротные торги»</span><span class="mat-route__arrow" aria-hidden="true">→</span></span>
         </a>
         <a class="mat-route" href="#item-full-system" data-select="full-system" data-focus="item-full-system">
           <span class="mat-route__q">Нужна вся система целиком</span>
@@ -554,7 +572,7 @@ header('Content-Type: text/html; charset=utf-8');
             <?php endif; ?>
           </div>
           <?php if (!empty($full['separate_rub'])): ?><p class="mat-sep-note">по отдельности без скидки — <?= tn_h(tn_rub((int)$full['separate_rub'])) ?></p><?php endif; ?>
-          <button class="btn btn--primary" type="button" data-buy="full-system">Купить за <?= tn_h(tn_rub((int)$full['price_rub'])) ?></button>
+          <?= tn_cta($sales_open, 'full-system', 'Купить за ' . tn_rub((int)$full['price_rub']), 'btn btn--primary') ?>
         </div>
       </article>
       <?php endif; ?>
@@ -581,7 +599,7 @@ header('Content-Type: text/html; charset=utf-8');
             <?php endif; ?>
           </div>
           <?php if (!empty($start['separate_rub'])): ?><p class="mat-sep-note">по отдельности без скидки — <?= tn_h(tn_rub((int)$start['separate_rub'])) ?></p><?php endif; ?>
-          <button class="btn btn--outline" type="button" data-buy="start-bundle">Купить за <?= tn_h(tn_rub((int)$start['price_rub'])) ?></button>
+          <?= tn_cta($sales_open, 'start-bundle', 'Купить за ' . tn_rub((int)$start['price_rub']), 'btn btn--outline') ?>
         </div>
       </article>
       <?php endif; ?>
@@ -624,7 +642,7 @@ header('Content-Type: text/html; charset=utf-8');
             <span class="mat-disc">-27%</span>
             <?php endif; ?>
           </span>
-          <button class="btn btn--primary" type="button" data-buy="land-scheme">Купить за <?= tn_h(tn_rub((int)$scheme['price_rub'])) ?></button>
+          <?= tn_cta($sales_open, 'land-scheme', 'Купить за ' . tn_rub((int)$scheme['price_rub']), 'btn btn--primary') ?>
         </div>
       </div>
     </article>
@@ -687,7 +705,7 @@ header('Content-Type: text/html; charset=utf-8');
             <span class="mat-disc">-27%</span>
             <?php endif; ?>
           </span>
-          <button class="btn btn--primary btn--sm" type="button" data-buy="<?= tn_h($mCode) ?>">Купить за <?= tn_h(tn_rub((int)$m['price_rub'])) ?></button>
+          <?= tn_cta($sales_open, $mCode, 'Купить за ' . tn_rub((int)$m['price_rub']), 'btn btn--primary btn--sm') ?>
         </div>
       </article>
       <?php endforeach; ?>
@@ -704,7 +722,7 @@ header('Content-Type: text/html; charset=utf-8');
           <h3>Шпаргалка по психологии торгов</h3>
           <p>Одностраничный лист PDF для рабочего стола на время аукциона. Помогает вовремя сделать паузу и остановиться ровно на заранее посчитанном лимите.</p>
           <p class="mat-tool-card__note">Входит в набор «Психология торгов» за 1&nbsp;500&nbsp;₽ и в полный комплект</p>
-          <button class="mat-tool-card__link" type="button" data-buy="auction-psychology">Выбрать набор за 1&nbsp;500&nbsp;₽</button>
+          <?= tn_cta($sales_open, 'auction-psychology', 'Выбрать набор за 1 500 ₽', 'mat-tool-card__link') ?>
         </div>
       </article>
 
@@ -716,7 +734,7 @@ header('Content-Type: text/html; charset=utf-8');
           <h3>Список проверки участка</h3>
           <p>Одностраничный список PDF для осмотра и проверки земли по 5 блокам: юридическое, градостроительство, физическое состояние, коммуникации, финансы и торги.</p>
           <p class="mat-tool-card__note">Идет бонусом в обоих комплектах</p>
-          <button class="mat-tool-card__link" type="button" data-buy="full-system">Выбрать полный комплект</button>
+          <?= tn_cta($sales_open, 'full-system', 'Выбрать полный комплект', 'mat-tool-card__link') ?>
         </div>
       </article>
 
@@ -728,7 +746,7 @@ header('Content-Type: text/html; charset=utf-8');
           <h3>Калькулятор предельной цены</h3>
           <p>Готовая таблица XLSX на 3 вкладки: заполняете выделенные ячейки и сразу видите свой финансовый потолок по сделке с учетом всех скрытых расходов после покупки.</p>
           <p class="mat-tool-card__note">Входит в набор «Психология торгов» за 1&nbsp;500&nbsp;₽ и в полный комплект</p>
-          <button class="mat-tool-card__link" type="button" data-buy="auction-psychology">Выбрать набор за 1&nbsp;500&nbsp;₽</button>
+          <?= tn_cta($sales_open, 'auction-psychology', 'Выбрать набор за 1 500 ₽', 'mat-tool-card__link') ?>
         </div>
       </article>
     </div>
@@ -770,13 +788,21 @@ header('Content-Type: text/html; charset=utf-8');
 <!-- ===================== БЛОК 3: ФОРМА ОПЛАТЫ ===================== -->
 <section class="mat-buy" id="buy">
   <div class="wrap">
+    <?php if ($sales_open): /*sales*/ ?>
     <div class="mat-sec-head">
       <p class="eyebrow">Оформление заказа</p>
       <h2>Получить материалы</h2>
       <p class="lead">Выберите позицию, укажите почту и оплатите заказ через ЮKassa. Ссылка на скачивание придет сразу после оплаты.</p>
     </div>
+    <?php else: /*sales*/ ?>
+    <div class="mat-sec-head">
+      <p class="eyebrow">Скоро открытие продаж</p>
+      <h2>Продажи откроются совсем скоро</h2>
+    </div>
+    <?php endif; /*sales*/ ?>
 
     <div class="mat-buy-grid">
+      <?php if ($sales_open): /*sales*/ ?>
       <div class="mat-buy-card">
         <?php if ($err !== ''): ?>
         <div class="mat-err" role="alert"><?= tn_h($err) ?></div>
@@ -837,6 +863,14 @@ header('Content-Type: text/html; charset=utf-8');
           </button>
         </form>
       </div>
+      <?php else: /*sales*/ ?>
+      <div class="mat-buy-card mat-soon-card">
+        <p class="mat-soon"><span class="mat-soon__dot" aria-hidden="true"></span>Скоро открытие продаж</p>
+        <h3>Материалы почти готовы к выдаче</h3>
+        <p>Продажи материалов откроются совсем скоро. Подпишитесь на Телеграм-канал Terra Nova, чтобы узнать об открытии первыми</p>
+        <a class="btn btn--primary" href="https://t.me/terranova_zemlya" target="_blank" rel="noopener">Узнать об открытии в Телеграме</a>
+      </div>
+      <?php endif; /*sales*/ ?>
 
       <div class="mat-aside-stack">
         <div class="mat-author-card">
