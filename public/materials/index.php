@@ -485,7 +485,9 @@ header('Content-Type: text/html; charset=utf-8');
     <p class="mat-hero__eyebrow">8 готовых материалов для самостоятельной работы</p>
     <h1>Рабочие материалы Terra Nova</h1>
     <p class="mat-hero__sub">Пособия, схема и рабочие инструменты для тех, кто разбирается с землей самостоятельно</p>
+    <?php if ($sales_open): ?>
     <p class="mat-promo"><span class="mat-promo__tag">-27%</span><span>Новогоднее предложение: скидка 27% на все материалы в честь 2027 года. Цены на странице уже указаны со скидкой</span></p>
+    <?php endif; ?>
     <?php if (!$sales_open): /*sales*/ ?><p class="mat-soon"><span class="mat-soon__dot" aria-hidden="true"></span>Скоро открытие продаж</p><?php endif; /*sales*/ ?>
 
     <div class="mat-preamble">
@@ -529,7 +531,7 @@ header('Content-Type: text/html; charset=utf-8');
         </a>
         <a class="mat-route" href="#item-full-system" data-select="full-system" data-focus="item-full-system">
           <span class="mat-route__q">Нужна вся система целиком</span>
-          <span class="mat-route__a"><span>Полный комплект со скидкой 27%</span><span class="mat-route__arrow" aria-hidden="true">→</span></span>
+          <span class="mat-route__a"><span><?= $sales_open ? 'Полный комплект со скидкой 27%' : 'Полный комплект материалов' ?></span><span class="mat-route__arrow" aria-hidden="true">→</span></span>
         </a>
       </div>
     </div>
@@ -542,7 +544,7 @@ header('Content-Type: text/html; charset=utf-8');
     <div class="mat-sec-head">
       <p class="eyebrow">Выгодные наборы</p>
       <h2>Комплекты материалов</h2>
-      <p class="lead">Собрали ключевые пособия, схему и таблицы в два набора, чтобы закрыть задачу целиком. В полном комплекте экономия до 14&nbsp;300&nbsp;₽ от покупки по отдельности без скидки.</p>
+      <p class="lead">Собрали ключевые пособия, схему и таблицы в два набора, чтобы закрыть задачу целиком.<?php if ($sales_open): ?> В полном комплекте экономия до 14&nbsp;300&nbsp;₽ от покупки по отдельности без скидки.<?php endif; ?></p>
     </div>
 
     <div class="mat-bundle-grid">
@@ -553,7 +555,7 @@ header('Content-Type: text/html; charset=utf-8');
       <?php if ($full): ?>
       <article class="mat-bundle mat-bundle--featured" id="item-full-system">
         <div class="mat-bundle__top">
-          <span class="mat-badge mat-badge--brass"><?= tn_h((string)($full['badge'] ?? 'Новогодняя скидка -27%')) ?></span>
+          <span class="mat-badge mat-badge--brass"><?= $sales_open ? tn_h((string)($full['badge'] ?? 'Новогодняя скидка -27%')) : 'Все 8 материалов' ?></span>
           <span class="mat-format"><?= tn_h((string)($full['format'] ?? 'ZIP-архив (PDF и XLSX)')) ?></span>
         </div>
         <h3><?= tn_h((string)$full['title']) ?></h3>
@@ -564,6 +566,7 @@ header('Content-Type: text/html; charset=utf-8');
           <?php endforeach; ?>
         </ul>
         <div class="mat-bundle__foot">
+          <?php if ($sales_open): ?>
           <div class="mat-price-group">
             <span class="mat-price"><?= tn_h(tn_rub((int)$full['price_rub'])) ?></span>
             <?php if (!empty($full['old_price_rub'])): ?>
@@ -572,6 +575,7 @@ header('Content-Type: text/html; charset=utf-8');
             <?php endif; ?>
           </div>
           <?php if (!empty($full['separate_rub'])): ?><p class="mat-sep-note">по отдельности без скидки — <?= tn_h(tn_rub((int)$full['separate_rub'])) ?></p><?php endif; ?>
+          <?php endif; ?>
           <?= tn_cta($sales_open, 'full-system', 'Купить за ' . tn_rub((int)$full['price_rub']), 'btn btn--primary') ?>
         </div>
       </article>
@@ -580,7 +584,7 @@ header('Content-Type: text/html; charset=utf-8');
       <?php if ($start): ?>
       <article class="mat-bundle" id="item-start-bundle">
         <div class="mat-bundle__top">
-          <span class="mat-badge mat-badge--pine"><?= tn_h((string)($start['badge'] ?? 'Новогодняя скидка -27%')) ?></span>
+          <span class="mat-badge mat-badge--pine"><?= $sales_open ? tn_h((string)($start['badge'] ?? 'Новогодняя скидка -27%')) : 'Стартовый набор' ?></span>
           <span class="mat-format"><?= tn_h((string)($start['format'] ?? 'ZIP-архив (PDF)')) ?></span>
         </div>
         <h3><?= tn_h((string)$start['title']) ?></h3>
@@ -591,6 +595,7 @@ header('Content-Type: text/html; charset=utf-8');
           <?php endforeach; ?>
         </ul>
         <div class="mat-bundle__foot">
+          <?php if ($sales_open): ?>
           <div class="mat-price-group">
             <span class="mat-price"><?= tn_h(tn_rub((int)$start['price_rub'])) ?></span>
             <?php if (!empty($start['old_price_rub'])): ?>
@@ -599,6 +604,7 @@ header('Content-Type: text/html; charset=utf-8');
             <?php endif; ?>
           </div>
           <?php if (!empty($start['separate_rub'])): ?><p class="mat-sep-note">по отдельности без скидки — <?= tn_h(tn_rub((int)$start['separate_rub'])) ?></p><?php endif; ?>
+          <?php endif; ?>
           <?= tn_cta($sales_open, 'start-bundle', 'Купить за ' . tn_rub((int)$start['price_rub']), 'btn btn--outline') ?>
         </div>
       </article>
@@ -635,6 +641,7 @@ header('Content-Type: text/html; charset=utf-8');
           <?php endforeach; ?>
         </ul>
         <div class="mat-card-foot-dark">
+          <?php if ($sales_open): ?>
           <span class="mat-price-group">
             <span class="mat-price-light"><?= tn_h(tn_rub((int)$scheme['price_rub'])) ?></span>
             <?php if (!empty($scheme['old_price_rub'])): ?>
@@ -642,6 +649,7 @@ header('Content-Type: text/html; charset=utf-8');
             <span class="mat-disc">-27%</span>
             <?php endif; ?>
           </span>
+          <?php endif; ?>
           <?= tn_cta($sales_open, 'land-scheme', 'Купить за ' . tn_rub((int)$scheme['price_rub']), 'btn btn--primary') ?>
         </div>
       </div>
@@ -698,6 +706,7 @@ header('Content-Type: text/html; charset=utf-8');
           <?php endforeach; ?>
         </ul>
         <div class="mat-manual-card__foot">
+          <?php if ($sales_open): ?>
           <span class="mat-price-group">
             <span class="mat-price-light"><?= tn_h(tn_rub((int)$m['price_rub'])) ?></span>
             <?php if (!empty($m['old_price_rub'])): ?>
@@ -705,6 +714,7 @@ header('Content-Type: text/html; charset=utf-8');
             <span class="mat-disc">-27%</span>
             <?php endif; ?>
           </span>
+          <?php endif; ?>
           <?= tn_cta($sales_open, $mCode, 'Купить за ' . tn_rub((int)$m['price_rub']), 'btn btn--primary btn--sm') ?>
         </div>
       </article>
@@ -721,7 +731,7 @@ header('Content-Type: text/html; charset=utf-8');
         <div>
           <h3>Шпаргалка по психологии торгов</h3>
           <p>Одностраничный лист PDF для рабочего стола на время аукциона. Помогает вовремя сделать паузу и остановиться ровно на заранее посчитанном лимите.</p>
-          <p class="mat-tool-card__note">Входит в набор «Психология торгов + Шпаргалка + Калькулятор предельной цены» (1&nbsp;500&nbsp;₽) и в полный комплект</p>
+          <p class="mat-tool-card__note">Входит в набор «Психология торгов + Шпаргалка + Калькулятор предельной цены»<?= $sales_open ? ' (1&nbsp;500&nbsp;₽)' : '' ?> и в полный комплект</p>
           <?= tn_cta($sales_open, 'auction-psychology', 'Выбрать набор за 1 500 ₽', 'mat-tool-card__link') ?>
         </div>
       </article>
@@ -745,7 +755,7 @@ header('Content-Type: text/html; charset=utf-8');
         <div>
           <h3>Калькулятор предельной цены</h3>
           <p>Готовая таблица XLSX на 3 вкладки: заполняете выделенные ячейки и сразу видите свой финансовый потолок по сделке с учетом всех скрытых расходов после покупки.</p>
-          <p class="mat-tool-card__note">Входит в набор «Психология торгов + Шпаргалка + Калькулятор предельной цены» (1&nbsp;500&nbsp;₽) и в полный комплект</p>
+          <p class="mat-tool-card__note">Входит в набор «Психология торгов + Шпаргалка + Калькулятор предельной цены»<?= $sales_open ? ' (1&nbsp;500&nbsp;₽)' : '' ?> и в полный комплект</p>
           <?= tn_cta($sales_open, 'auction-psychology', 'Выбрать набор за 1 500 ₽', 'mat-tool-card__link') ?>
         </div>
       </article>
