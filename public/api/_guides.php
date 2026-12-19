@@ -349,23 +349,61 @@ function tn_delivery_email(array $o, string $link): array
         . "ИП Грошева Ольга Николаевна, ИНН 371501385780, ОГРНИП 326784700130136\n"
         . "Это служебное письмо о вашем заказе. Рекламу по этому адресу я не отправляю.\n";
 
+    // HTML по Дизайн-системе v3: таблицы, инлайн-стили, одна колонка 620 px
     $hl = tn_h($link);
-    $html = '<!doctype html><html lang="ru"><body style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#2b2b2b;max-width:600px">'
-        . '<p>Здравствуйте!</p>'
-        . '<p>Спасибо за покупку. Гайд «' . tn_h($title) . '» можно скачать по кнопке:</p>'
-        . '<p><a href="' . $hl . '" style="display:inline-block;background:#2f4a36;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none">Скачать гайд</a></p>'
-        . '<p style="font-size:13px;color:#666">Если кнопка не нажимается, скопируйте ссылку: ' . $hl . '</p>'
-        . '<p>Ссылка работает ' . $days . ' дней, скачать можно до ' . $max . ' раз. Если ссылка перестала работать, напишите на ' . tn_h($contact) . ', пришлю новую.</p>'
-        . '<p>Заказ № ' . $n . ', сумма ' . tn_h($sum) . ', НДС не облагается. Кассовый чек придет отдельным письмом от ЮKassa.</p>'
-        . '<h3 style="font-size:16px">Условия возврата</h3><ol>'
-        . '<li>В течение 7 календарных дней с момента оплаты можно вернуть деньги полностью. Достаточно написать на ' . tn_h($contact) . ' с той почты, на которую пришел гайд, и указать номер заказа. Причину объяснять не нужно.</li>'
-        . '<li>Деньги вернутся тем же способом, которым вы платили, через ЮKassa, в течение 10 календарных дней после письма. Банку может понадобиться еще несколько дней, чтобы зачислить их.</li>'
-        . '<li>После возврата ссылка перестает работать, а скачанные копии нужно удалить.</li>'
-        . '<li>Если файл поврежден или не открывается, в течение 30 дней заменю его или верну деньги, на ваш выбор.</li>'
+    $hc = tn_h($contact);
+    $hs = tn_h($site);
+    $sans = "'IBM Plex Sans',Arial,Helvetica,sans-serif";
+    $serif = "Literata,Georgia,'Times New Roman',serif";
+    $mono = "'IBM Plex Mono','Courier New',monospace";
+    $p = 'margin:0 0 16px;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:#1B221C;';
+    $li = 'margin:0 0 10px;font-family:' . $sans . ';font-size:15px;line-height:1.6;color:#1B221C;';
+    $a = 'color:#2C6382;text-decoration:underline;';
+    $html = '<!doctype html><html lang="ru"><head><meta charset="utf-8">'
+        . '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only">'
+        . '<title>' . tn_h($subject) . '</title></head>'
+        . '<body style="margin:0;padding:0;background:#F4F3EE;">'
+        . '<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Ссылка на гайд «' . tn_h($title) . '» внутри письма.</div>'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4F3EE;"><tr><td align="center" style="padding:32px 12px;">'
+        . '<table role="presentation" width="620" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:620px;">'
+        // шапка: словесный знак между двумя линиями
+        . '<tr><td style="padding:0 0 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'
+        . '<tr><td style="border-top:1px solid #1B221C;font-size:0;line-height:0;height:1px;">&nbsp;</td></tr>'
+        . '<tr><td align="center" style="padding:16px 0 6px;font-family:' . $serif . ';font-size:22px;letter-spacing:0.26em;color:#1B221C;">TERRA&nbsp;NOVA</td></tr>'
+        . '<tr><td align="center" style="padding:0 0 16px;font-family:' . $sans . ';font-size:10px;letter-spacing:0.34em;color:#5C6659;">ЗЕМЕЛЬНЫЙ КАПИТАЛ</td></tr>'
+        . '<tr><td style="border-top:1px solid #1B221C;font-size:0;line-height:0;height:1px;">&nbsp;</td></tr>'
+        . '</table></td></tr>'
+        // карточка
+        . '<tr><td style="background:#FBFAF6;border:1px solid #D2D6C9;border-radius:16px;padding:40px 40px 32px;">'
+        . '<p style="margin:0 0 14px;font-family:' . $mono . ';font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#5C6659;">Гайд Terra Nova · заказ № ' . $n . '</p>'
+        . '<h1 style="margin:0 0 20px;font-family:' . $serif . ';font-weight:400;font-size:28px;line-height:1.2;color:#1B221C;">Ваш гайд <em style="color:#1E3D2B;">«' . tn_h($title) . '»</em> готов</h1>'
+        . '<p style="' . $p . '">Здравствуйте!</p>'
+        . '<p style="' . $p . '">Спасибо за покупку. Гайд можно скачать по кнопке ниже.</p>'
+        . '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 20px;"><tr>'
+        . '<td align="center" bgcolor="#B2622D" style="border-radius:999px;">'
+        . '<a href="' . $hl . '" style="display:inline-block;padding:15px 32px;font-family:' . $sans . ';font-size:16px;font-weight:600;line-height:18px;color:#FBFAF6;text-decoration:none;border-radius:999px;">Скачать гайд</a>'
+        . '</td></tr></table>'
+        . '<p style="margin:0 0 24px;font-family:' . $sans . ';font-size:13px;line-height:1.6;color:#5C6659;">Если кнопка не нажимается, скопируйте ссылку:<br><a href="' . $hl . '" style="' . $a . 'word-break:break-all;">' . $hl . '</a></p>'
+        . '<p style="' . $p . '">Ссылка работает ' . $days . ' дней, скачать можно до ' . $max . ' раз. Если ссылка перестала работать, напишите на <a href="mailto:' . $hc . '" style="' . $a . '">' . $hc . '</a>, пришлю новую.</p>'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px;"><tr>'
+        . '<td style="border-top:1px solid #D2D6C9;border-bottom:1px solid #D2D6C9;padding:14px 0;font-family:' . $sans . ';font-size:14px;line-height:1.6;color:#5C6659;">'
+        . 'Заказ № ' . $n . ' · сумма ' . tn_h($sum) . ', НДС не облагается.<br>Кассовый чек придет отдельным письмом от ЮKassa.</td></tr></table>'
+        . '<p style="margin:0 0 12px;font-family:' . $mono . ';font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#1E3D2B;">Условия возврата</p>'
+        . '<ol style="margin:0 0 20px;padding-left:20px;">'
+        . '<li style="' . $li . '">В течение 7 календарных дней с момента оплаты можно вернуть деньги полностью. Достаточно написать на ' . $hc . ' с той почты, на которую пришел гайд, и указать номер заказа. Причину объяснять не нужно.</li>'
+        . '<li style="' . $li . '">Деньги вернутся тем же способом, которым вы платили, через ЮKassa, в течение 10 календарных дней после письма. Банку может понадобиться еще несколько дней, чтобы зачислить их.</li>'
+        . '<li style="' . $li . '">После возврата ссылка перестает работать, а скачанные копии нужно удалить.</li>'
+        . '<li style="' . $li . '">Если файл поврежден или не открывается, в течение 30 дней заменю его или верну деньги, на ваш выбор.</li>'
         . '</ol>'
-        . '<p>Гайд можно использовать для себя. Пересылать, публиковать и продавать его нельзя. Полные условия: <a href="' . tn_h($site) . '/oferta/">' . tn_h($site) . '/oferta/</a></p>'
-        . '<p>Ольга Грошева, Terra Nova<br><span style="font-size:13px;color:#666">ИП Грошева Ольга Николаевна, ИНН 371501385780, ОГРНИП 326784700130136<br>Это служебное письмо о вашем заказе. Рекламу по этому адресу я не отправляю.</span></p>'
-        . '</body></html>';
+        . '<p style="' . $p . '">Гайд можно использовать для себя. Пересылать, публиковать и продавать его нельзя. Полные условия: <a href="' . $hs . '/oferta/" style="' . $a . '">' . $hs . '/oferta/</a></p>'
+        . '<p style="margin:24px 0 0;font-family:' . $serif . ';font-size:18px;line-height:1.4;color:#1B221C;">Ольга Грошева<br><span style="font-family:' . $sans . ';font-size:14px;color:#5C6659;">Terra Nova · земельный капитал</span></p>'
+        . '</td></tr>'
+        // подвал
+        . '<tr><td align="center" style="padding:24px 24px 0;font-family:' . $mono . ';font-size:11px;line-height:1.8;letter-spacing:0.04em;color:#5C6659;">'
+        . 'ИП Грошева Ольга Николаевна · ИНН 371501385780 · ОГРНИП 326784700130136<br>'
+        . '<a href="' . $hs . '/oferta/" style="' . $a . '">Оферта</a> · <a href="' . $hs . '/privacy/" style="' . $a . '">Политика конфиденциальности</a> · <a href="' . $hs . '" style="' . $a . '">terranov.ru</a><br>'
+        . 'Это служебное письмо о вашем заказе. Рекламу по этому адресу я не отправляю.</td></tr>'
+        . '</table></td></tr></table></body></html>';
 
     return [$subject, $text, $html];
 }

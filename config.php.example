@@ -23,7 +23,7 @@ return [
     'guides_dir'           => '/opt/terranova-guides',   // PDF-файлы, вне веб-корня
     'download_ttl_days'    => 7,
     'download_max'         => 5,
-    'guides_contact_email' => 'guides@terranov.ru',      // [ЗАПОЛНИТЬ] куда писать о возврате и ссылках
+    'guides_contact_email' => 'info@terranov.ru',        // куда писать о возврате и ссылках
     'allow_example_guides' => false,                     // true только на тестовом магазине
 
     // --- НОВОЕ: ЮKassa (Интеграция → Ключи API в личном кабинете) ---
@@ -33,16 +33,16 @@ return [
         'payment_subject' => 'service',   // признак предмета расчета в чеке, согласовать с бухгалтером
     ],
 
-    // --- НОВОЕ: SMTP для служебных писем (почта домена на Beget) ---
+    // --- НОВОЕ: SMTP для служебных писем (почта домена на Timeweb Cloud) ---
     'smtp' => [
-        'host'       => 'smtp.beget.com',
+        'host'       => 'smtp.timeweb.ru',
         'port'       => 465,
-        'encryption' => 'ssl',            // ssl для 465, starttls для 587
-        'user'       => 'noreply@terranov.ru',  // [ЗАПОЛНИТЬ] ящик, созданный в панели Beget
+        'encryption' => 'ssl',            // ssl для 465, starttls для 587 (оба есть у Timeweb)
+        'user'       => 'info@terranov.ru',     // ящик в почте Timeweb Cloud
         'pass'       => '',                     // [ЗАПОЛНИТЬ]
-        'from'       => 'noreply@terranov.ru',
+        'from'       => 'info@terranov.ru',
         'from_name'  => 'Terra Nova · Ольга Грошева',
-        'reply_to'   => 'guides@terranov.ru',   // [ЗАПОЛНИТЬ] живой ящик для ответов
+        'reply_to'   => 'info@terranov.ru',     // живой ящик для ответов
         'timeout'    => 15,
     ],
 ];
