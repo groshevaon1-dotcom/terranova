@@ -418,7 +418,7 @@ header('Content-Type: text/html; charset=utf-8');
   display:inline-flex; align-items:center; justify-content:center;
 }
 .mat-lightbox__close:hover{ background:#B2622D; border-color:#B2622D; color:#FFFFFF; }
-.mat-lightbox__body{ overflow:auto; max-height:min(56vh, 460px); text-align:center; }
+.mat-lightbox__body{ overflow:auto; max-height:82vh; text-align:center; }
 .mat-lightbox__body img{
   display:inline-block; max-width:100%; max-height:calc(90vh - 104px); width:auto; height:auto;
   border-radius:6px; border:1px solid #D8DDD4;
@@ -651,37 +651,37 @@ header('Content-Type: text/html; charset=utf-8');
     $free_items = [
       [
         'slug'  => 'karta-proverki',
-        'img'   => '/assets/materials/karta-proverki.webp',
+        'img'   => '/assets/materials/karta-proverki.webp?v=2',
         'title' => 'Карта проверки участка',
         'desc'  => 'Пять блоков перед покупкой, заявлением или торгами: юридическая чистота, градостроительство, физика участка, коммуникации и финансы.',
       ],
       [
         'slug'  => 'zemlya-bez-torgov',
-        'img'   => '/assets/materials/zemlya-bez-torgov.webp',
+        'img'   => '/assets/materials/zemlya-bez-torgov.webp?v=2',
         'title' => 'Земля у государства без торгов от 2 500 ₽: короткий маршрут',
         'desc'  => 'Обзорная памятка из 6 этапов по предварительному согласованию: кому подходит механизм, с чего начать и где чаще всего спотыкаются.',
       ],
       [
         'slug'  => '7-krasnyh-flagov',
-        'img'   => '/assets/materials/7-krasnyh-flagov.webp',
+        'img'   => '/assets/materials/7-krasnyh-flagov.webp?v=2',
         'title' => '7 красных флагов на участке, из-за которых лучше пройти мимо',
         'desc'  => 'Семь самых частых причин подозрительно низкой цены: охранные зоны, отсутствие законного подъезда и скрытые ограничения.',
       ],
       [
         'slug'  => 'slovar-sokrashcheniy',
-        'img'   => '/assets/materials/slovar-sokrashcheniy.webp',
+        'img'   => '/assets/materials/slovar-sokrashcheniy.webp?v=2',
         'title' => 'Словарь земельных сокращений на одном листе',
         'desc'  => '18 терминов, которые встречаются в выписках, градостроительных планах и извещениях о торгах, объясненных простым языком.',
       ],
       [
         'slug'  => '5-shagov-torgi',
-        'img'   => '/assets/materials/5-shagov-torgi.webp',
+        'img'   => '/assets/materials/5-shagov-torgi.webp?v=2',
         'title' => '5 шагов перед первыми торгами на torgi.gov.ru',
         'desc'  => 'Подготовительный маршрут до подачи заявки: электронная подпись, регистрация и настройка рабочего места без технической спешки.',
       ],
       [
         'slug'  => 'chek-list-proverki',
-        'img'   => '/assets/materials/chek-list-proverki.webp',
+        'img'   => '/assets/materials/chek-list-proverki.webp?v=2',
         'title' => 'Чек-лист проверки участка',
         'desc'  => 'Лист для распечатки и выезда на осмотр с полями под адрес, кадастровый номер, площадь и ключевые пункты проверки на месте.',
       ],
@@ -799,9 +799,9 @@ header('Content-Type: text/html; charset=utf-8');
     <?php if ($scheme): ?>
     <div class="mat-cat-label" id="scheme">Схема (1)</div>
     <article class="mat-scheme-card" id="item-land-scheme">
-      <button class="mat-zoom-btn" type="button" data-zoom="/assets/materials/scheme.webp" data-zoom-title="Полная схема работы с землей (12 блоков, PDF)" aria-label="Увеличить превью: Полная схема работы с землей">
+      <button class="mat-zoom-btn" type="button" data-zoom="/assets/materials/scheme.webp?v=2" data-zoom-title="Полная схема работы с землей (12 блоков, PDF)" aria-label="Увеличить превью: Полная схема работы с землей">
         <div class="mat-doc-preview">
-          <img src="/assets/materials/scheme.webp" width="1100" height="805" loading="lazy" alt="Полная схема работы с землей — 12 блоков стратегий на одном листе">
+          <img src="/assets/materials/scheme.webp?v=2" width="1100" height="805" loading="lazy" alt="Полная схема работы с землей — 12 блоков стратегий на одном листе">
         </div>
         <span class="mat-zoom-pill" aria-hidden="true">Увеличить</span>
       </button>
