@@ -805,3 +805,13 @@ a:hover{ color:var(--forest); }
   font-size:14px; line-height:1.5; color:#E8EFE6;
 }
 .form__prep-tip a{ color:#F2E2D0; text-decoration:underline; }
+
+/* Аккуратная текстовая ссылка на бесплатный материал в карточке пути */
+.way__link{
+  display:inline-flex; align-items:center; gap:6px;
+  margin-top:10px; font-size:14px; font-weight:500;
+  color:#F2DEC6; text-decoration:none;
+  border-bottom:1px solid rgba(242,222,198,.45); padding-bottom:2px;
+  align-self:flex-start; transition:color .15s, border-color .15s;
+}
+.way__link:hover{ color:#FFFFFF; border-color:#FFFFFF; }
