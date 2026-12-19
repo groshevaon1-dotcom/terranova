@@ -825,6 +825,16 @@ header('Content-Type: text/html; charset=utf-8');
 .mat-tool-card__link:hover{ color:#8C491A; }
 .mat-buy{ background:#FFFFFF; }
 </style>
+
+<style>
+.nav a.nav__materials{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #B2622D;border-radius:999px;background:#F4EAE1;color:#9B5020;font-weight:600}
+.nav a.nav__materials:hover,.nav a.nav__materials.is-active{background:#B2622D;color:#FFFFFF}
+.nav__count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#B2622D;color:#FFFFFF;font-size:11px;font-weight:600;line-height:1}
+.nav a.nav__materials:hover .nav__count,.nav a.nav__materials.is-active .nav__count{background:#FFFFFF;color:#B2622D}
+@media (max-width:1023px){.nav.is-open a.nav__materials{width:auto;margin:8px 0;padding:10px 16px;border-bottom:1px solid #B2622D}}
+.hero__materials{display:inline-flex;margin-top:14px;font-weight:600;color:#9B5020;text-decoration:underline;text-underline-offset:4px}
+.hero__materials:hover{color:#1E3D2B}
+</style>
 </head>
 <body>
 
@@ -854,7 +864,7 @@ header('Content-Type: text/html; charset=utf-8');
       <a href="/#uslugi">Личные цели</a>
       <a href="/biznes/">Бизнес-задачи</a>
       <a href="/nastavnichestvo/">Наставничество</a>
-      <a href="/materials/" class="is-active" aria-current="page">Материалы</a>
+      <a href="/materials/" class="nav__materials is-active" aria-current="page">Материалы <span class="nav__count" aria-hidden="true">8</span></a>
       <a href="/#kak">Как работаю</a>
       <a href="/#sdelki">Сделки</a>
       <a href="/#faq">Вопросы</a>
