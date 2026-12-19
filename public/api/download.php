@@ -1,5 +1,5 @@
 <?php
-// Скачивание купленного гайда по личной ссылке из письма.
+// Скачивание купленного материала по личной ссылке из письма.
 // Ссылка живет 7 дней и дает до 5 скачиваний (значения в config.php).
 // Файлы лежат вне веб-корня, в папке guides_dir.
 declare(strict_types=1);
@@ -8,7 +8,7 @@ require __DIR__ . '/_guides.php';
 function download_page(int $code, string $title, string $text): void
 {
     $c = tn_config();
-    $contact = (string)($c['guides_contact_email'] ?? 'privacy@terranov.ru');
+    $contact = (string)($c['guides_contact_email'] ?? 'info@terranov.ru');
     http_response_code($code);
     header('Content-Type: text/html; charset=utf-8');
     header('X-Robots-Tag: noindex, nofollow');
@@ -52,17 +52,24 @@ if (!(int)$t['alive']) {
     download_page(410, 'Срок ссылки закончился', 'Ссылка была рабочей 7 дней, и этот срок прошел.');
 }
 if ((int)$t['downloads'] >= (int)$t['max_downloads']) {
-    download_page(410, 'Скачиваний больше не осталось', 'По этой ссылке гайд уже скачали максимальное число раз.');
+    download_page(410, 'Скачиваний больше не осталось', 'По этой ссылке материалы уже скачали максимальное число раз.');
 }
 
-// Файл из каталога: только имя без путей, только PDF, только внутри guides_dir
+// Файл из каталога: только имя без путей, разрешенные расширения PDF, XLSX и ZIP, только внутри guides_dir
+$allowedMime = [
+    'pdf'  => 'application/pdf',
+    'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'zip'  => 'application/zip',
+];
 $guide = tn_guides_catalog()[(string)$t['guide_code']] ?? null;
 $file = (string)($guide['file'] ?? '');
 $dir = realpath((string)(tn_config()['guides_dir'] ?? ''));
-$path = ($dir && preg_match('/^[A-Za-z0-9._-]{1,120}\.pdf$/', $file)) ? realpath($dir . DIRECTORY_SEPARATOR . $file) : false;
+$ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+$validName = preg_match('/^[A-Za-z0-9._-]{1,120}\.(pdf|xlsx|zip)$/i', $file) === 1 && isset($allowedMime[$ext]);
+$path = ($dir && $validName) ? realpath($dir . DIRECTORY_SEPARATOR . $file) : false;
 if (!$path || strpos($path, $dir . DIRECTORY_SEPARATOR) !== 0 || !is_file($path) || !is_readable($path)) {
     tn_log('download_missing', 'order#' . $t['order_id']);
-    tn_notify_telegram_text('Нет файла гайда для заказа № ' . $t['order_id'] . '. Проверьте папку с гайдами на сервере.');
+    tn_notify_telegram_text('Нет файла материала для заказа № ' . $t['order_id'] . '. Проверьте папку с материалами на сервере.');
     download_page(503, 'Файл временно недоступен', 'Я уже получила сигнал и скоро все поправлю.');
 }
 
@@ -73,13 +80,13 @@ $st = $db->prepare(
 );
 $st->execute([$t['id']]);
 if ($st->rowCount() === 0) {
-    download_page(410, 'Скачиваний больше не осталось', 'По этой ссылке гайд уже скачали максимальное число раз.');
+    download_page(410, 'Скачиваний больше не осталось', 'По этой ссылке материалы уже скачали максимальное число раз.');
 }
 tn_log('download_ok', 'order#' . $t['order_id']);
 
-$name = 'terranova-' . (string)$t['guide_code'] . '.pdf';
+$name = 'terranova-' . (string)$t['guide_code'] . '.' . $ext;
 while (ob_get_level() > 0) ob_end_clean();
-header('Content-Type: application/pdf');
+header('Content-Type: ' . $allowedMime[$ext]);
 header('Content-Length: ' . filesize($path));
 header('Content-Disposition: attachment; filename="' . $name . '"');
 header('X-Content-Type-Options: nosniff');
