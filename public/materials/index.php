@@ -780,6 +780,50 @@ header('Content-Type: text/html; charset=utf-8');
   .mat-buy-card{ padding:22px; }
   .mat-info-card{ padding:22px; }
 }
+
+/* ===== Светлая палитра (правка Ольги: меньше зеленого) ===== */
+.mat-hero{ background:#F4F1EA; background-image:none; color:#1E3D2B; padding:56px 0 64px; }
+.mat-hero h1{ color:#1E3D2B; }
+.mat-hero__sub{ color:#4A554A; }
+.mat-hero__eyebrow{ color:#8C5225; }
+.mat-preamble{ background:transparent; border:0; padding:0; }
+.mat-preamble__lead{ color:#333A31; }
+.mat-pillar{ background:#FFFFFF; border:1px solid #D8DDD4; box-shadow:0 3px 14px rgba(24,40,28,.06); }
+.mat-pillar__num{ color:#B2622D; font-weight:600; }
+.mat-pillar h2{ color:#1E3D2B; }
+.mat-pillar p{ color:#4A554A; }
+.mat-routes__label{ color:#2C5439; }
+.mat-route{ background:#EEF3F5; border:1px solid #D8DDD4; color:#1E3D2B; }
+.mat-route:hover{ background:#FFFFFF; border-color:#B2622D; color:#1E3D2B; }
+.mat-route__q{ color:#4A554A; }
+.mat-route__a{ color:#1E3D2B; }
+.mat-bundles{ background:#FFFFFF; border-top:1px solid #E4E1D8; border-bottom:1px solid #E4E1D8; }
+.mat-bundle{ background:#F7F5F0; }
+.mat-bundle--featured{ background:#FFFFFF; border:2px solid #1E3D2B; }
+.mat-badge--pine{ background:#DCE9D5; color:#1E3D2B; }
+.mat-catalog{ background:#F4F1EA; background-image:none; color:#1E3D2B; }
+.mat-catalog h2{ color:#1E3D2B; }
+.mat-cat-label{ color:#8C5225; }
+.mat-cat-label::after{ background:#D8DDD4; }
+.mat-scheme-card,.mat-manual-card{ background:#FFFFFF; border:1px solid #D8DDD4; box-shadow:0 3px 14px rgba(24,40,28,.06); }
+.mat-doc-preview{ background:#EBF0EC; border-radius:12px; padding:24px; }
+.mat-doc-preview img{ box-shadow:0 12px 26px rgba(24,40,28,.18); }
+.mat-sheet{ background:#F1F4F1; border-radius:10px; padding:14px; }
+.mat-sheet::before{ display:none; }
+.mat-sheet img{ box-shadow:0 8px 18px rgba(24,40,28,.18); border:1px solid #D8DDD4; }
+.mat-scheme-info h3,.mat-manual-card h3,.mat-tool-card h3{ color:#1E3D2B; }
+.mat-scheme-info__sub,.mat-manual-card__meta,.mat-tool-card__note{ color:#8C5225; }
+.mat-scheme-info p,.mat-manual-card__desc{ color:#333A31; }
+.mat-dark-list li{ color:#333A31; }
+.mat-dark-list li::before{ background:#B2622D; }
+.mat-card-foot-dark,.mat-manual-card__foot{ border-top:1px solid #E4E1D8; }
+.mat-price-light{ color:#1E3D2B; }
+.mat-tool-card{ background:#FFFFFF; border:1px solid #D8DDD4; }
+.mat-tool-card p{ color:#4A554A; }
+.mat-tool-card__thumb img{ border:1px solid #D8DDD4; box-shadow:0 6px 14px rgba(24,40,28,.16); }
+.mat-tool-card__link{ color:#B2622D; }
+.mat-tool-card__link:hover{ color:#8C491A; }
+.mat-buy{ background:#FFFFFF; }
 </style>
 </head>
 <body>
@@ -829,10 +873,6 @@ header('Content-Type: text/html; charset=utf-8');
 <!-- ===================== HERO И ПРЕАМБУЛА ===================== -->
 <section class="mat-hero">
   <div class="wrap">
-    <div class="mat-hero__bar">
-      <span>TERRA NOVA</span>
-      <span>ЗЕМЛЯ С ОЛЬГОЙ ГРОШЕВОЙ</span>
-    </div>
 
     <p class="mat-hero__eyebrow">8 готовых материалов для самостоятельной работы</p>
     <h1>Рабочие материалы Terra Nova</h1>
