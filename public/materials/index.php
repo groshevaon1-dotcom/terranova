@@ -740,22 +740,7 @@ header('Content-Type: text/html; charset=utf-8');
       <?php endforeach; ?>
     </div>
 
-      </article>
-
-      <article class="mat-tool-card">
-        <button class="mat-zoom-btn mat-tool-card__thumb" type="button" data-zoom="/assets/materials/calc.webp" data-zoom-title="Калькулятор предельной цены на торгах (XLSX, 3 вкладки)" aria-label="Увеличить превью: Калькулятор предельной цены">
-          <img src="/assets/materials/calc.webp" width="360" height="339" loading="lazy" alt="Калькулятор предельной цены на торгах (XLSX)">
-        </button>
-        <div>
-          <h3>Калькулятор предельной цены</h3>
-          <p>Готовая таблица XLSX на 3 вкладки: заполняете выделенные ячейки и сразу видите свой финансовый потолок по сделке с учетом всех скрытых расходов после покупки.</p>
-          <p class="mat-tool-card__note">Входит в набор «Психология торгов + Шпаргалка + Калькулятор предельной цены»<?= $sales_open ? ' (1&nbsp;500&nbsp;₽)' : '' ?> и в полный комплект</p>
-          <?= tn_cta($sales_open, 'auction-psychology', 'Выбрать набор за 1 500 ₽', 'mat-tool-card__link') ?>
-        </div>
-      </article>
-    </div>
-
-    <!-- Подсекция 4: НАЧАТЬ БЕСПЛАТНО -->
+    <!-- Подсекция 3: НАЧАТЬ БЕСПЛАТНО -->
     <div class="mat-cat-label" id="free-materials">Начать бесплатно</div>
     <article class="mat-free-card" id="item-checklist">
       <button class="mat-zoom-btn mat-free-card__thumb" type="button" data-zoom="/assets/materials/checklist.webp" data-zoom-title="Чек-лист проверки участка (PDF, 1 стр.)" aria-label="Увеличить превью: Чек-лист проверки участка">
