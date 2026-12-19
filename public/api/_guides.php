@@ -376,9 +376,9 @@ function tn_delivery_email(array $o, string $link): array
         . '</td></tr></table>'
         . '<p style="margin:0 0 22px;font-family:' . $sans . ';font-size:13px;line-height:1.6;color:#5C6659;">Если кнопка не нажимается, скопируйте ссылку:<br><a href="' . $hl . '" style="' . $a . 'word-break:break-all;">' . $hl . '</a></p>'
         . '<p style="' . $p . '">Ссылка работает ' . $days . ' дней, скачать можно до ' . $max . ' раз. Если ссылка перестала работать, напишите на <a href="mailto:' . $hc . '" style="' . $a . '">' . $hc . '</a>, пришлю новую.</p>'
-        // плашка с заказом, как блок «Коротко о лоте» в v3
+        // плашка с заказом: светлая хвоя из v3 (#CFE0C6, текст #2C5439)
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px;"><tr>'
-        . '<td bgcolor="#F2E2D0" style="background:#F2E2D0;border-radius:12px;padding:18px;font-family:' . $sans . ';color:#4A3A2C;">'
+        . '<td bgcolor="#CFE0C6" style="background:#CFE0C6;border-radius:12px;padding:18px;font-family:' . $sans . ';color:#2C5439;">'
         . '<div style="font-size:16px;font-weight:600;line-height:1.4;">Заказ № ' . $n . '</div>'
         . '<div style="font-size:15px;line-height:1.6;margin-top:6px;">Сумма ' . tn_h($sum) . ', НДС не облагается. Кассовый чек придет отдельным письмом от ЮKassa.</div>'
         . '</td></tr></table>'
