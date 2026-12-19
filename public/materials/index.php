@@ -62,703 +62,334 @@ header('Content-Type: text/html; charset=utf-8');
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260928">
 <link rel="stylesheet" href="/assets/css/style.css?v=20260926a">
 <style>
-/* ===== Витрина материалов Terra Nova (Дизайн-система v3) ===== */
-.mat-hero{
-  background:var(--forest);
-  background-image:
-    linear-gradient(rgba(207,224,198,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(207,224,198,.055) 1px, transparent 1px);
-  background-size:48px 48px;
-  color:var(--text-inv);
-  padding:48px 0 64px;
+/* ===== Витрина материалов Terra Nova (Светлая Дизайн-система v3) ===== */
+[id]{ scroll-margin-top:96px; }
+
+.nav a.nav__materials{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:6px 12px; border:1px solid #B2622D; border-radius:999px;
+  background:#F4EAE1; color:#9B5020; font-weight:600;
 }
-.mat-hero__bar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:16px;
-  padding-bottom:16px;
-  margin-bottom:36px;
-  border-bottom:1px solid rgba(244,243,238,.28);
-  font-size:12px;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:rgba(244,243,238,.78);
+.nav a.nav__materials:hover,
+.nav a.nav__materials.is-active{ background:#B2622D; color:#FFFFFF; }
+.nav__count{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:18px; height:18px; padding:0 5px; border-radius:999px;
+  background:#B2622D; color:#FFFFFF; font-size:11px; font-weight:600; line-height:1;
 }
+.nav a.nav__materials:hover .nav__count,
+.nav a.nav__materials.is-active .nav__count{ background:#FFFFFF; color:#B2622D; }
+@media (max-width:1023px){
+  .nav.is-open a.nav__materials{ width:auto; margin:8px 0; padding:10px 16px; border-bottom:1px solid #B2622D; }
+}
+
+/* Hero */
+.mat-hero{ background:#F4F1EA; color:#1E3D2B; padding:52px 0 60px; }
 .mat-hero__eyebrow{
-  font-size:12px;
-  font-weight:600;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:#D9A773;
-  margin:0 0 12px;
+  font-size:12px; font-weight:600; letter-spacing:.16em;
+  text-transform:uppercase; color:#8C5225; margin:0 0 12px;
 }
-.mat-hero h1{
-  color:var(--text-inv);
-  font-size:clamp(34px, 4.6vw, 54px);
-  line-height:1.06;
-  max-width:18ch;
+.mat-hero h1{ color:#1E3D2B; font-size:clamp(34px, 4.6vw, 54px); line-height:1.06; max-width:18ch; }
+.mat-hero__sub{ font-size:clamp(18px, 1.8vw, 22px); line-height:1.45; color:#4A554A; max-width:56ch; margin:16px 0 0; }
+.mat-promo{
+  display:inline-flex; align-items:center; gap:12px; margin:22px 0 0;
+  padding:10px 18px 10px 10px; background:#F4EAE1; border:1px solid #E2C4A8;
+  border-radius:999px; font-size:15px; line-height:1.4; color:#6E3A17; max-width:100%;
 }
-.mat-hero__sub{
-  font-size:clamp(18px, 1.8vw, 22px);
-  line-height:1.45;
-  color:rgba(244,243,238,.88);
-  max-width:56ch;
-  margin:16px 0 0;
+.mat-promo__tag{
+  flex:0 0 auto; padding:4px 10px; border-radius:999px;
+  background:#B2622D; color:#FFFFFF; font-weight:600; font-size:13px;
 }
-.mat-preamble{
-  margin-top:32px;
-  padding:28px;
-  border-radius:var(--radius-md);
-  background:rgba(251,250,246,.07);
-  border:1px solid rgba(207,224,198,.2);
-}
-.mat-preamble__lead{
-  font-size:17px;
-  line-height:1.6;
-  color:var(--text-inv);
-  max-width:72ch;
-  margin:0 0 22px;
-}
-.mat-pillars{
-  display:grid;
-  grid-template-columns:repeat(3, 1fr);
-  gap:18px;
-}
+.mat-preamble{ margin-top:28px; }
+.mat-preamble__lead{ font-size:17px; line-height:1.6; color:#333A31; max-width:72ch; margin:0 0 20px; }
+.mat-pillars{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
 .mat-pillar{
-  background:rgba(16,35,24,.55);
-  border:1px solid rgba(207,224,198,.16);
-  border-radius:12px;
-  padding:18px 20px;
+  background:#FFFFFF; border:1px solid #D8DDD4; border-radius:14px;
+  padding:20px 22px; box-shadow:0 3px 14px rgba(24,40,28,.05);
 }
 .mat-pillar__num{
-  display:inline-block;
-  font-family:var(--font-display);
-  font-size:13px;
-  color:#D9A773;
-  letter-spacing:.08em;
-  margin-bottom:6px;
+  display:inline-block; font-family:var(--font-display);
+  font-size:13px; font-weight:600; color:#B2622D; letter-spacing:.08em; margin-bottom:6px;
 }
-.mat-pillar h2{
-  font-family:var(--font-display);
-  font-size:19px;
-  line-height:1.25;
-  color:var(--text-inv);
-  margin:0 0 8px;
-}
-.mat-pillar p{
-  font-size:14.5px;
-  line-height:1.55;
-  color:rgba(244,243,238,.82);
-  margin:0;
-}
-.mat-routes{
-  margin-top:28px;
-}
+.mat-pillar h2{ font-family:var(--font-display); font-size:19px; line-height:1.25; color:#1E3D2B; margin:0 0 8px; }
+.mat-pillar p{ font-size:14.5px; line-height:1.55; color:#4A554A; margin:0; }
+
+/* Интерактивные маршруты «С чего начать» */
+.mat-routes{ margin-top:28px; }
 .mat-routes__label{
-  font-size:12px;
-  font-weight:600;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:var(--shoot);
-  margin:0 0 12px;
+  font-size:12px; font-weight:600; letter-spacing:.14em;
+  text-transform:uppercase; color:#2C5439; margin:0 0 12px;
 }
-.mat-routes__grid{
-  display:grid;
-  grid-template-columns:repeat(4, 1fr);
-  gap:12px;
-}
+.mat-routes__grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; }
 .mat-route{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:8px;
-  padding:14px 16px;
-  border-radius:12px;
-  background:rgba(251,250,246,.05);
-  border:1px solid rgba(207,224,198,.18);
-  color:var(--text-inv);
-  text-decoration:none;
-  transition:border-color .2s ease, background .2s ease;
+  display:flex; flex-direction:column; justify-content:space-between; gap:10px;
+  padding:15px 16px; border-radius:12px; background:#EEF3F5; border:1px solid #D4DFE4;
+  color:#1E3D2B; text-decoration:none;
+  transition:transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
 }
 .mat-route:hover{
-  color:var(--text-inv);
-  border-color:#D9A773;
-  background:rgba(251,250,246,.1);
+  transform:translateY(-2px); background:#FFFFFF; border-color:#B2622D;
+  box-shadow:0 8px 20px rgba(24,40,28,.08); color:#1E3D2B;
 }
-.mat-route__q{
-  font-size:13.5px;
-  color:rgba(244,243,238,.74);
-  line-height:1.4;
-}
+.mat-route__q{ font-size:13.5px; color:#4A554A; line-height:1.4; }
 .mat-route__a{
-  font-size:14.5px;
-  font-weight:600;
-  color:var(--shoot);
-  line-height:1.35;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  font-size:14.5px; font-weight:600; color:#1E3D2B; line-height:1.35;
 }
+.mat-route__arrow{ color:#B2622D; font-weight:600; flex:0 0 auto; transition:transform .18s ease; }
+.mat-route:hover .mat-route__arrow{ transform:translateX(3px); }
 
-/* ===== Комплекты ===== */
-.mat-bundles{
-  padding:64px 0;
-  background:var(--bg);
+/* Подсветка карточки после перехода из «С чего начать» */
+@keyframes matPulse{
+  0%{ box-shadow:0 0 0 0 rgba(178,98,45,.45); border-color:#B2622D; }
+  70%{ box-shadow:0 0 0 10px rgba(178,98,45,0); border-color:#B2622D; }
+  100%{ box-shadow:0 3px 14px rgba(24,40,28,.06); }
 }
-.mat-sec-head{
-  margin-bottom:32px;
-}
-.mat-sec-head h2{
-  margin-top:6px;
-}
-.mat-bundle-grid{
-  display:grid;
-  grid-template-columns:1.12fr .88fr;
-  gap:24px;
-  align-items:stretch;
-}
+.is-highlighted{ animation:matPulse 1.8s ease-out 1; border-color:#B2622D !important; }
+
+/* Комплекты */
+.mat-bundles{ padding:64px 0; background:#FFFFFF; border-top:1px solid #E4E1D8; border-bottom:1px solid #E4E1D8; }
+.mat-sec-head{ margin-bottom:32px; }
+.mat-sec-head h2{ margin-top:6px; color:#1E3D2B; }
+.mat-bundle-grid{ display:grid; grid-template-columns:1.12fr .88fr; gap:24px; align-items:stretch; }
 .mat-bundle{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius-md);
-  padding:30px;
-  box-shadow:var(--shadow-soft);
+  position:relative; display:flex; flex-direction:column;
+  background:#F7F5F0; border:1px solid #D8DDD4; border-radius:var(--radius-md);
+  padding:30px; box-shadow:0 3px 14px rgba(24,40,28,.05);
 }
-.mat-bundle--featured{
-  border:2px solid var(--forest);
-  background:linear-gradient(180deg, #FBFAF6 0%, #F3F6F1 100%);
-}
-.mat-bundle__top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:14px;
-}
-.mat-badge{
-  display:inline-flex;
-  align-items:center;
-  padding:5px 12px;
-  border-radius:var(--radius-pill);
-  font-size:12.5px;
-  font-weight:600;
-  letter-spacing:.03em;
-}
-.mat-badge--brass{
-  background:var(--brass);
-  color:var(--text-inv);
-}
-.mat-badge--pine{
-  background:var(--shoot);
-  color:var(--forest);
-}
-.mat-format{
-  font-size:13px;
-  color:var(--text-2);
-  font-weight:500;
-}
-.mat-bundle h3{
-  font-size:clamp(22px, 2.2vw, 27px);
-  line-height:1.18;
-  margin:0 0 12px;
-}
-.mat-bundle__desc{
-  font-size:15.5px;
-  color:var(--text-2);
-  margin:0 0 18px;
-}
-.mat-checklist{
-  list-style:none;
-  margin:0 0 24px;
-  padding:0;
-  display:grid;
-  gap:10px;
-}
-.mat-checklist li{
-  position:relative;
-  padding-left:20px;
-  font-size:14.5px;
-  line-height:1.5;
-  color:var(--text);
-}
-.mat-checklist li::before{
-  content:"";
-  position:absolute;
-  left:0;
-  top:8px;
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--brass);
-}
+.mat-bundle--featured{ background:#FFFFFF; border:2px solid #1E3D2B; }
+.mat-bundle__top{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+.mat-badge{ display:inline-flex; align-items:center; padding:5px 12px; border-radius:999px; font-size:12.5px; font-weight:600; letter-spacing:.03em; }
+.mat-badge--brass{ background:#B2622D; color:#FFFFFF; }
+.mat-badge--pine{ background:#DCE9D5; color:#1E3D2B; }
+.mat-format{ font-size:13px; color:#5C6659; font-weight:500; }
+.mat-bundle h3{ font-size:clamp(22px, 2.2vw, 27px); line-height:1.18; margin:0 0 12px; color:#1E3D2B; }
+.mat-bundle__desc{ font-size:15.5px; color:#4A554A; margin:0 0 18px; }
+.mat-checklist{ list-style:none; margin:0 0 24px; padding:0; display:grid; gap:10px; }
+.mat-checklist li{ position:relative; padding-left:20px; font-size:14.5px; line-height:1.5; color:#1B221C; }
+.mat-checklist li::before{ content:""; position:absolute; left:0; top:8px; width:7px; height:7px; border-radius:50%; background:#B2622D; }
 .mat-bundle__foot{
-  margin-top:auto;
-  padding-top:18px;
-  border-top:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  flex-wrap:wrap;
+  margin-top:auto; padding-top:18px; border-top:1px solid #E4E1D8;
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
 }
-.mat-price-group{
-  display:flex;
-  align-items:baseline;
-  gap:10px;
+.mat-price-group{ display:inline-flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.mat-price{ font-family:var(--font-display); font-size:30px; font-weight:600; color:#1E3D2B; line-height:1; }
+.mat-old-price{ font-size:16px; color:#7A8277; text-decoration:line-through; }
+.mat-disc{
+  display:inline-block; padding:2px 8px; border-radius:999px;
+  background:#F4EAE1; border:1px solid #E2C4A8; color:#9B5020;
+  font-size:12px; font-weight:600; align-self:center;
 }
-.mat-price{
-  font-family:var(--font-display);
-  font-size:30px;
-  font-weight:600;
-  color:var(--forest);
-  line-height:1;
-}
-.mat-old-price{
-  font-size:16px;
-  color:var(--text-2);
-  text-decoration:line-through;
-}
+.mat-sep-note{ flex-basis:100%; margin:-6px 0 0; font-size:13px; color:#7A8277; }
 
-/* ===== Темная витрина категорий (в духе референса с реальными превью) ===== */
-.mat-catalog{
-  background:var(--forest);
-  background-image:
-    linear-gradient(rgba(207,224,198,.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(207,224,198,.05) 1px, transparent 1px);
-  background-size:44px 44px;
-  color:var(--text-inv);
-  padding:72px 0;
-}
-.mat-catalog h2{
-  color:var(--text-inv);
-}
+/* Каталог 8 материалов */
+.mat-catalog{ background:#F4F1EA; color:#1E3D2B; padding:68px 0; }
+.mat-catalog h2{ color:#1E3D2B; }
+.mat-catalog__hint{ font-size:14.5px; color:#5C6659; margin:8px 0 0; }
 .mat-cat-label{
-  display:flex;
-  align-items:center;
-  gap:16px;
-  margin:44px 0 24px;
-  font-size:13px;
-  font-weight:600;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:#D9A773;
+  display:flex; align-items:center; gap:16px; margin:40px 0 22px;
+  font-size:13px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:#8C5225;
 }
-.mat-cat-label::after{
-  content:"";
-  flex:1;
-  height:1px;
-  background:rgba(244,243,238,.18);
+.mat-cat-label::after{ content:""; flex:1; height:1px; background:#D8DDD4; }
+
+/* Кнопка-зум на превью */
+.mat-zoom-btn{
+  position:relative; display:block; width:100%; padding:0; border:0;
+  background:transparent; cursor:zoom-in; text-align:left;
 }
+.mat-zoom-pill{
+  position:absolute; right:10px; bottom:10px; z-index:2;
+  display:inline-flex; align-items:center; gap:5px;
+  padding:5px 10px; border-radius:999px;
+  background:rgba(30,61,43,.86); color:#FFFFFF;
+  font-family:var(--font-body); font-size:12px; font-weight:500; line-height:1;
+  transition:background .15s ease, transform .15s ease;
+}
+.mat-zoom-btn:hover .mat-zoom-pill{ background:#B2622D; transform:scale(1.03); }
+.mat-zoom-btn:focus-visible{ outline:2px solid #B2622D; outline-offset:4px; border-radius:8px; }
+
 .mat-scheme-card{
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:36px;
-  align-items:center;
-  padding:32px;
-  border-radius:var(--radius-md);
-  background:rgba(251,250,246,.06);
-  border:1px solid rgba(207,224,198,.2);
+  display:grid; grid-template-columns:1.05fr .95fr; gap:36px; align-items:center;
+  padding:32px; border-radius:var(--radius-md); background:#FFFFFF;
+  border:1px solid #D8DDD4; box-shadow:0 3px 14px rgba(24,40,28,.06);
 }
-.mat-doc-preview{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:8px;
-}
+.mat-doc-preview{ background:#EBF0EC; border-radius:12px; padding:22px; }
 .mat-doc-preview img{
-  width:100%;
-  height:auto;
-  border-radius:4px;
-  background:#FBFAF6;
-  padding:6px;
-  transform:rotate(-1.2deg);
-  box-shadow:0 18px 36px rgba(7,18,12,.45);
+  width:100%; height:auto; border-radius:4px; background:#FBFAF6; padding:6px;
+  box-shadow:0 12px 26px rgba(24,40,28,.18); transition:transform .2s ease;
 }
-.mat-scheme-info h3{
-  color:var(--text-inv);
-  font-size:clamp(24px, 2.5vw, 32px);
-  line-height:1.15;
-  margin:0 0 10px;
-}
-.mat-scheme-info__sub{
-  color:#D9A773;
-  font-size:15px;
-  margin:0 0 14px;
-}
-.mat-scheme-info p{
-  color:rgba(244,243,238,.88);
-  font-size:15.5px;
-  line-height:1.58;
-}
-.mat-dark-list{
-  list-style:none;
-  margin:14px 0 22px;
-  padding:0;
-  display:grid;
-  gap:8px;
-}
-.mat-dark-list li{
-  position:relative;
-  padding-left:16px;
-  font-size:14px;
-  line-height:1.48;
-  color:rgba(244,243,238,.84);
-}
-.mat-dark-list li::before{
-  content:"";
-  position:absolute;
-  left:0;
-  top:8px;
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:#D9A773;
-}
+.mat-zoom-btn:hover .mat-doc-preview img{ transform:scale(1.015); }
+.mat-scheme-info h3{ color:#1E3D2B; font-size:clamp(24px, 2.5vw, 32px); line-height:1.15; margin:0 0 10px; }
+.mat-scheme-info__sub{ color:#8C5225; font-size:15px; margin:0 0 14px; font-weight:500; }
+.mat-scheme-info p{ color:#333A31; font-size:15.5px; line-height:1.58; }
+.mat-dark-list{ list-style:none; margin:14px 0 22px; padding:0; display:grid; gap:8px; }
+.mat-dark-list li{ position:relative; padding-left:16px; font-size:14px; line-height:1.48; color:#333A31; }
+.mat-dark-list li::before{ content:""; position:absolute; left:0; top:8px; width:5px; height:5px; border-radius:50%; background:#B2622D; }
 .mat-card-foot-dark{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  flex-wrap:wrap;
-  padding-top:16px;
-  border-top:1px solid rgba(244,243,238,.16);
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  padding-top:16px; border-top:1px solid #E4E1D8;
 }
-.mat-price-light{
-  font-family:var(--font-display);
-  font-size:26px;
-  font-weight:600;
-  color:var(--text-inv);
-}
+.mat-price-light{ font-family:var(--font-display); font-size:26px; font-weight:600; color:#1E3D2B; }
 
-/* Пособия 2x2 с реальными превью страниц */
-.mat-manuals-grid{
-  display:grid;
-  grid-template-columns:repeat(2, 1fr);
-  gap:24px;
-}
+/* Пособия 2x2 */
+.mat-manuals-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:24px; }
 .mat-manual-card{
-  display:flex;
-  flex-direction:column;
-  background:rgba(251,250,246,.06);
-  border:1px solid rgba(207,224,198,.18);
-  border-radius:var(--radius-md);
-  padding:26px;
+  display:flex; flex-direction:column; background:#FFFFFF;
+  border:1px solid #D8DDD4; border-radius:var(--radius-md); padding:26px;
+  box-shadow:0 3px 14px rgba(24,40,28,.06);
 }
-.mat-manual-card__head{
-  display:grid;
-  grid-template-columns:156px 1fr;
-  gap:22px;
-  align-items:start;
-  margin-bottom:14px;
-}
-.mat-sheet{
-  position:relative;
-  padding:4px 8px 6px 2px;
-}
-.mat-sheet::before{
-  content:"";
-  position:absolute;
-  inset:0 2px 10px 10px;
-  border:1px solid rgba(244,243,238,.3);
-  border-radius:3px;
-  transform:rotate(3deg);
-  pointer-events:none;
-}
+.mat-manual-card__head{ display:grid; grid-template-columns:160px 1fr; gap:22px; align-items:start; margin-bottom:14px; }
+.mat-sheet{ background:#F1F4F1; border-radius:10px; padding:12px; }
 .mat-sheet img{
-  position:relative;
-  width:100%;
-  height:auto;
-  border-radius:3px;
-  background:#FBFAF6;
-  padding:3px;
-  transform:rotate(-1.8deg);
-  box-shadow:0 14px 26px rgba(7,18,12,.42);
+  width:100%; height:auto; border-radius:3px; background:#FBFAF6; padding:2px;
+  border:1px solid #D8DDD4; box-shadow:0 8px 18px rgba(24,40,28,.16); transition:transform .2s ease;
 }
-.mat-manual-card__meta{
-  font-size:13px;
-  color:#D9A773;
-  margin:0 0 6px;
-  font-weight:500;
-}
-.mat-manual-card h3{
-  color:var(--text-inv);
-  font-size:21px;
-  line-height:1.22;
-  margin:0 0 10px;
-}
-.mat-manual-card__desc{
-  font-size:14.5px;
-  line-height:1.52;
-  color:rgba(244,243,238,.88);
-  margin:0;
-}
+.mat-zoom-btn:hover .mat-sheet img{ transform:scale(1.02); }
+.mat-manual-card__meta{ font-size:13px; color:#8C5225; margin:0 0 6px; font-weight:500; }
+.mat-manual-card h3{ color:#1E3D2B; font-size:21px; line-height:1.22; margin:0 0 10px; }
+.mat-manual-card__desc{ font-size:14.5px; line-height:1.52; color:#333A31; margin:0; }
 .mat-manual-card__foot{
-  margin-top:auto;
-  padding-top:16px;
-  border-top:1px solid rgba(244,243,238,.14);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  flex-wrap:wrap;
+  margin-top:auto; padding-top:16px; border-top:1px solid #E4E1D8;
+  display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
 }
 
-/* Рабочие инструменты (3) с реальными превью */
-.mat-tools-grid{
-  display:grid;
-  grid-template-columns:repeat(3, 1fr);
-  gap:20px;
-}
+/* Рабочие инструменты (3) */
+.mat-tools-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
 .mat-tool-card{
-  display:grid;
-  grid-template-columns:92px 1fr;
-  gap:16px;
-  align-items:start;
-  background:rgba(251,250,246,.05);
-  border:1px solid rgba(207,224,198,.18);
-  border-radius:14px;
-  padding:18px;
+  display:grid; grid-template-columns:96px 1fr; gap:16px; align-items:start;
+  background:#FFFFFF; border:1px solid #D8DDD4; border-radius:14px; padding:18px;
+  box-shadow:0 3px 14px rgba(24,40,28,.05);
 }
 .mat-tool-card__thumb img{
-  width:92px;
-  height:auto;
-  border-radius:3px;
-  background:#FBFAF6;
-  padding:2px;
-  transform:rotate(-1.5deg);
-  box-shadow:0 10px 18px rgba(7,18,12,.38);
+  width:96px; height:auto; border-radius:3px; background:#FBFAF6; padding:2px;
+  border:1px solid #D8DDD4; box-shadow:0 6px 14px rgba(24,40,28,.15);
 }
-.mat-tool-card h3{
-  color:var(--text-inv);
-  font-size:17px;
-  line-height:1.25;
-  margin:0 0 6px;
-}
-.mat-tool-card p{
-  font-size:13.5px;
-  line-height:1.5;
-  color:rgba(244,243,238,.8);
-  margin:0 0 10px;
-}
-.mat-tool-card__note{
-  font-size:12.5px;
-  color:#D9A773;
-  margin:0 0 8px;
-}
+.mat-tool-card h3{ color:#1E3D2B; font-size:17px; line-height:1.25; margin:0 0 6px; }
+.mat-tool-card p{ font-size:13.5px; line-height:1.5; color:#4A554A; margin:0 0 8px; }
+.mat-tool-card__note{ font-size:12.5px; color:#8C5225; margin:0 0 8px; font-weight:500; }
 .mat-tool-card__link{
-  display:inline-block;
-  font-size:13.5px;
-  font-weight:600;
-  color:var(--shoot);
-  text-decoration:underline;
-  text-underline-offset:3px;
-  background:none;
-  border:0;
-  padding:0;
-  cursor:pointer;
-  font-family:var(--font-body);
+  display:inline-block; font-size:13.5px; font-weight:600; color:#B2622D;
+  text-decoration:underline; text-underline-offset:3px; background:none; border:0; padding:0;
+  cursor:pointer; font-family:var(--font-body);
 }
-.mat-tool-card__link:hover{
-  color:#D9A773;
-}
+.mat-tool-card__link:hover{ color:#8C491A; }
 
-/* ===== Форма оплаты ===== */
-.mat-buy{
-  padding:72px 0;
-  background:var(--bg);
+/* FAQ перед оплатой */
+.mat-faq{ padding:60px 0; background:#F7F5F0; border-top:1px solid #E4E1D8; border-bottom:1px solid #E4E1D8; }
+.mat-faq__list{ display:grid; gap:12px; max-width:860px; }
+.mat-faq__item{
+  background:#FFFFFF; border:1px solid #D8DDD4; border-radius:12px; overflow:hidden;
 }
-.mat-buy-grid{
-  display:grid;
-  grid-template-columns:1.15fr .85fr;
-  gap:32px;
-  align-items:start;
+.mat-faq__item summary{
+  list-style:none; cursor:pointer; padding:18px 22px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  font-family:var(--font-display); font-size:18px; line-height:1.3; color:#1E3D2B;
 }
+.mat-faq__item summary::-webkit-details-marker{ display:none; }
+.mat-faq__item summary::after{
+  content:"+"; flex:0 0 auto; width:26px; height:26px; border-radius:50%;
+  background:#F4EAE1; color:#9B5020; display:inline-flex; align-items:center; justify-content:center;
+  font-family:var(--font-body); font-size:18px; font-weight:500; transition:transform .18s ease, background .18s ease;
+}
+.mat-faq__item[open] summary::after{ content:"−"; background:#B2622D; color:#FFFFFF; }
+.mat-faq__body{ padding:0 22px 18px; font-size:15px; line-height:1.6; color:#333A31; }
+
+/* Форма оплаты */
+.mat-buy{ padding:68px 0; background:#FFFFFF; }
+.mat-buy-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:32px; align-items:start; }
 .mat-buy-card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius-md);
-  padding:32px;
-  box-shadow:var(--shadow-soft);
+  background:#FBFAF6; border:1px solid #D8DDD4; border-radius:var(--radius-md);
+  padding:32px; box-shadow:0 3px 14px rgba(24,40,28,.06);
 }
 .mat-selected-box{
-  background:#EEF4EB;
-  border:1px solid #C5D7BE;
-  border-radius:12px;
-  padding:18px 20px;
-  margin-bottom:20px;
+  background:#EEF4EB; border:1px solid #C5D7BE; border-radius:12px;
+  padding:18px 20px; margin-bottom:20px;
 }
 .mat-selected-box__kicker{
-  font-size:12px;
-  font-weight:600;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:var(--spruce);
-  margin:0 0 6px;
+  font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#2C5439; margin:0 0 6px;
 }
-.mat-selected-box__row{
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  gap:16px;
-  flex-wrap:wrap;
-}
-.mat-selected-box__title{
-  font-family:var(--font-display);
-  font-size:20px;
-  color:var(--forest);
-  margin:0;
-}
-.mat-selected-box__price{
-  font-family:var(--font-display);
-  font-size:22px;
-  font-weight:600;
-  color:var(--forest);
-  white-space:nowrap;
-}
-.mat-selected-box__fmt{
-  font-size:13.5px;
-  color:var(--spruce);
-  margin:6px 0 0;
-}
-.mat-field{
-  margin-bottom:18px;
-}
-.mat-field label{
-  display:block;
-  font-size:14px;
-  font-weight:600;
-  color:var(--text);
-  margin-bottom:6px;
-}
+.mat-selected-box__row{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; }
+.mat-selected-box__title{ font-family:var(--font-display); font-size:20px; color:#1E3D2B; margin:0; }
+.mat-selected-box__prices{ display:inline-flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.mat-selected-box__price{ font-family:var(--font-display); font-size:22px; font-weight:600; color:#1E3D2B; white-space:nowrap; }
+.mat-selected-box__fmt{ font-size:13.5px; color:#2C5439; margin:6px 0 0; }
+.mat-field{ margin-bottom:18px; }
+.mat-field label{ display:block; font-size:14px; font-weight:600; color:#1B221C; margin-bottom:6px; }
 .mat-field select,
 .mat-field input[type="email"],
 .mat-field input[type="text"]{
-  width:100%;
-  font-family:var(--font-body);
-  font-size:16px;
-  color:var(--text);
-  background:#fff;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:13px 14px;
+  width:100%; font-family:var(--font-body); font-size:16px; color:#1B221C;
+  background:#FFFFFF; border:1px solid #D2D6C9; border-radius:10px; padding:13px 14px;
   transition:border-color .15s ease;
 }
 .mat-field select:focus,
-.mat-field input:focus{
-  border-color:var(--forest);
-  outline:2px solid rgba(30,61,43,.16);
-}
+.mat-field input:focus{ border-color:#1E3D2B; outline:2px solid rgba(30,61,43,.16); }
 .mat-err{
-  background:#FCECE8;
-  border:1px solid #E3B3A8;
-  color:#7A2416;
-  border-radius:10px;
-  padding:14px 16px;
-  font-size:14.5px;
-  margin-bottom:20px;
+  background:#FCECE8; border:1px solid #E3B3A8; color:#7A2416;
+  border-radius:10px; padding:14px 16px; font-size:14.5px; margin-bottom:20px;
 }
 .mat-consent{
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  font-size:13.5px;
-  line-height:1.5;
-  color:var(--text-2);
-  margin:18px 0 22px;
-  cursor:pointer;
+  display:flex; align-items:flex-start; gap:10px; font-size:13.5px;
+  line-height:1.5; color:#5C6659; margin:18px 0 22px; cursor:pointer;
 }
-.mat-consent input{
-  margin-top:3px;
-  flex:0 0 auto;
-  width:18px;
-  height:18px;
-  accent-color:var(--forest);
+.mat-consent input{ margin-top:3px; flex:0 0 auto; width:18px; height:18px; accent-color:#1E3D2B; }
+.mat-submit{ width:100%; justify-content:center; padding:16px 24px; font-size:17px; }
+.mat-submit[disabled]{ opacity:.7; cursor:wait; }
+
+.mat-aside-stack{ display:grid; gap:18px; }
+.mat-author-card{
+  display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:center;
+  background:#F7F5F0; border:1px solid #D8DDD4; border-radius:var(--radius-md); padding:20px 22px;
 }
-.mat-submit{
-  width:100%;
-  justify-content:center;
-  padding:16px 24px;
-  font-size:17px;
+.mat-author-card img{ width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid #FFFFFF; box-shadow:0 3px 10px rgba(24,40,28,.12); }
+.mat-author-card strong{ display:block; font-family:var(--font-display); font-size:17px; color:#1E3D2B; margin-bottom:4px; }
+.mat-author-card p{ font-size:13.5px; line-height:1.5; color:#4A554A; margin:0; }
+
+.mat-info-card{ background:#DDE7EC; border-radius:var(--radius-md); padding:26px 28px; color:#1B221C; }
+.mat-info-card h3{ font-size:21px; margin:0 0 14px; color:#1E3D2B; }
+.mat-info-list{ list-style:none; margin:0 0 18px; padding:0; display:grid; gap:12px; }
+.mat-info-list li{ font-size:14.5px; line-height:1.55; color:#1B221C; padding-left:18px; position:relative; }
+.mat-info-list li::before{ content:""; position:absolute; left:0; top:9px; width:6px; height:6px; border-radius:50%; background:#2C6382; }
+.mat-req-box{ padding-top:16px; border-top:1px solid rgba(27,34,28,.14); font-size:13.5px; line-height:1.6; color:#4A554A; }
+
+/* Мостик в услуги */
+.mat-bridge{ background:#F2E2D0; padding:56px 0; }
+.mat-bridge__in{ display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+.mat-bridge__text{ max-width:62ch; }
+.mat-bridge__text h2{ font-size:clamp(24px, 2.8vw, 34px); line-height:1.15; margin:0 0 10px; color:#4A3A2C; }
+.mat-bridge__text p{ font-size:16px; color:#4A3A2C; opacity:.88; margin:0; }
+.mat-bridge__actions{ display:flex; gap:14px; flex-wrap:wrap; }
+
+/* Lightbox для просмотра превью */
+.mat-lightbox{
+  position:fixed; inset:0; z-index:999;
+  display:flex; align-items:center; justify-content:center; padding:24px;
+  background:rgba(18,32,23,.84); backdrop-filter:blur(4px);
 }
-.mat-info-card{
-  background:var(--bg-cold);
-  border-radius:var(--radius-md);
-  padding:28px;
-  color:var(--text);
+.mat-lightbox[hidden]{ display:none !important; }
+.mat-lightbox__dialog{
+  position:relative; max-width:min(1120px, 94vw); max-height:90vh;
+  background:#FBFAF6; border-radius:16px; padding:18px 18px 16px;
+  box-shadow:0 24px 64px rgba(0,0,0,.45); display:flex; flex-direction:column; gap:12px;
 }
-.mat-info-card h3{
-  font-size:21px;
-  margin:0 0 14px;
+.mat-lightbox__head{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
 }
-.mat-info-list{
-  list-style:none;
-  margin:0 0 20px;
-  padding:0;
-  display:grid;
-  gap:12px;
+.mat-lightbox__title{ font-family:var(--font-display); font-size:18px; color:#1E3D2B; margin:0; }
+.mat-lightbox__close{
+  flex:0 0 auto; width:40px; height:40px; border-radius:50%;
+  border:1px solid #D2D6C9; background:#FFFFFF; color:#1E3D2B;
+  font-size:24px; line-height:1; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
 }
-.mat-info-list li{
-  font-size:14.5px;
-  line-height:1.55;
-  color:var(--text);
-  padding-left:18px;
-  position:relative;
-}
-.mat-info-list li::before{
-  content:"";
-  position:absolute;
-  left:0;
-  top:9px;
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:var(--lake);
-}
-.mat-req-box{
-  padding-top:16px;
-  border-top:1px solid rgba(27,34,28,.14);
-  font-size:13.5px;
-  line-height:1.6;
-  color:var(--text-2);
+.mat-lightbox__close:hover{ background:#B2622D; border-color:#B2622D; color:#FFFFFF; }
+.mat-lightbox__body{ overflow:auto; max-height:calc(90vh - 88px); text-align:center; }
+.mat-lightbox__body img{
+  display:inline-block; max-width:100%; max-height:calc(90vh - 104px); width:auto; height:auto;
+  border-radius:6px; border:1px solid #D8DDD4;
 }
 
-/* ===== Мостик в услуги ===== */
-.mat-bridge{
-  background:var(--clay);
-  padding:56px 0;
-}
-.mat-bridge__in{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:32px;
-  flex-wrap:wrap;
-}
-.mat-bridge__text{
-  max-width:62ch;
-}
-.mat-bridge__text h2{
-  font-size:clamp(24px, 2.8vw, 34px);
-  line-height:1.15;
-  margin:0 0 10px;
-  color:var(--peat);
-}
-.mat-bridge__text p{
-  font-size:16px;
-  color:var(--peat);
-  opacity:.88;
-  margin:0;
-}
-.mat-bridge__actions{
-  display:flex;
-  gap:14px;
-  flex-wrap:wrap;
-}
-
-/* ===== Адаптивность ===== */
+/* Адаптивность */
 @media (max-width: 1024px){
   .mat-pillars{ grid-template-columns:1fr; }
   .mat-routes__grid{ grid-template-columns:repeat(2, 1fr); }
@@ -770,80 +401,21 @@ header('Content-Type: text/html; charset=utf-8');
 }
 @media (max-width: 640px){
   .mat-hero{ padding:32px 0 44px; }
-  .mat-hero__bar{ flex-direction:column; align-items:flex-start; gap:6px; margin-bottom:24px; }
-  .mat-preamble{ padding:20px; }
+  .mat-promo{ border-radius:14px; align-items:flex-start; }
   .mat-routes__grid{ grid-template-columns:1fr; }
   .mat-bundle{ padding:22px; }
   .mat-scheme-card{ padding:20px; }
+  .mat-doc-preview{ padding:14px; }
   .mat-manual-card{ padding:20px; }
   .mat-manual-card__head{ grid-template-columns:1fr; }
-  .mat-sheet{ width:170px; }
+  .mat-sheet{ max-width:200px; }
+  .mat-tool-card{ grid-template-columns:76px 1fr; padding:16px; }
+  .mat-tool-card__thumb img{ width:76px; }
   .mat-buy-card{ padding:22px; }
   .mat-info-card{ padding:22px; }
+  .mat-lightbox{ padding:12px; }
+  .mat-lightbox__dialog{ padding:14px; }
 }
-
-/* ===== Светлая палитра (правка Ольги: меньше зеленого) ===== */
-.mat-hero{ background:#F4F1EA; background-image:none; color:#1E3D2B; padding:56px 0 64px; }
-.mat-hero h1{ color:#1E3D2B; }
-.mat-hero__sub{ color:#4A554A; }
-.mat-hero__eyebrow{ color:#8C5225; }
-.mat-preamble{ background:transparent; border:0; padding:0; }
-.mat-preamble__lead{ color:#333A31; }
-.mat-pillar{ background:#FFFFFF; border:1px solid #D8DDD4; box-shadow:0 3px 14px rgba(24,40,28,.06); }
-.mat-pillar__num{ color:#B2622D; font-weight:600; }
-.mat-pillar h2{ color:#1E3D2B; }
-.mat-pillar p{ color:#4A554A; }
-.mat-routes__label{ color:#2C5439; }
-.mat-route{ background:#EEF3F5; border:1px solid #D8DDD4; color:#1E3D2B; }
-.mat-route:hover{ background:#FFFFFF; border-color:#B2622D; color:#1E3D2B; }
-.mat-route__q{ color:#4A554A; }
-.mat-route__a{ color:#1E3D2B; }
-.mat-bundles{ background:#FFFFFF; border-top:1px solid #E4E1D8; border-bottom:1px solid #E4E1D8; }
-.mat-bundle{ background:#F7F5F0; }
-.mat-bundle--featured{ background:#FFFFFF; border:2px solid #1E3D2B; }
-.mat-badge--pine{ background:#DCE9D5; color:#1E3D2B; }
-.mat-catalog{ background:#F4F1EA; background-image:none; color:#1E3D2B; }
-.mat-catalog h2{ color:#1E3D2B; }
-.mat-cat-label{ color:#8C5225; }
-.mat-cat-label::after{ background:#D8DDD4; }
-.mat-scheme-card,.mat-manual-card{ background:#FFFFFF; border:1px solid #D8DDD4; box-shadow:0 3px 14px rgba(24,40,28,.06); }
-.mat-doc-preview{ background:#EBF0EC; border-radius:12px; padding:24px; }
-.mat-doc-preview img{ box-shadow:0 12px 26px rgba(24,40,28,.18); }
-.mat-sheet{ background:#F1F4F1; border-radius:10px; padding:14px; }
-.mat-sheet::before{ display:none; }
-.mat-sheet img{ box-shadow:0 8px 18px rgba(24,40,28,.18); border:1px solid #D8DDD4; }
-.mat-scheme-info h3,.mat-manual-card h3,.mat-tool-card h3{ color:#1E3D2B; }
-.mat-scheme-info__sub,.mat-manual-card__meta,.mat-tool-card__note{ color:#8C5225; }
-.mat-scheme-info p,.mat-manual-card__desc{ color:#333A31; }
-.mat-dark-list li{ color:#333A31; }
-.mat-dark-list li::before{ background:#B2622D; }
-.mat-card-foot-dark,.mat-manual-card__foot{ border-top:1px solid #E4E1D8; }
-.mat-price-light{ color:#1E3D2B; }
-.mat-tool-card{ background:#FFFFFF; border:1px solid #D8DDD4; }
-.mat-tool-card p{ color:#4A554A; }
-.mat-tool-card__thumb img{ border:1px solid #D8DDD4; box-shadow:0 6px 14px rgba(24,40,28,.16); }
-.mat-tool-card__link{ color:#B2622D; }
-.mat-tool-card__link:hover{ color:#8C491A; }
-.mat-buy{ background:#FFFFFF; }
-
-.mat-promo{display:inline-flex;align-items:center;gap:12px;margin:22px 0 0;padding:10px 18px 10px 10px;background:#F4EAE1;border:1px solid #E2C4A8;border-radius:999px;font-size:15px;line-height:1.4;color:#6E3A17;max-width:100%}
-.mat-promo__tag{flex:0 0 auto;padding:4px 10px;border-radius:999px;background:#B2622D;color:#FFFFFF;font-weight:600;font-size:13px}
-.mat-price-group{display:inline-flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.mat-old-price{font-size:16px;color:#7A8277;text-decoration:line-through}
-.mat-disc{display:inline-block;padding:2px 8px;border-radius:999px;background:#F4EAE1;border:1px solid #E2C4A8;color:#9B5020;font-size:12px;font-weight:600;align-self:center}
-.mat-sep-note{flex-basis:100%;margin:-6px 0 0;font-size:13px;color:#7A8277}
-.mat-selected-box__prices{display:inline-flex;align-items:baseline;gap:10px}
-@media (max-width:640px){.mat-promo{border-radius:14px;align-items:flex-start}}
-</style>
-
-<style>
-.nav a.nav__materials{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #B2622D;border-radius:999px;background:#F4EAE1;color:#9B5020;font-weight:600}
-.nav a.nav__materials:hover,.nav a.nav__materials.is-active{background:#B2622D;color:#FFFFFF}
-.nav__count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#B2622D;color:#FFFFFF;font-size:11px;font-weight:600;line-height:1}
-.nav a.nav__materials:hover .nav__count,.nav a.nav__materials.is-active .nav__count{background:#FFFFFF;color:#B2622D}
-@media (max-width:1023px){.nav.is-open a.nav__materials{width:auto;margin:8px 0;padding:10px 16px;border-bottom:1px solid #B2622D}}
-.hero__materials{display:inline-flex;margin-top:14px;font-weight:600;color:#9B5020;text-decoration:underline;text-underline-offset:4px}
-.hero__materials:hover{color:#1E3D2B}
 </style>
 </head>
 <body>
@@ -893,7 +465,6 @@ header('Content-Type: text/html; charset=utf-8');
 <!-- ===================== HERO И ПРЕАМБУЛА ===================== -->
 <section class="mat-hero">
   <div class="wrap">
-
     <p class="mat-hero__eyebrow">8 готовых материалов для самостоятельной работы</p>
     <h1>Рабочие материалы Terra Nova</h1>
     <p class="mat-hero__sub">Пособия, схема и рабочие инструменты для тех, кто разбирается с землей самостоятельно</p>
@@ -926,21 +497,21 @@ header('Content-Type: text/html; charset=utf-8');
     <div class="mat-routes">
       <p class="mat-routes__label">С чего начать под вашу задачу</p>
       <div class="mat-routes__grid">
-        <a class="mat-route" href="#bundles" data-select="start-bundle">
+        <a class="mat-route" href="#item-start-bundle" data-select="start-bundle" data-focus="item-start-bundle">
           <span class="mat-route__q">Подобрать участок с нуля</span>
-          <span class="mat-route__a">Комплект «Старт и подбор»</span>
+          <span class="mat-route__a"><span>Комплект «Старт и подбор»</span><span class="mat-route__arrow" aria-hidden="true">→</span></span>
         </a>
-        <a class="mat-route" href="#manuals" data-select="auction-psychology">
+        <a class="mat-route" href="#item-bankruptcy-auctions" data-select="bankruptcy-auctions" data-focus="item-bankruptcy-auctions">
           <span class="mat-route__q">Идете на торги или банкротство</span>
-          <span class="mat-route__a">«Психология торгов» и «Банкротные торги»</span>
+          <span class="mat-route__a"><span>«Психология» и «Банкротные торги»</span><span class="mat-route__arrow" aria-hidden="true">→</span></span>
         </a>
-        <a class="mat-route" href="#manuals" data-select="refusals-guide">
+        <a class="mat-route" href="#item-refusals-guide" data-select="refusals-guide" data-focus="item-refusals-guide">
           <span class="mat-route__q">Пришел отказ администрации</span>
-          <span class="mat-route__a">Пособие «Работа с отказами»</span>
+          <span class="mat-route__a"><span>Пособие «Работа с отказами»</span><span class="mat-route__arrow" aria-hidden="true">→</span></span>
         </a>
-        <a class="mat-route" href="#bundles" data-select="full-system">
+        <a class="mat-route" href="#item-full-system" data-select="full-system" data-focus="item-full-system">
           <span class="mat-route__q">Нужна вся система целиком</span>
-          <span class="mat-route__a">Полный комплект со скидкой 27%</span>
+          <span class="mat-route__a"><span>Полный комплект со скидкой 27%</span><span class="mat-route__arrow" aria-hidden="true">→</span></span>
         </a>
       </div>
     </div>
@@ -962,9 +533,9 @@ header('Content-Type: text/html; charset=utf-8');
       $start = $catalog['start-bundle'] ?? null;
       ?>
       <?php if ($full): ?>
-      <article class="mat-bundle mat-bundle--featured">
+      <article class="mat-bundle mat-bundle--featured" id="item-full-system">
         <div class="mat-bundle__top">
-          <span class="mat-badge mat-badge--brass"><?= tn_h((string)($full['badge'] ?? 'Выгода 7 000 ₽')) ?></span>
+          <span class="mat-badge mat-badge--brass"><?= tn_h((string)($full['badge'] ?? 'Новогодняя скидка -27%')) ?></span>
           <span class="mat-format"><?= tn_h((string)($full['format'] ?? 'ZIP-архив (PDF и XLSX)')) ?></span>
         </div>
         <h3><?= tn_h((string)$full['title']) ?></h3>
@@ -989,9 +560,9 @@ header('Content-Type: text/html; charset=utf-8');
       <?php endif; ?>
 
       <?php if ($start): ?>
-      <article class="mat-bundle">
+      <article class="mat-bundle" id="item-start-bundle">
         <div class="mat-bundle__top">
-          <span class="mat-badge mat-badge--pine"><?= tn_h((string)($start['badge'] ?? 'Выгода 1 500 ₽')) ?></span>
+          <span class="mat-badge mat-badge--pine"><?= tn_h((string)($start['badge'] ?? 'Новогодняя скидка -27%')) ?></span>
           <span class="mat-format"><?= tn_h((string)($start['format'] ?? 'ZIP-архив (PDF)')) ?></span>
         </div>
         <h3><?= tn_h((string)$start['title']) ?></h3>
@@ -1023,15 +594,19 @@ header('Content-Type: text/html; charset=utf-8');
   <div class="wrap">
     <p class="mat-hero__eyebrow">Отдельные позиции и состав библиотеки</p>
     <h2>8 готовых материалов</h2>
+    <p class="mat-catalog__hint">Нажмите на любое превью, чтобы открыть страницу крупно и рассмотреть верстку.</p>
 
     <!-- Подсекция 1: СХЕМА (1) -->
     <?php $scheme = $catalog['land-scheme'] ?? null; ?>
     <?php if ($scheme): ?>
     <div class="mat-cat-label" id="scheme">Схема (1)</div>
-    <article class="mat-scheme-card">
-      <div class="mat-doc-preview">
-        <img src="/assets/materials/scheme.webp" width="1100" height="805" loading="lazy" alt="Полная схема работы с землей — 12 блоков стратегий на одном листе">
-      </div>
+    <article class="mat-scheme-card" id="item-land-scheme">
+      <button class="mat-zoom-btn" type="button" data-zoom="/assets/materials/scheme.webp" data-zoom-title="Полная схема работы с землей (12 блоков, PDF)" aria-label="Увеличить превью: Полная схема работы с землей">
+        <div class="mat-doc-preview">
+          <img src="/assets/materials/scheme.webp" width="1100" height="805" loading="lazy" alt="Полная схема работы с землей — 12 блоков стратегий на одном листе">
+        </div>
+        <span class="mat-zoom-pill" aria-hidden="true">Увеличить</span>
+      </button>
       <div class="mat-scheme-info">
         <h3><?= tn_h((string)$scheme['title']) ?></h3>
         <p class="mat-scheme-info__sub">Все стратегии на одном большом листе, 12 блоков, формат PDF</p>
@@ -1042,7 +617,13 @@ header('Content-Type: text/html; charset=utf-8');
           <?php endforeach; ?>
         </ul>
         <div class="mat-card-foot-dark">
-          <span class="mat-price-group"><span class="mat-price-light"><?= tn_h(tn_rub((int)$scheme['price_rub'])) ?></span><?php if (!empty($scheme['old_price_rub'])): ?><span class="mat-old-price"><?= tn_h(tn_rub((int)$scheme['old_price_rub'])) ?></span><span class="mat-disc">-27%</span><?php endif; ?></span>
+          <span class="mat-price-group">
+            <span class="mat-price-light"><?= tn_h(tn_rub((int)$scheme['price_rub'])) ?></span>
+            <?php if (!empty($scheme['old_price_rub'])): ?>
+            <span class="mat-old-price"><?= tn_h(tn_rub((int)$scheme['old_price_rub'])) ?></span>
+            <span class="mat-disc">-27%</span>
+            <?php endif; ?>
+          </span>
           <button class="btn btn--primary" type="button" data-buy="land-scheme">Купить за <?= tn_h(tn_rub((int)$scheme['price_rub'])) ?></button>
         </div>
       </div>
@@ -1079,11 +660,14 @@ header('Content-Type: text/html; charset=utf-8');
         $m = $catalog[$mCode] ?? null;
         if (!$m) continue;
       ?>
-      <article class="mat-manual-card">
+      <article class="mat-manual-card" id="item-<?= tn_h($mCode) ?>">
         <div class="mat-manual-card__head">
-          <div class="mat-sheet">
-            <img src="<?= tn_h($mCfg['img']) ?>" width="560" height="792" loading="lazy" alt="<?= tn_h($mCfg['alt']) ?>">
-          </div>
+          <button class="mat-zoom-btn" type="button" data-zoom="<?= tn_h($mCfg['img']) ?>" data-zoom-title="<?= tn_h((string)$m['title']) ?>" aria-label="Увеличить превью: <?= tn_h((string)$m['title']) ?>">
+            <div class="mat-sheet">
+              <img src="<?= tn_h($mCfg['img']) ?>" width="560" height="792" loading="lazy" alt="<?= tn_h($mCfg['alt']) ?>">
+            </div>
+            <span class="mat-zoom-pill" aria-hidden="true">Увеличить</span>
+          </button>
           <div>
             <p class="mat-manual-card__meta"><?= tn_h($mCfg['meta']) ?></p>
             <h3><?= tn_h((string)$m['title']) ?></h3>
@@ -1096,7 +680,13 @@ header('Content-Type: text/html; charset=utf-8');
           <?php endforeach; ?>
         </ul>
         <div class="mat-manual-card__foot">
-          <span class="mat-price-group"><span class="mat-price-light"><?= tn_h(tn_rub((int)$m['price_rub'])) ?></span><?php if (!empty($m['old_price_rub'])): ?><span class="mat-old-price"><?= tn_h(tn_rub((int)$m['old_price_rub'])) ?></span><span class="mat-disc">-27%</span><?php endif; ?></span>
+          <span class="mat-price-group">
+            <span class="mat-price-light"><?= tn_h(tn_rub((int)$m['price_rub'])) ?></span>
+            <?php if (!empty($m['old_price_rub'])): ?>
+            <span class="mat-old-price"><?= tn_h(tn_rub((int)$m['old_price_rub'])) ?></span>
+            <span class="mat-disc">-27%</span>
+            <?php endif; ?>
+          </span>
           <button class="btn btn--primary btn--sm" type="button" data-buy="<?= tn_h($mCode) ?>">Купить за <?= tn_h(tn_rub((int)$m['price_rub'])) ?></button>
         </div>
       </article>
@@ -1107,9 +697,9 @@ header('Content-Type: text/html; charset=utf-8');
     <div class="mat-cat-label" id="tools">Рабочие инструменты (3)</div>
     <div class="mat-tools-grid">
       <article class="mat-tool-card">
-        <div class="mat-tool-card__thumb">
+        <button class="mat-zoom-btn mat-tool-card__thumb" type="button" data-zoom="/assets/materials/shpar.webp" data-zoom-title="Шпаргалка по психологии торгов (PDF, 1 стр.)" aria-label="Увеличить превью: Шпаргалка по психологии торгов">
           <img src="/assets/materials/shpar.webp" width="360" height="509" loading="lazy" alt="Шпаргалка по психологии торгов (PDF)">
-        </div>
+        </button>
         <div>
           <h3>Шпаргалка по психологии торгов</h3>
           <p>Одностраничный лист PDF для рабочего стола на время аукциона. Помогает вовремя сделать паузу и остановиться ровно на заранее посчитанном лимите.</p>
@@ -1119,9 +709,9 @@ header('Content-Type: text/html; charset=utf-8');
       </article>
 
       <article class="mat-tool-card">
-        <div class="mat-tool-card__thumb">
+        <button class="mat-zoom-btn mat-tool-card__thumb" type="button" data-zoom="/assets/materials/checklist.webp" data-zoom-title="Список проверки участка (PDF, 1 стр.)" aria-label="Увеличить превью: Список проверки участка">
           <img src="/assets/materials/checklist.webp" width="360" height="509" loading="lazy" alt="Список проверки участка (PDF)">
-        </div>
+        </button>
         <div>
           <h3>Список проверки участка</h3>
           <p>Одностраничный список PDF для осмотра и проверки земли по 5 блокам: юридическое, градостроительство, физическое состояние, коммуникации, финансы и торги.</p>
@@ -1131,9 +721,9 @@ header('Content-Type: text/html; charset=utf-8');
       </article>
 
       <article class="mat-tool-card">
-        <div class="mat-tool-card__thumb">
+        <button class="mat-zoom-btn mat-tool-card__thumb" type="button" data-zoom="/assets/materials/calc.webp" data-zoom-title="Калькулятор предельной цены на торгах (XLSX, 3 вкладки)" aria-label="Увеличить превью: Калькулятор предельной цены">
           <img src="/assets/materials/calc.webp" width="360" height="339" loading="lazy" alt="Калькулятор предельной цены на торгах (XLSX)">
-        </div>
+        </button>
         <div>
           <h3>Калькулятор предельной цены</h3>
           <p>Готовая таблица XLSX на 3 вкладки: заполняете выделенные ячейки и сразу видите свой финансовый потолок по сделке с учетом всех скрытых расходов после покупки.</p>
@@ -1141,6 +731,38 @@ header('Content-Type: text/html; charset=utf-8');
           <button class="mat-tool-card__link" type="button" data-buy="auction-psychology">Выбрать набор за 1&nbsp;500&nbsp;₽</button>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ЧАСТЫЕ ВОПРОСЫ ===================== -->
+<section class="mat-faq" id="faq-materials">
+  <div class="wrap">
+    <div class="mat-sec-head">
+      <p class="eyebrow">Перед покупкой</p>
+      <h2>Частые вопросы о материалах</h2>
+    </div>
+    <div class="mat-faq__list">
+      <details class="mat-faq__item">
+        <summary>Подойдут ли материалы, если я никогда раньше не имел дела с землей и законами?</summary>
+        <div class="mat-faq__body">Да. Все пособия написаны живым русским языком, без канцелярита и перегруженных ссылок. Если вы заходите с нуля, удобнее всего начать с комплекта «Старт и подбор» или полного комплекта: схема даст общую карту маршрутов, а навигатор ответит на рабочие вопросы по ходу.</div>
+      </details>
+      <details class="mat-faq__item">
+        <summary>Актуальны ли материалы на 2027 год?</summary>
+        <div class="mat-faq__body">Да. Вся библиотека собрана в декабре 2026 года с учетом действующих норм Земельного кодекса РФ, процедур предварительного согласования, торгов и практики администраций и Росреестра.</div>
+      </details>
+      <details class="mat-faq__item">
+        <summary>Как быстро придут файлы после оплаты и в чем открыть калькулятор XLSX?</summary>
+        <div class="mat-faq__body">Письмо со ссылкой на скачивание приходит автоматически в течение 1–2 минут после оплаты через ЮKassa (если не видите во входящих, проверьте папку «Спам»). Файлы PDF открываются на любом телефоне и компьютере, а таблицу XLSX можно открыть в Microsoft Excel, Google Таблицах, LibreOffice или Apple Numbers.</div>
+      </details>
+      <details class="mat-faq__item">
+        <summary>Можно ли сначала купить одно пособие, а потом докупить полный комплект?</summary>
+        <div class="mat-faq__body">Да. Если вы купили отдельное пособие и позже решили забрать полный комплект «Вся система Terra Nova», напишите на <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a> с указанием номера первого заказа — поможем оформить доплату разницы.</div>
+      </details>
+      <details class="mat-faq__item">
+        <summary>Что если ссылка перестанет работать или я передумаю?</summary>
+        <div class="mat-faq__body">Ссылка действует <?= $days ?> дней (до <?= $max ?> скачиваний). Если срок вышел или файл потерялся, напишите на <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a> — пришлю свежую ссылку бесплатно. Полный возврат доступен в течение 7 календарных дней до первого скачивания, а если файл поврежден или не открывается — замена или возврат в течение 30 дней.</div>
+      </details>
     </div>
   </div>
 </section>
@@ -1167,11 +789,15 @@ header('Content-Type: text/html; charset=utf-8');
             <input id="f-website" type="text" name="website" tabindex="-1" autocomplete="off">
           </div>
 
-          <div class="mat-selected-box" id="selected-box">
+          <div class="mat-selected-box" id="selected-box" aria-live="polite">
             <p class="mat-selected-box__kicker">Выбранный материал</p>
             <div class="mat-selected-box__row">
               <p class="mat-selected-box__title" id="sel-title"><?= tn_h((string)($selectedItem['title'] ?? '')) ?></p>
-              <span class="mat-selected-box__prices"><span class="mat-old-price" id="sel-old"><?= !empty($selectedItem['old_price_rub']) ? tn_h(tn_rub((int)$selectedItem['old_price_rub'])) : '' ?></span><span class="mat-selected-box__price" id="sel-price"><?= tn_h(tn_rub((int)($selectedItem['price_rub'] ?? 0))) ?></span></span>
+              <span class="mat-selected-box__prices">
+                <span class="mat-old-price" id="sel-old"><?= !empty($selectedItem['old_price_rub']) ? tn_h(tn_rub((int)$selectedItem['old_price_rub'])) : '' ?></span>
+                <span class="mat-selected-box__price" id="sel-price"><?= tn_h(tn_rub((int)($selectedItem['price_rub'] ?? 0))) ?></span>
+                <span class="mat-disc">-27%</span>
+              </span>
             </div>
             <p class="mat-selected-box__fmt" id="sel-format">Формат: <?= tn_h((string)($selectedItem['format'] ?? '')) ?></p>
           </div>
@@ -1212,20 +838,30 @@ header('Content-Type: text/html; charset=utf-8');
         </form>
       </div>
 
-      <aside class="mat-info-card">
-        <h3>Что вы получаете</h3>
-        <ul class="mat-info-list">
-          <li><strong>Удобный формат:</strong> отдельные пособия и схема приходят в PDF, а составные наборы и комплекты — в одном ZIP-архиве с файлами PDF и XLSX.</li>
-          <li><strong>Быстрая доставка:</strong> сразу после оплаты письмо с личной ссылкой придет с адреса <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a>. Ссылка работает <?= $days ?> дней, скачать можно до <?= $max ?> раз.</li>
-          <li><strong>Официальный чек:</strong> оплата проходит через ЮKassa (карта, СБП, SberPay), кассовый чек по 54-ФЗ приходит отдельным письмом.</li>
-          <li><strong>Прозрачный возврат:</strong> полный возврат в течение 7 календарных дней до первого скачивания (факт скачивания фиксируется на сервере). Если файл поврежден или не открывается — замена или возврат в течение 30 дней.</li>
-        </ul>
-        <div class="mat-req-box">
-          <strong>Продавец:</strong> ИП Грошева Ольга Николаевна<br>
-          ИНН 371501385780, ОГРНИП 326784700130136, УСН (НДС не облагается)<br>
-          Почта поддержки: <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a>
+      <div class="mat-aside-stack">
+        <div class="mat-author-card">
+          <img src="/assets/img/olga-square.webp" width="64" height="64" loading="lazy" alt="Ольга Грошева, основатель Terra Nova">
+          <div>
+            <strong>Ольга Грошева, практик Terra Nova</strong>
+            <p>В материалах собран опыт 364 заявок, десятков торгов, отработанных отказов и оформленных участков по всей России.</p>
+          </div>
         </div>
-      </aside>
+
+        <aside class="mat-info-card">
+          <h3>Что вы получаете</h3>
+          <ul class="mat-info-list">
+            <li><strong>Удобный формат:</strong> отдельные пособия и схема приходят в PDF, а составные наборы и комплекты — в одном ZIP-архиве с файлами PDF и XLSX.</li>
+            <li><strong>Быстрая доставка:</strong> сразу после оплаты письмо с личной ссылкой придет с адреса <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a>. Ссылка работает <?= $days ?> дней, скачать можно до <?= $max ?> раз.</li>
+            <li><strong>Официальный чек:</strong> оплата проходит через ЮKassa (карта, СБП, SberPay), кассовый чек по 54-ФЗ приходит отдельным письмом.</li>
+            <li><strong>Прозрачный возврат:</strong> полный возврат в течение 7 календарных дней до первого скачивания (факт скачивания фиксируется на сервере). Если файл поврежден или не открывается — замена или возврат в течение 30 дней.</li>
+          </ul>
+          <div class="mat-req-box">
+            <strong>Продавец:</strong> ИП Грошева Ольга Николаевна<br>
+            ИНН 371501385780, ОГРНИП 326784700130136, УСН (НДС не облагается)<br>
+            Почта поддержки: <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a>
+          </div>
+        </aside>
+      </div>
     </div>
   </div>
 </section>
@@ -1294,6 +930,19 @@ header('Content-Type: text/html; charset=utf-8');
   </div>
 </footer>
 
+<!-- ===================== LIGHTBOX ДЛЯ ПРЕВЬЮ ===================== -->
+<div class="mat-lightbox" id="mat-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <div class="mat-lightbox__dialog">
+    <div class="mat-lightbox__head">
+      <p class="mat-lightbox__title" id="lb-title"></p>
+      <button class="mat-lightbox__close" id="lb-close" type="button" aria-label="Закрыть просмотр">&times;</button>
+    </div>
+    <div class="mat-lightbox__body">
+      <img id="lb-img" src="" alt="">
+    </div>
+  </div>
+</div>
+
 <script src="/assets/js/main.js"></script>
 <script>
 (function(){
@@ -1304,6 +953,7 @@ header('Content-Type: text/html; charset=utf-8');
   var oldEl = document.getElementById('sel-old');
   var fmtEl = document.getElementById('sel-format');
   var payBtn = document.getElementById('pay-btn');
+  var buyForm = document.getElementById('buy-form');
   var buySection = document.getElementById('buy');
   var emailInput = document.getElementById('f-email');
 
@@ -1337,7 +987,68 @@ header('Content-Type: text/html; charset=utf-8');
     link.addEventListener('click', function(){
       var code = link.getAttribute('data-select');
       if (code && items[code]) applySelection(code);
+      var focusId = link.getAttribute('data-focus');
+      if (focusId) {
+        var target = document.getElementById(focusId);
+        if (target) {
+          target.classList.remove('is-highlighted');
+          void target.offsetWidth;
+          target.classList.add('is-highlighted');
+        }
+      }
     });
+  });
+
+  if (buyForm && payBtn) {
+    buyForm.addEventListener('submit', function(){
+      if (!buyForm.checkValidity()) return;
+      payBtn.disabled = true;
+      payBtn.textContent = 'Переходим к оплате...';
+    });
+  }
+
+  // Lightbox для всех превью
+  var lb = document.getElementById('mat-lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbTitle = document.getElementById('lb-title');
+  var lbClose = document.getElementById('lb-close');
+  var lastOpener = null;
+
+  function openLightbox(src, title, opener) {
+    if (!lb || !lbImg) return;
+    lastOpener = opener || null;
+    lbImg.src = src;
+    lbImg.alt = title || '';
+    if (lbTitle) lbTitle.textContent = title || '';
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (lbClose) lbClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    if (lastOpener && typeof lastOpener.focus === 'function') lastOpener.focus();
+  }
+
+  document.querySelectorAll('[data-zoom]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var img = btn.querySelector('img');
+      var src = (img && img.getAttribute('src')) || btn.getAttribute('data-zoom');
+      var title = btn.getAttribute('data-zoom-title') || (img && img.alt) || '';
+      openLightbox(src, title, btn);
+    });
+  });
+
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lb) {
+    lb.addEventListener('click', function(e){
+      if (e.target === lb) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeLightbox();
   });
 })();
 </script>
