@@ -417,7 +417,7 @@ header('Content-Type: text/html; charset=utf-8');
   display:inline-flex; align-items:center; justify-content:center;
 }
 .mat-lightbox__close:hover{ background:#B2622D; border-color:#B2622D; color:#FFFFFF; }
-.mat-lightbox__body{ overflow:auto; max-height:calc(90vh - 88px); text-align:center; }
+.mat-lightbox__body{ overflow:auto; max-height:min(56vh, 460px); text-align:center; }
 .mat-lightbox__body img{
   display:inline-block; max-width:100%; max-height:calc(90vh - 104px); width:auto; height:auto;
   border-radius:6px; border:1px solid #D8DDD4;
