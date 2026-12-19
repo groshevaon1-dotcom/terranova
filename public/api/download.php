@@ -15,7 +15,7 @@ function download_page(int $code, string $title, string $text): void
     header('Cache-Control: no-store');
     echo '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<title>' . tn_h($title) . ' — Terra Nova</title><meta name="robots" content="noindex, nofollow">'
-        . '<link rel="stylesheet" href="/assets/css/style.css?v=20260926a"></head><body>'
+        . '<link rel="stylesheet" href="/assets/css/style.css?v=20261219b"></head><body>'
         . '<header class="header"><div class="header__in"><a class="logo" href="/" aria-label="Terra Nova, на главную">'
         . '<span class="logo__word">TERRA NOVA</span><span class="logo__sub">земельный капитал</span></a></div></header>'
         . '<main class="section"><div class="wrap"><div class="measure">'

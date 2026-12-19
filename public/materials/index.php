@@ -70,7 +70,7 @@ header('Content-Type: text/html; charset=utf-8');
 <link rel="icon" href="/favicon.svg?v=20260928" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=20260928" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260928">
-<link rel="stylesheet" href="/assets/css/style.css?v=20260926a">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261219b">
 <style>
 /* ===== Витрина материалов Terra Nova (Светлая Дизайн-система v3) ===== */
 [id]{ scroll-margin-top:96px; }
@@ -1094,8 +1094,8 @@ header('Content-Type: text/html; charset=utf-8');
   </div>
 </div>
 
-<script src="/assets/js/main.js"></script>
-<script src="/assets/js/free-modal.js" defer></script>
+<script src="/assets/js/main.js?v=20261219b"></script>
+<script src="/assets/js/free-modal.js?v=20261219b" defer></script>
 <script>
 (function(){
   var items = <?= json_encode($jsCatalog, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;

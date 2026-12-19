@@ -37,7 +37,7 @@ header('Cache-Control: no-store');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg?v=20260928" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20260926a">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261219b">
 <?php if ($status === 'pending' || $status === 'new'): ?>
 <meta http-equiv="refresh" content="5">
 <?php endif; ?>
