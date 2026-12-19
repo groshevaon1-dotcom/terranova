@@ -8,7 +8,7 @@
   color-scheme: light;
 
   /* --- Фон и поверхности --- */
-  --bg:            #F4F3EE;   /* извёстка */
+  --bg:            #F4F3EE;   /* известка */
   --bg-cold:       #DDE7EC;   /* наледь */
   --surface:       #FBFAF6;   /* бумага */
 
@@ -123,7 +123,7 @@ a:hover{ color:var(--forest); }
 .section--surface{ background:var(--surface); }
 .section--cold{ background:var(--bg-cold); }
 
-/* Выделенный блок-панель: заметнее и отделён от соседних секций */
+/* Выделенный блок-панель: заметнее и отделен от соседних секций */
 .section--feature{ background:var(--bg); }
 .section--feature > .wrap{
   position:relative; overflow:hidden;
@@ -418,7 +418,7 @@ a:hover{ color:var(--forest); }
   padding:var(--space-lg); position:relative;
   border:1px solid rgba(27,34,28,.08);
 }
-/* Слом ритма: каждая четвёртая — крупная и тёмная */
+/* Слом ритма: каждая четвертая — крупная и темная */
 .miss li:nth-child(4n+1){
   background:var(--forest); color:var(--text-inv); border-color:transparent;
   border-radius:var(--radius-bend);
@@ -594,7 +594,7 @@ a:hover{ color:var(--forest); }
 .rule-wave svg{ flex:0 0 auto; display:block; }
 .rule-wave path{ stroke:var(--lake); stroke-width:1.4; fill:none; }
 
-/* Знак «межа»: гребёнка под цифрой */
+/* Знак «межа»: гребенка под цифрой */
 .mezha{ display:block; width:56px; height:12px; margin-top:8px; }
 .mezha line{ stroke:var(--peat); stroke-width:1.2; opacity:.55; }
 
@@ -663,7 +663,7 @@ a:hover{ color:var(--forest); }
 @media (min-width:768px){
   .cards{ grid-template-columns:1fr 1fr; }
   .cards--two{ grid-template-columns:1fr 1fr; }
-  /* Слом ритма: второй путь крупнее и смещён вниз */
+  /* Слом ритма: второй путь крупнее и смещен вниз */
   .ways{ grid-template-columns:1fr 1fr; gap:var(--space-lg); }
   .creds{ grid-template-columns:1fr 1fr; }
   .creds__item--wide{ grid-column:1 / -1; }
@@ -704,3 +704,86 @@ a:hover{ color:var(--forest); }
 .btn--on-dark:hover{ background:var(--shoot); color:var(--forest); border-color:var(--shoot); }
 .contact-note{ font-size:var(--text-sm); color:rgba(244,243,238,.75); max-width:60ch; }
 .contact-note a{ color:var(--shoot); }
+
+/* ===== Контекстная вставка бесплатного PDF на главной ===== */
+.free-inline{
+  margin-top:16px; padding:14px 16px; border-radius:14px;
+  background:#F4EAE1; border:1px solid #E2C4A8;
+  display:flex; flex-direction:column; gap:8px; align-items:flex-start;
+}
+.free-inline__tag{
+  font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+  color:#8C5225; margin:0;
+}
+.free-inline__text{ margin:0; font-size:14px; line-height:1.45; color:#1B221C; }
+.free-inline__btn{
+  appearance:none; background:#FFFFFF; color:#8C491A; border:1px solid #C89B75;
+  border-radius:999px; padding:7px 14px; font:600 13px/1.2 var(--font-sans, "IBM Plex Sans", sans-serif);
+  cursor:pointer; transition:background .15s, color .15s, border-color .15s;
+}
+.free-inline__btn:hover{ background:#B2622D; color:#FFFFFF; border-color:#B2622D; }
+
+/* ===== Модальное окно выдачи бесплатного PDF за e-mail ===== */
+.tn-fmodal[hidden]{ display:none !important; }
+.tn-fmodal{
+  position:fixed; inset:0; z-index:1200; background:rgba(20, 31, 24, .68);
+  display:flex; align-items:center; justify-content:center; padding:18px;
+  backdrop-filter:blur(2px);
+}
+.tn-fmodal__dialog{
+  width:100%; max-width:480px; max-height:92vh; overflow-y:auto;
+  background:#FBFAF6; color:#1B221C; border:1px solid #D2D6C9;
+  border-radius:20px; padding:26px 26px 24px; box-shadow:0 24px 64px rgba(17, 29, 21, .35);
+}
+.tn-fmodal__head{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:18px; }
+.tn-fmodal__eyebrow{
+  margin:0 0 6px; font-size:11px; font-weight:600; letter-spacing:.12em;
+  text-transform:uppercase; color:#8C5225;
+}
+.tn-fmodal__title{
+  margin:0; font-family:var(--font-serif, "Literata", Georgia, serif);
+  font-size:21px; line-height:1.25; color:#1E3D2B;
+}
+.tn-fmodal__close{
+  appearance:none; flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+  border:1px solid #D2D6C9; background:#FFFFFF; color:#1B221C;
+  font-size:22px; line-height:1; cursor:pointer;
+}
+.tn-fmodal__close:hover{ background:#F4F1EA; border-color:#8C5225; }
+.tn-fmodal__form{ display:flex; flex-direction:column; gap:14px; }
+.tn-fmodal__field{ display:flex; flex-direction:column; gap:6px; }
+.tn-fmodal__field label{ font-size:14px; font-weight:600; color:#1E3D2B; }
+.tn-fmodal__req{ font-weight:500; font-size:12px; color:#8C5225; }
+.tn-fmodal__field input{
+  width:100%; padding:11px 14px; border-radius:10px; border:1px solid #C6CCC0;
+  background:#FFFFFF; color:#1B221C; font-size:16px; font-family:inherit;
+}
+.tn-fmodal__field input:focus{ outline:2px solid #2C6382; outline-offset:1px; border-color:#2C6382; }
+.tn-fmodal__check{
+  display:grid; grid-template-columns:18px 1fr; gap:10px; align-items:start;
+  font-size:13px; line-height:1.45; color:#4A554A; cursor:pointer;
+}
+.tn-fmodal__check input{ width:17px; height:17px; margin:2px 0 0; accent-color:#1E3D2B; }
+.tn-fmodal__check a{ color:#1E3D2B; text-decoration:underline; }
+.tn-fmodal__err{
+  margin:0; padding:10px 12px; border-radius:10px;
+  background:#FDECEC; border:1px solid #E5A5A5; color:#8B2323; font-size:13px;
+}
+.tn-fmodal__submit{ width:100%; justify-content:center; margin-top:4px; }
+.tn-fmodal__done{ text-align:left; display:flex; flex-direction:column; gap:12px; }
+.tn-fmodal__done-title{
+  margin:0; font-family:var(--font-serif, "Literata", Georgia, serif);
+  font-size:20px; font-weight:600; color:#1E3D2B;
+}
+.tn-fmodal__done-sub{ margin:0; font-size:15px; line-height:1.5; color:#4A554A; }
+.tn-fmodal__dl{ align-self:flex-start; }
+.tn-fmodal__done-note{ margin:4px 0 0; font-size:13px; color:#5C6659; }
+.tn-fmodal__done-note a{ color:#1E3D2B; }
+
+/* ===== Подсказка под кнопкой заявки на главной ===== */
+.form__prep-tip{
+  margin:14px 0 0; padding:12px 16px; border-radius:12px;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
+  font-size:14px; line-height:1.5; color:#E8EFE6;
+}
+.form__prep-tip a{ color:#F2E2D0; text-decoration:underline; }

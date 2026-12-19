@@ -1,5 +1,5 @@
 <?php
-// Приём заявки с формы: проверка → база → уведомление в Telegram → /thanks/.
+// Прием заявки с формы: проверка -> база -> уведомление в Telegram -> /thanks/.
 declare(strict_types=1);
 require __DIR__ . '/_db.php';
 
@@ -23,24 +23,49 @@ try {
     if ((int)$st->fetchColumn() >= 3) {
         back_with_error('too_many');
     }
-} catch (Throwable $e) { /* если лог недоступен — пропускаем проверку */ }
+} catch (Throwable $e) { /* если лог недоступен - пропускаем проверку */ }
 
 // --- Поля ---
-$name     = trim((string)($_POST['name'] ?? ''));
-$phone    = trim((string)($_POST['phone'] ?? ''));
-$telegram = trim((string)($_POST['telegram'] ?? ''));
-$email    = trim((string)($_POST['email'] ?? ''));
-$region   = trim((string)($_POST['region'] ?? ''));
-$message  = trim((string)($_POST['message'] ?? ''));
-$goals    = $_POST['goal'] ?? [];
-$goals    = is_array($goals) ? implode(', ', array_map('strval', $goals)) : '';
+$name       = trim((string)($_POST['name'] ?? ''));
+$phone      = trim((string)($_POST['phone'] ?? ''));
+$telegram   = trim((string)($_POST['telegram'] ?? ''));
+$email      = trim((string)($_POST['email'] ?? ''));
+$region     = trim((string)($_POST['region'] ?? ''));
+$budget     = trim((string)($_POST['budget'] ?? ''));
+$experience = trim((string)($_POST['experience'] ?? ''));
+$message    = trim((string)($_POST['message'] ?? ''));
+$goals      = $_POST['goal'] ?? [];
+$goals      = is_array($goals) ? implode(', ', array_map('strval', $goals)) : '';
 $consent_pd   = !empty($_POST['consent_pd']);
 $consent_mail = !empty($_POST['consent_mail']);
 
-// Нормализуем «+7 » (предзаполнение) как пустой телефон
+// Нормализуем "+7 " (предзаполнение) как пустой телефон
 if (preg_replace('/\D+/', '', $phone) === '7' || preg_replace('/\D+/', '', $phone) === '') {
     $phone = '';
 }
+
+// Собираем поля анкеты-фильтра в сохраняемые поля заявки (без ломки текущей схемы БД)
+$budgetLabels = [
+    'up_to_500k' => 'до 500 тыс. ₽',
+    '500k_2m'    => '500 тыс. - 2 млн ₽',
+    'over_2m'    => 'от 2 млн ₽',
+];
+$expLabels = [
+    'looking'       => 'только присматриваюсь',
+    'searched'      => 'искал самостоятельно',
+    'refusal_or_lot'=> 'уже есть отказ или лот на торгах',
+];
+
+$metaLines = [];
+if ($budget !== '' && isset($budgetLabels[$budget])) {
+    $metaLines[] = 'Бюджет на покупку земли: ' . $budgetLabels[$budget];
+}
+if ($experience !== '' && isset($expLabels[$experience])) {
+    $metaLines[] = 'Что уже пробовали: ' . $expLabels[$experience];
+}
+$fullMessage = $metaLines
+    ? implode("\n", $metaLines) . ($message !== '' ? "\n\n" . $message : '')
+    : $message;
 
 // --- Валидация ---
 if ($name === '') back_with_error('no_name');
@@ -68,24 +93,24 @@ try {
 
     $st = $db->prepare(
         'INSERT INTO applications (person_id, goals, region, message, status, created_at)
-         VALUES (?,?,?,?,\'new\',NOW())'
+         VALUES (?,?,?,?,"new",NOW())'
     );
     $st->execute([
         $personId,
         mb_substr($goals, 0, 255),
         mb_substr($region, 0, 255),
-        mb_substr($message, 0, 5000),
+        mb_substr($fullMessage, 0, 5000),
     ]);
     $appId = (int)$db->lastInsertId();
 
-    // Согласие на обработку — обязательное
+    // Согласие на обработку - обязательное
     $st = $db->prepare(
         'INSERT INTO consents (person_id, purpose, given, doc_version, page_url, given_at)
          VALUES (?,?,?,?,?,NOW())'
     );
     $st->execute([$personId, 'processing', 1, TN_CONSENT_VERSION, '/#zayavka']);
 
-    // Согласие на рассылку — по галочке
+    // Согласие на рассылку - по галочке
     $st->execute([$personId, 'marketing', $consent_mail ? 1 : 0, TN_CONSENT_VERSION, '/#zayavka']);
 
     $db->commit();

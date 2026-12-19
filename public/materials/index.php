@@ -63,7 +63,7 @@ header('Content-Type: text/html; charset=utf-8');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Рабочие материалы Terra Nova — пособия, схема и инструменты по земле</title>
-<meta name="description" content="Готовые материалы для самостоятельной работы с землей: полная схема стратегий, подробные пособия, шаблоны документов, чек-лист проверки участка и калькулятор предельной цены.">
+<meta name="description" content="Готовые материалы для самостоятельной работы с землей: полная схема стратегий, подробные пособия, шаблоны документов, карта проверки участка и калькулятор предельной цены.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
@@ -452,6 +452,82 @@ header('Content-Type: text/html; charset=utf-8');
   .mat-lightbox{ padding:12px; }
   .mat-lightbox__dialog{ padding:14px; }
 }
+
+/* ===== Верхний компактный блок "Начать бесплатно" (2 карточки в 1 строку) ===== */
+.mat-free-top{
+  background:#FFFFFF; border-top:1px solid #E2DED4; border-bottom:1px solid #E2DED4;
+  padding:26px 0 30px;
+}
+.mat-free-top__head{
+  display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+  gap:14px 20px; margin-bottom:18px;
+}
+.mat-free-top__head .eyebrow{ margin:0 0 4px; }
+.mat-free-top__head h2{
+  margin:0; font-size:clamp(22px, 2.4vw, 28px); line-height:1.15; color:#1E3D2B;
+}
+.mat-free-top__sub{
+  margin:6px 0 0; font-size:15px; color:#4A554A; max-width:56ch;
+}
+.mat-free-top__jump{
+  flex:0 0 auto; white-space:nowrap;
+}
+.mat-free-grid{
+  display:grid; grid-template-columns:1fr; gap:16px;
+}
+@media (min-width:860px){
+  .mat-free-grid{ grid-template-columns:1fr 1fr; gap:18px; }
+}
+.mat-free-item{
+  display:grid; grid-template-columns:84px 1fr; gap:16px; align-items:center;
+  padding:16px 18px; background:#F8F6F1; border:1px solid #DED9CD; border-radius:16px;
+}
+.mat-free-item__thumb{
+  padding:0; border:1px solid #D2D6C9; border-radius:10px; overflow:hidden;
+  background:#FFFFFF; cursor:pointer; display:block; position:relative;
+}
+.mat-free-item__thumb img{
+  display:block; width:84px; height:118px; object-fit:cover;
+}
+.mat-free-item__body{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+.mat-free-item__tag{
+  display:inline-block; align-self:flex-start; padding:2px 9px; border-radius:999px;
+  background:#E8EFE6; color:#1E3D2B; font-size:11px; font-weight:600; letter-spacing:.04em;
+}
+.mat-free-item h3{
+  margin:0; font-size:17px; line-height:1.25; color:#1E3D2B;
+}
+.mat-free-item p{
+  margin:0; font-size:14px; line-height:1.42; color:#4A554A;
+}
+.mat-free-item__foot{ margin-top:4px; }
+@media (max-width:520px){
+  .mat-free-item{ grid-template-columns:68px 1fr; gap:12px; padding:14px; }
+  .mat-free-item__thumb img{ width:68px; height:96px; }
+}
+
+/* ===== Мостик "Пособие -> Услуга" и сертификат на зачет стоимости (30 дней) ===== */
+.mat-credit-grid{
+  display:grid; grid-template-columns:1fr; gap:20px; align-items:stretch;
+}
+@media (min-width:900px){
+  .mat-credit-grid{ grid-template-columns:1.1fr .9fr; gap:24px; }
+}
+.mat-credit-card{
+  background:#FFFFFF; border:2px solid #B2622D; border-radius:20px; padding:24px 26px;
+  display:flex; flex-direction:column; gap:10px;
+}
+.mat-credit-card__tag{
+  display:inline-block; align-self:flex-start; padding:4px 12px; border-radius:999px;
+  background:#F4EAE1; color:#8C491A; font-size:12px; font-weight:600; letter-spacing:.04em;
+}
+.mat-credit-card h3{
+  margin:0; font-size:21px; line-height:1.25; color:#1E3D2B;
+}
+.mat-credit-card p{
+  margin:0; font-size:15px; line-height:1.52; color:#3D473D;
+}
+
 </style>
 </head>
 <body>
@@ -528,7 +604,7 @@ header('Content-Type: text/html; charset=utf-8');
         <article class="mat-pillar">
           <span class="mat-pillar__num">03</span>
           <h2>Готовые рабочие инструменты</h2>
-          <p>Формулы, список проверки участка и проверенные шаблоны документов для ответов администрации, которые можно открыть и применить сегодня же.</p>
+          <p>Формулы, рабочие таблицы и проверенные шаблоны документов для ответов администрации, которые можно открыть и применить сегодня же.</p>
         </article>
       </div>
     </div>
@@ -553,6 +629,50 @@ header('Content-Type: text/html; charset=utf-8');
           <span class="mat-route__a"><span><?= $sales_open ? 'Полный комплект со скидкой 27%' : 'Полный комплект материалов' ?></span><span class="mat-route__arrow" aria-hidden="true">→</span></span>
         </a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== БЛОК 0: НАЧАТЬ БЕСПЛАТНО (2 КАРТОЧКИ) ===================== -->
+<section class="mat-free-top" id="free-start" aria-label="Начать бесплатно">
+  <div class="wrap">
+    <div class="mat-free-top__head">
+      <div>
+        <p class="eyebrow">Бесплатный вход</p>
+        <h2>Начать бесплатно</h2>
+        <p class="mat-free-top__sub">Два одностраничных PDF для быстрого старта: заберите за e-mail и проверьте подход Terra Nova на практике.</p>
+      </div>
+      <a class="btn btn--outline btn--sm mat-free-top__jump" href="#bundles">Сразу к платным пособиям</a>
+    </div>
+
+    <div class="mat-free-grid">
+      <article class="mat-free-item" id="free-karta-proverki">
+        <button class="mat-free-item__thumb" type="button" data-zoom="/assets/materials/karta-proverki.webp" data-zoom-title="Карта проверки участка (PDF, 1 стр.)" aria-label="Увеличить превью: Карта проверки участка">
+          <img src="/assets/materials/karta-proverki.webp" width="260" height="367" loading="lazy" alt="Карта проверки участка (PDF)">
+        </button>
+        <div class="mat-free-item__body">
+          <span class="mat-free-item__tag">Бесплатно, PDF 1 стр.</span>
+          <h3>Карта проверки участка</h3>
+          <p>Базовый рабочий лист по 5 блокам: юридическая чистота, градостроительство, физика участка, коммуникации и финансы.</p>
+          <div class="mat-free-item__foot">
+            <button class="btn btn--primary btn--sm" type="button" data-free-slug="karta-proverki" data-free-title="Карта проверки участка">Получить бесплатно на почту</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="mat-free-item" id="free-zemlya-bez-torgov">
+        <button class="mat-free-item__thumb" type="button" data-zoom="/assets/materials/zemlya-bez-torgov.webp" data-zoom-title="Земля у государства без торгов от 2 500 ₽: короткий маршрут (PDF, 1 стр.)" aria-label="Увеличить превью: Земля у государства без торгов от 2 500 ₽">
+          <img src="/assets/materials/zemlya-bez-torgov.webp" width="260" height="367" loading="lazy" alt="Земля у государства без торгов от 2 500 ₽: короткий маршрут (PDF)">
+        </button>
+        <div class="mat-free-item__body">
+          <span class="mat-free-item__tag">Бесплатно, PDF 1 стр.</span>
+          <h3>Земля у государства без торгов от 2&nbsp;500&nbsp;₽: короткий маршрут</h3>
+          <p>Пошаговый ориентир по предварительному согласованию: кому подходит механизм, с чего начать и где чаще всего спотыкаются.</p>
+          <div class="mat-free-item__foot">
+            <button class="btn btn--primary btn--sm" type="button" data-free-slug="zemlya-bez-torgov" data-free-title="Земля у государства без торгов от 2 500 ₽: короткий маршрут">Получить бесплатно на почту</button>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -739,23 +859,6 @@ header('Content-Type: text/html; charset=utf-8');
       </article>
       <?php endforeach; ?>
     </div>
-
-    <!-- Подсекция 3: НАЧАТЬ БЕСПЛАТНО -->
-    <div class="mat-cat-label" id="free-materials">Начать бесплатно</div>
-    <article class="mat-free-card" id="item-checklist">
-      <button class="mat-zoom-btn mat-free-card__thumb" type="button" data-zoom="/assets/materials/checklist.webp" data-zoom-title="Чек-лист проверки участка (PDF, 1 стр.)" aria-label="Увеличить превью: Чек-лист проверки участка">
-        <img src="/assets/materials/checklist.webp" width="360" height="509" loading="lazy" alt="Чек-лист проверки участка (PDF)">
-        <span class="mat-zoom-pill" aria-hidden="true">Увеличить</span>
-      </button>
-      <div>
-        <span class="mat-free-card__badge">Бесплатно</span>
-        <h3>Чек-лист проверки участка</h3>
-        <p>Одностраничный PDF для осмотра и проверки земли по 5 блокам: юридическое, градостроительство, физическое состояние, коммуникации, финансы и торги.</p>
-        <div class="mat-free-card__foot">
-          <span class="mat-soon-badge" aria-disabled="true">Скоро бесплатно за почту</span>
-        </div>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -906,17 +1009,25 @@ header('Content-Type: text/html; charset=utf-8');
   </div>
 </section>
 
-<!-- ===================== БЛОК 4: МОСТИК В УСЛУГИ ===================== -->
+<!-- ===================== БЛОК 4: МОСТИК В УСЛУГИ И ЗАЧЕТ СТОИМОСТИ ===================== -->
 <section class="mat-bridge" id="services-bridge">
-  <div class="wrap mat-bridge__in">
+  <div class="wrap mat-credit-grid">
     <div class="mat-bridge__text">
-      <h2>Не хотите разбираться сами и нужен эксперт, который все объяснит?</h2>
-      <p>Переходите к услугам: разберем вашу задачу, проверим конкретный участок или пройдем сделку вместе от подбора до записи в реестре.</p>
+      <p class="eyebrow">Следующий шаг</p>
+      <h2>Уже присмотрели конкретный участок и боитесь ошибиться?</h2>
+      <p>Если времени разбираться самостоятельно нет, закажите «Вердикт по участку» (от 20&nbsp;000&nbsp;₽): я проверю лот по 9 параметрам и дам письменный ответ, стоит ли его брать и какие расходы всплывут после сделки. Если вы уже покупали материалы Terra Nova в последние 30 дней, их стоимость вычтем из цены проверки.</p>
+      <div class="mat-bridge__actions" style="margin-top:18px">
+        <a class="btn btn--primary" href="/#zayavka">Заказать «Вердикт по участку»</a>
+        <a class="btn btn--outline" href="/#uslugi">Смотреть все услуги</a>
+      </div>
     </div>
-    <div class="mat-bridge__actions">
-      <a class="btn btn--primary" href="/#uslugi">Перейти к услугам</a>
-      <a class="btn btn--outline" href="/#zayavka">Обсудить задачу</a>
-    </div>
+
+    <aside class="mat-credit-card" id="credit-certificate">
+      <span class="mat-credit-card__tag">Сертификат на зачет стоимости (30 дней)</span>
+      <h3>100% цены пособия или комплекта засчитаем в оплату услуги</h3>
+      <p>Если после изучения материалов вы решите передать проверку или оформление участка мне, 100% стоимости купленного пособия или комплекта засчитаем в оплату услуги «Вердикт по участку» (от 20&nbsp;000&nbsp;₽) или полного сопровождения (от 50&nbsp;000&nbsp;₽).</p>
+      <p>Условие действует 30 календарных дней с даты заказа: просто укажите номер заказа при обращении на <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a> или в <a href="https://t.me/Grosheva_OlgaN" target="_blank" rel="noopener">Telegram</a>.</p>
+    </aside>
   </div>
 </section>
 
@@ -984,6 +1095,7 @@ header('Content-Type: text/html; charset=utf-8');
 </div>
 
 <script src="/assets/js/main.js"></script>
+<script src="/assets/js/free-modal.js" defer></script>
 <script>
 (function(){
   var items = <?= json_encode($jsCatalog, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
