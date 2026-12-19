@@ -164,7 +164,7 @@ function tn_free_build_email(string $name, string $title, string $fullUrl, bool 
         : 'Вы получили это письмо, потому что запросили материал на terranov.ru. Другие письма без вашего согласия приходить не будут.';
 
     $text = "{$greet}\n\n"
-        . "Вот ваш бесплатный одностраничный материал «{$title}».\n"
+        . "Вот ваш бесплатный материал «{$title}».\n"
         . "Скачать PDF можно по ссылке (действует 24 часа):\n"
         . "{$fullUrl}\n\n"
         . "Если захотите разобраться глубже или разобрать конкретный участок, все материалы и разборы есть на https://terranov.ru/materials/ и в Telegram-канале https://t.me/terranova_zemlya\n\n"
@@ -190,7 +190,7 @@ function tn_free_build_email(string $name, string $title, string $fullUrl, bool 
         . '<tr><td bgcolor="#1E3D2B" style="background:#1E3D2B;padding:18px 26px;font-family:Literata,Georgia,\'Times New Roman\',serif;font-size:18px;font-weight:600;line-height:1.1;color:#F4F3EE;">Terra Nova</td></tr>'
         . '<tr><td style="padding:28px 26px 26px;">'
         . '<p style="margin:0 0 14px;font-family:\'IBM Plex Sans\',Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1B221C;">' . $hGreet . '</p>'
-        . '<p style="margin:0 0 22px;font-family:\'IBM Plex Sans\',Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1B221C;">Вот ваш бесплатный одностраничный материал <strong>«' . $hTitle . '»</strong>. Ссылка на скачивание действует 24 часа.</p>'
+        . '<p style="margin:0 0 22px;font-family:\'IBM Plex Sans\',Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1B221C;">Вот ваш бесплатный материал <strong>«' . $hTitle . '»</strong>. Ссылка на скачивание действует 24 часа.</p>'
         . '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px;">'
         . '<tr><td align="center" bgcolor="#B2622D" style="background:#B2622D;border-radius:999px;">'
         . '<a href="' . $hUrl . '" style="display:inline-block;padding:14px 28px;font-family:\'IBM Plex Sans\',Arial,Helvetica,sans-serif;font-size:16px;font-weight:600;line-height:1.2;color:#FFFFFF;text-decoration:none;border-radius:999px;">Скачать PDF</a>'

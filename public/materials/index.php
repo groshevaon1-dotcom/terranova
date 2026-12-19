@@ -50,9 +50,9 @@ foreach ($catalog as $code => $g) {
         'code' => $code,
         'title' => (string)($g['title'] ?? ''),
         'format' => (string)($g['format'] ?? ''),
-        'price' => (int)($g['price_rub'] ?? 0),
-        'price_fmt' => tn_rub((int)($g['price_rub'] ?? 0)),
-        'old_fmt' => !empty($g['old_price_rub']) ? tn_rub((int)$g['old_price_rub']) : '',
+        'price' => $sales_open ? (int)($g['price_rub'] ?? 0) : 0,
+        'price_fmt' => $sales_open ? tn_rub((int)($g['price_rub'] ?? 0)) : '',
+        'old_fmt' => ($sales_open && !empty($g['old_price_rub'])) ? tn_rub((int)$g['old_price_rub']) : '',
     ];
 }
 
@@ -63,7 +63,7 @@ header('Content-Type: text/html; charset=utf-8');
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Рабочие материалы Terra Nova — пособия, схема и инструменты по земле</title>
+<title>Рабочие материалы Terra Nova, пособия, схема и инструменты по земле</title>
 <meta name="description" content="Готовые материалы для самостоятельной работы с землей: полная схема стратегий, подробные пособия, шаблоны документов, карта проверки участка и калькулятор предельной цены.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -628,7 +628,7 @@ header('Content-Type: text/html; charset=utf-8');
         </a>
         <a class="mat-route" href="#item-full-system" data-select="full-system" data-focus="item-full-system">
           <span class="mat-route__q">Нужна вся система целиком</span>
-          <span class="mat-route__a"><span><?= $sales_open ? 'Полный комплект со скидкой 27%' : 'Полный комплект материалов' ?></span><span class="mat-route__arrow" aria-hidden="true">→</span></span>
+          <span class="mat-route__a"><span><?= $sales_open ? 'Полный комплект со скидкой 30%' : 'Полный комплект материалов' ?></span><span class="mat-route__arrow" aria-hidden="true">→</span></span>
         </a>
       </div>
     </div>
@@ -642,7 +642,7 @@ header('Content-Type: text/html; charset=utf-8');
       <div>
         <p class="eyebrow">Бесплатный вход</p>
         <h2>Начать бесплатно</h2>
-        <p class="mat-free-top__sub"><?= $free_open ? 'Шесть одностраничных PDF для быстрого старта: заберите за e-mail и проверьте подход Terra Nova на практике.' : 'Шесть одностраничных PDF для быстрого старта и проверки участков. Скоро их можно будет скачать бесплатно прямо здесь.' ?></p>
+        <p class="mat-free-top__sub"><?= $free_open ? 'Шесть коротких PDF на 1-2 страницы для быстрого старта: заберите за e-mail и проверьте подход Terra Nova на практике.' : 'Шесть коротких PDF на 1-2 страницы для быстрого старта и проверки участков. Скоро их можно будет скачать бесплатно прямо здесь.' ?></p>
       </div>
       <a class="btn btn--outline btn--sm mat-free-top__jump" href="#bundles">Сразу к платным пособиям</a>
     </div>
@@ -651,39 +651,39 @@ header('Content-Type: text/html; charset=utf-8');
     $free_items = [
       [
         'slug'  => 'karta-proverki',
-        'img'   => '/assets/materials/karta-proverki.webp?v=3',
+        'img'   => '/assets/materials/karta-proverki.webp?v=20261219f',
         'title' => 'Карта проверки участка',
-        'desc'  => 'Пять блоков перед покупкой, заявлением или торгами: юридическая чистота, градостроительство, физика участка, коммуникации и финансы.',
+        'desc'  => '5 зон риска перед покупкой, заявлением или торгами и подвох новичка в каждой, включая частную газовую трубу и нехватку лимитов по газу. Ссылки кликабельные.',
       ],
       [
         'slug'  => 'zemlya-bez-torgov',
-        'img'   => '/assets/materials/zemlya-bez-torgov.webp?v=3',
+        'img'   => '/assets/materials/zemlya-bez-torgov.webp?v=20261219f',
         'title' => 'Земля у государства без торгов от 2 500 ₽: короткий маршрут',
-        'desc'  => 'Обзорная памятка из 6 этапов по предварительному согласованию: кому подходит механизм, с чего начать и где чаще всего спотыкаются.',
+        'desc'  => 'Как получить участок у государства в аренду или собственность по ст. 39.18 ЗК РФ. Схему расположения готовите сами без кадастрового инженера, первые три этапа при навыке занимают 1 день.',
       ],
       [
         'slug'  => '7-krasnyh-flagov',
-        'img'   => '/assets/materials/7-krasnyh-flagov.webp?v=3',
+        'img'   => '/assets/materials/7-krasnyh-flagov.webp?v=20261219f',
         'title' => '7 красных флагов на участке, из-за которых лучше пройти мимо',
-        'desc'  => 'Семь самых частых причин подозрительно низкой цены: охранные зоны, отсутствие законного подъезда и скрытые ограничения.',
+        'desc'  => 'Семь сигналов перед задатком при покупке у продавца: как заметить риск за 2 минуты и во что обходится ошибка.',
       ],
       [
         'slug'  => 'slovar-sokrashcheniy',
-        'img'   => '/assets/materials/slovar-sokrashcheniy.webp?v=3',
-        'title' => 'Словарь земельных сокращений на одном листе',
-        'desc'  => '18 терминов, которые встречаются в выписках, градостроительных планах и извещениях о торгах, объясненных простым языком.',
+        'img'   => '/assets/materials/slovar-sokrashcheniy.webp?v=20261219f',
+        'title' => 'Словарь земельных сокращений',
+        'desc'  => '18 терминов из выписок, планов и извещений простым языком и на что каждый влияет.',
       ],
       [
         'slug'  => '5-shagov-torgi',
-        'img'   => '/assets/materials/5-shagov-torgi.webp?v=3',
+        'img'   => '/assets/materials/5-shagov-torgi.webp?v=20261219f',
         'title' => '5 шагов перед первыми торгами на torgi.gov.ru',
-        'desc'  => 'Подготовительный маршрут до подачи заявки: электронная подпись, регистрация и настройка рабочего места без технической спешки.',
+        'desc'  => 'Пять шагов от проверки участка до задатка, с ловушкой новичка на каждом шаге и кликабельными ссылками.',
       ],
       [
         'slug'  => 'chek-list-proverki',
-        'img'   => '/assets/materials/chek-list-proverki.webp?v=3',
+        'img'   => '/assets/materials/chek-list-proverki.webp?v=20261219f',
         'title' => 'Чек-лист проверки участка',
-        'desc'  => 'Лист для распечатки и выезда на осмотр с полями под адрес, кадастровый номер, площадь и ключевые пункты проверки на месте.',
+        'desc'  => 'Полевой бланк для звонка продавцу и выезда на участок, с проверкой перед задатком.',
       ],
     ];
     ?>
@@ -718,7 +718,7 @@ header('Content-Type: text/html; charset=utf-8');
     <div class="mat-sec-head">
       <p class="eyebrow">Выгодные наборы</p>
       <h2>Комплекты материалов</h2>
-      <p class="lead">Собрали ключевые пособия, схему и таблицы в два набора, чтобы закрыть задачу целиком.<?php if ($sales_open): ?> В полном комплекте экономия до 14&nbsp;300&nbsp;₽ от покупки по отдельности без скидки.<?php endif; ?></p>
+      <p class="lead">Собрали ключевые пособия, схему и таблицы в два набора, чтобы закрыть задачу целиком.<?php if ($sales_open): ?> В полном комплекте экономия 6&nbsp;750&nbsp;₽ (-30%) от покупки по отдельности.<?php endif; ?></p>
     </div>
 
     <div class="mat-bundle-grid">
@@ -745,10 +745,10 @@ header('Content-Type: text/html; charset=utf-8');
             <span class="mat-price"><?= tn_h(tn_rub((int)$full['price_rub'])) ?></span>
             <?php if (!empty($full['old_price_rub'])): ?>
             <span class="mat-old-price"><?= tn_h(tn_rub((int)$full['old_price_rub'])) ?></span>
-            <span class="mat-disc">-27%</span>
+            <span class="mat-disc"><?= tn_h((string)($full['discount_label'] ?? '-27%')) ?></span>
             <?php endif; ?>
           </div>
-          <?php if (!empty($full['separate_rub'])): ?><p class="mat-sep-note">по отдельности без скидки — <?= tn_h(tn_rub((int)$full['separate_rub'])) ?></p><?php endif; ?>
+          <?php if (!empty($full['separate_rub'])): ?><p class="mat-sep-note">по отдельности: <?= tn_h(tn_rub((int)$full['separate_rub'])) ?></p><?php endif; ?>
           <?php endif; ?>
           <?= tn_cta($sales_open, 'full-system', 'Купить за ' . tn_rub((int)$full['price_rub']), 'btn btn--primary') ?>
         </div>
@@ -774,10 +774,10 @@ header('Content-Type: text/html; charset=utf-8');
             <span class="mat-price"><?= tn_h(tn_rub((int)$start['price_rub'])) ?></span>
             <?php if (!empty($start['old_price_rub'])): ?>
             <span class="mat-old-price"><?= tn_h(tn_rub((int)$start['old_price_rub'])) ?></span>
-            <span class="mat-disc">-27%</span>
+            <span class="mat-disc"><?= tn_h((string)($start['discount_label'] ?? '-27%')) ?></span>
             <?php endif; ?>
           </div>
-          <?php if (!empty($start['separate_rub'])): ?><p class="mat-sep-note">по отдельности без скидки — <?= tn_h(tn_rub((int)$start['separate_rub'])) ?></p><?php endif; ?>
+          <?php if (!empty($start['separate_rub'])): ?><p class="mat-sep-note">по отдельности: <?= tn_h(tn_rub((int)$start['separate_rub'])) ?></p><?php endif; ?>
           <?php endif; ?>
           <?= tn_cta($sales_open, 'start-bundle', 'Купить за ' . tn_rub((int)$start['price_rub']), 'btn btn--outline') ?>
         </div>
@@ -799,15 +799,15 @@ header('Content-Type: text/html; charset=utf-8');
     <?php if ($scheme): ?>
     <div class="mat-cat-label" id="scheme">Схема (1)</div>
     <article class="mat-scheme-card" id="item-land-scheme">
-      <button class="mat-zoom-btn" type="button" data-zoom="/assets/materials/scheme.webp?v=2" data-zoom-title="Полная схема работы с землей (12 блоков, PDF)" aria-label="Увеличить превью: Полная схема работы с землей">
+      <button class="mat-zoom-btn" type="button" data-zoom="/assets/materials/scheme.webp?v=2" data-zoom-title="Полная схема работы с землей (7 веток, PDF)" aria-label="Увеличить превью: Полная схема работы с землей">
         <div class="mat-doc-preview">
-          <img src="/assets/materials/scheme.webp?v=2" width="1100" height="805" loading="lazy" alt="Полная схема работы с землей — 12 блоков стратегий на одном листе">
+          <img src="/assets/materials/scheme.webp?v=2" width="1100" height="805" loading="lazy" alt="Полная схема работы с землей: 7 веток на одном листе">
         </div>
         <span class="mat-zoom-pill" aria-hidden="true">Увеличить</span>
       </button>
       <div class="mat-scheme-info">
         <h3><?= tn_h((string)$scheme['title']) ?></h3>
-        <p class="mat-scheme-info__sub">Все стратегии на одном большом листе, 12 блоков, формат PDF</p>
+        <p class="mat-scheme-info__sub">Все маршруты на одном большом листе, 7 цветных веток, PDF</p>
         <p><?= tn_h((string)$scheme['description']) ?></p>
         <ul class="mat-dark-list">
           <?php foreach ((array)($scheme['inside'] ?? []) as $line): ?>
@@ -820,7 +820,7 @@ header('Content-Type: text/html; charset=utf-8');
             <span class="mat-price-light"><?= tn_h(tn_rub((int)$scheme['price_rub'])) ?></span>
             <?php if (!empty($scheme['old_price_rub'])): ?>
             <span class="mat-old-price"><?= tn_h(tn_rub((int)$scheme['old_price_rub'])) ?></span>
-            <span class="mat-disc">-27%</span>
+            <span class="mat-disc"><?= tn_h((string)($scheme['discount_label'] ?? '-27%')) ?></span>
             <?php endif; ?>
           </span>
           <?php endif; ?>
@@ -841,7 +841,7 @@ header('Content-Type: text/html; charset=utf-8');
           'alt'  => 'Превью страницы пособия «Карманный навигатор по земле»',
         ],
         'refusals-guide' => [
-          'meta' => '30 страниц, 4 шаблона документов, PDF',
+          'meta' => '33 страницы, 5 шаблонов документов, PDF',
           'img'  => '/assets/materials/otkazy.webp',
           'alt'  => 'Превью страницы пособия «Работа с отказами»',
         ],
@@ -851,7 +851,7 @@ header('Content-Type: text/html; charset=utf-8');
           'alt'  => 'Превью страницы пособия «Банкротные торги и проверка рисков»',
         ],
         'auction-psychology' => [
-          'meta' => 'PDF 17+1 стр. и XLSX на 3 вкладки, ZIP-архив',
+          'meta' => 'PDF 17+1+1 стр. и XLSX на 3 вкладки, ZIP-архив',
           'img'  => '/assets/materials/psychology.webp',
           'alt'  => 'Превью страницы пособия «Психология торгов»',
         ],
@@ -885,7 +885,7 @@ header('Content-Type: text/html; charset=utf-8');
             <span class="mat-price-light"><?= tn_h(tn_rub((int)$m['price_rub'])) ?></span>
             <?php if (!empty($m['old_price_rub'])): ?>
             <span class="mat-old-price"><?= tn_h(tn_rub((int)$m['old_price_rub'])) ?></span>
-            <span class="mat-disc">-27%</span>
+            <span class="mat-disc"><?= tn_h((string)($m['discount_label'] ?? '-27%')) ?></span>
             <?php endif; ?>
           </span>
           <?php endif; ?>
@@ -915,15 +915,15 @@ header('Content-Type: text/html; charset=utf-8');
       </details>
       <details class="mat-faq__item">
         <summary>Как быстро придут файлы после оплаты и в чем открыть калькулятор XLSX?</summary>
-        <div class="mat-faq__body">Письмо со ссылкой на скачивание приходит автоматически в течение 1–2 минут после оплаты через ЮKassa (если не видите во входящих, проверьте папку «Спам»). Файлы PDF открываются на любом телефоне и компьютере, а таблицу XLSX можно открыть в Microsoft Excel, Google Таблицах, LibreOffice или Apple Numbers.</div>
+        <div class="mat-faq__body">Письмо со ссылкой на скачивание приходит автоматически в течение 1-2 минут после оплаты через ЮKassa (если не видите во входящих, проверьте папку «Спам»). Файлы PDF открываются на любом телефоне и компьютере, а таблицу XLSX можно открыть в Microsoft Excel, Google Таблицах, LibreOffice или Apple Numbers.</div>
       </details>
       <details class="mat-faq__item">
         <summary>Можно ли сначала купить одно пособие, а потом докупить полный комплект?</summary>
-        <div class="mat-faq__body">Да. Если вы купили отдельное пособие и позже решили забрать полный комплект «Вся система Terra Nova», напишите на <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a> с указанием номера первого заказа — поможем оформить доплату разницы.</div>
+        <div class="mat-faq__body">Да. Если вы купили отдельное пособие и позже решили забрать полный комплект «Вся система Terra Nova», напишите на <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a> с указанием номера первого заказа, поможем оформить доплату разницы.</div>
       </details>
       <details class="mat-faq__item">
         <summary>Что если ссылка перестанет работать или я передумаю?</summary>
-        <div class="mat-faq__body">Ссылка действует <?= $days ?> дней (до <?= $max ?> скачиваний). Если срок вышел или файл потерялся, напишите на <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a> — пришлю свежую ссылку бесплатно. Полный возврат доступен в течение 7 календарных дней до первого скачивания, а если файл поврежден или не открывается — замена или возврат в течение 30 дней.</div>
+        <div class="mat-faq__body">Ссылка действует <?= $days ?> дней (до <?= $max ?> скачиваний). Если срок вышел или файл потерялся, напишите на <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a>, пришлю свежую ссылку бесплатно. Полный возврат доступен в течение 7 календарных дней до первого скачивания, а если файл поврежден или не открывается, замена или возврат в течение 30 дней.</div>
       </details>
     </div>
   </div>
@@ -966,7 +966,7 @@ header('Content-Type: text/html; charset=utf-8');
               <span class="mat-selected-box__prices">
                 <span class="mat-old-price" id="sel-old"><?= !empty($selectedItem['old_price_rub']) ? tn_h(tn_rub((int)$selectedItem['old_price_rub'])) : '' ?></span>
                 <span class="mat-selected-box__price" id="sel-price"><?= tn_h(tn_rub((int)($selectedItem['price_rub'] ?? 0))) ?></span>
-                <span class="mat-disc">-27%</span>
+                <span class="mat-disc"><?= tn_h((string)($m['discount_label'] ?? '-27%')) ?></span>
               </span>
             </div>
             <p class="mat-selected-box__fmt" id="sel-format">Формат: <?= tn_h((string)($selectedItem['format'] ?? '')) ?></p>
@@ -977,7 +977,7 @@ header('Content-Type: text/html; charset=utf-8');
             <select id="guide-select" name="guide" required>
               <?php foreach ($catalog as $code => $g): ?>
               <option value="<?= tn_h($code) ?>" <?= $code === $selected ? 'selected' : '' ?>>
-                <?= tn_h((string)$g['title']) ?> — <?= tn_h(tn_rub((int)$g['price_rub'])) ?>
+                <?= tn_h((string)$g['title']) ?>, <?= tn_h(tn_rub((int)$g['price_rub'])) ?>
               </option>
               <?php endforeach; ?>
             </select>
@@ -1028,10 +1028,10 @@ header('Content-Type: text/html; charset=utf-8');
         <aside class="mat-info-card">
           <h3>Что вы получаете</h3>
           <ul class="mat-info-list">
-            <li><strong>Удобный формат:</strong> отдельные пособия и схема приходят в PDF, а составные наборы и комплекты — в одном ZIP-архиве с файлами PDF и XLSX.</li>
+            <li><strong>Удобный формат:</strong> отдельные пособия и схема приходят в PDF, а составные наборы и комплекты, в одном ZIP-архиве с файлами PDF и XLSX.</li>
             <li><strong>Быстрая доставка:</strong> сразу после оплаты письмо с личной ссылкой придет с адреса <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a>. Ссылка работает <?= $days ?> дней, скачать можно до <?= $max ?> раз.</li>
             <li><strong>Официальный чек:</strong> оплата проходит через ЮKassa (карта, СБП, SberPay), кассовый чек по 54-ФЗ приходит отдельным письмом.</li>
-            <li><strong>Прозрачный возврат:</strong> полный возврат в течение 7 календарных дней до первого скачивания (факт скачивания фиксируется на сервере). Если файл поврежден или не открывается — замена или возврат в течение 30 дней.</li>
+            <li><strong>Прозрачный возврат:</strong> полный возврат в течение 7 календарных дней до первого скачивания (факт скачивания фиксируется на сервере). Если файл поврежден или не открывается, замена или возврат в течение 30 дней.</li>
           </ul>
           <div class="mat-req-box">
             <strong>Продавец:</strong> ИП Грошева Ольга Николаевна<br>
@@ -1050,7 +1050,7 @@ header('Content-Type: text/html; charset=utf-8');
     <div class="mat-bridge__text">
       <p class="eyebrow">Следующий шаг</p>
       <h2>Уже присмотрели конкретный участок и боитесь ошибиться?</h2>
-      <p>Если времени разбираться самостоятельно нет, закажите «Вердикт по участку» (от 20&nbsp;000&nbsp;₽): я проверю лот по 9 параметрам и дам письменный ответ, стоит ли его брать и какие расходы всплывут после сделки. Если вы уже покупали материалы Terra Nova в последние 30 дней, их стоимость вычтем из цены проверки.</p>
+      <p>Если времени разбираться самостоятельно нет, закажите «Вердикт по участку»<?php if ($sales_open): ?> (от 20&nbsp;000&nbsp;₽)<?php endif; ?>: я проверю лот по 9 параметрам и дам письменный ответ, стоит ли его брать и какие расходы всплывут после сделки. Если вы уже покупали материалы Terra Nova в последние 30 дней, их стоимость вычтем из цены проверки.</p>
       <div class="mat-bridge__actions" style="margin-top:18px">
         <a class="btn btn--primary" href="/#zayavka">Заказать «Вердикт по участку»</a>
         <a class="btn btn--outline" href="/#uslugi">Смотреть все услуги</a>
@@ -1077,7 +1077,7 @@ header('Content-Type: text/html; charset=utf-8');
     <div class="footer__brand">
       <span class="logo__word logo__word--light">TERRA NOVA</span>
       <span class="logo__sub logo__sub--light">земельный капитал</span>
-      <p class="footer__slogan">Земля — капитал, который остается</p>
+      <p class="footer__slogan">Земля: капитал, который остается</p>
     </div>
 
     <div class="footer__col">
@@ -1103,7 +1103,7 @@ header('Content-Type: text/html; charset=utf-8');
       <p>ИП Грошева Ольга Николаевна<br>
          ИНН 371501385780<br>
          ОГРНИП 326784700130136</p>
-      <p>Вопросы по материалам и заказам — <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a></p>
+      <p>Вопросы по материалам и заказам: <a href="mailto:<?= tn_h($contact) ?>"><?= tn_h($contact) ?></a></p>
       <a href="/oferta/">Публичная оферта</a>
       <a href="/privacy/">Политика конфиденциальности</a>
       <a href="/soglasie/">Согласие на обработку данных</a>
