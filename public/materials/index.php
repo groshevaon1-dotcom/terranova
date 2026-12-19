@@ -11,6 +11,7 @@ $contact = (string)($cfg['guides_contact_email'] ?? 'info@terranov.ru');
 
 // Продажи: false = витрина без оплаты ("Скоро в продаже"), true = кнопки и форма оплаты.
 $sales_open = false;
+$free_open = false;
 
 function tn_cta(bool $open, string $code, string $label, string $class): string {
     if ($open) {
@@ -528,6 +529,7 @@ header('Content-Type: text/html; charset=utf-8');
   margin:0; font-size:15px; line-height:1.52; color:#3D473D;
 }
 
+  .mat-free-soon{ display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; background:#F0EDE4; border:1px solid #D8D4C7; color:#5C6659; font-size:13px; font-weight:500; }
 </style>
 </head>
 <body>
@@ -633,46 +635,79 @@ header('Content-Type: text/html; charset=utf-8');
   </div>
 </section>
 
-<!-- ===================== БЛОК 0: НАЧАТЬ БЕСПЛАТНО (2 КАРТОЧКИ) ===================== -->
+<!-- ===================== БЛОК 0: НАЧАТЬ БЕСПЛАТНО (6 МАТЕРИАЛОВ) ===================== -->
 <section class="mat-free-top" id="free-start" aria-label="Начать бесплатно">
   <div class="wrap">
     <div class="mat-free-top__head">
       <div>
         <p class="eyebrow">Бесплатный вход</p>
         <h2>Начать бесплатно</h2>
-        <p class="mat-free-top__sub">Два одностраничных PDF для быстрого старта: заберите за e-mail и проверьте подход Terra Nova на практике.</p>
+        <p class="mat-free-top__sub"><?= $free_open ? 'Шесть одностраничных PDF для быстрого старта: заберите за e-mail и проверьте подход Terra Nova на практике.' : 'Шесть одностраничных PDF для быстрого старта и проверки участков. Скоро их можно будет скачать бесплатно прямо здесь.' ?></p>
       </div>
       <a class="btn btn--outline btn--sm mat-free-top__jump" href="#bundles">Сразу к платным пособиям</a>
     </div>
 
-    <div class="mat-free-grid">
-      <article class="mat-free-item" id="free-karta-proverki">
-        <button class="mat-free-item__thumb" type="button" data-zoom="/assets/materials/karta-proverki.webp" data-zoom-title="Карта проверки участка (PDF, 1 стр.)" aria-label="Увеличить превью: Карта проверки участка">
-          <img src="/assets/materials/karta-proverki.webp" width="260" height="367" loading="lazy" alt="Карта проверки участка (PDF)">
-        </button>
-        <div class="mat-free-item__body">
-          <span class="mat-free-item__tag">Бесплатно, PDF 1 стр.</span>
-          <h3>Карта проверки участка</h3>
-          <p>Базовый рабочий лист по 5 блокам: юридическая чистота, градостроительство, физика участка, коммуникации и финансы.</p>
-          <div class="mat-free-item__foot">
-            <button class="btn btn--primary btn--sm" type="button" data-free-slug="karta-proverki" data-free-title="Карта проверки участка">Получить бесплатно на почту</button>
-          </div>
-        </div>
-      </article>
+    <?php
+    $free_items = [
+      [
+        'slug'  => 'karta-proverki',
+        'img'   => '/assets/materials/karta-proverki.webp',
+        'title' => 'Карта проверки участка',
+        'desc'  => 'Пять блоков перед покупкой, заявлением или торгами: юридическая чистота, градостроительство, физика участка, коммуникации и финансы.',
+      ],
+      [
+        'slug'  => 'zemlya-bez-torgov',
+        'img'   => '/assets/materials/zemlya-bez-torgov.webp',
+        'title' => 'Земля у государства без торгов от 2 500 ₽: короткий маршрут',
+        'desc'  => 'Обзорная памятка из 6 этапов по предварительному согласованию: кому подходит механизм, с чего начать и где чаще всего спотыкаются.',
+      ],
+      [
+        'slug'  => '7-krasnyh-flagov',
+        'img'   => '/assets/materials/7-krasnyh-flagov.webp',
+        'title' => '7 красных флагов на участке, из-за которых лучше пройти мимо',
+        'desc'  => 'Семь самых частых причин подозрительно низкой цены: охранные зоны, отсутствие законного подъезда и скрытые ограничения.',
+      ],
+      [
+        'slug'  => 'slovar-sokrashcheniy',
+        'img'   => '/assets/materials/slovar-sokrashcheniy.webp',
+        'title' => 'Словарь земельных сокращений на одном листе',
+        'desc'  => '18 терминов, которые встречаются в выписках, градостроительных планах и извещениях о торгах, объясненных простым языком.',
+      ],
+      [
+        'slug'  => '5-shagov-torgi',
+        'img'   => '/assets/materials/5-shagov-torgi.webp',
+        'title' => '5 шагов перед первыми торгами на torgi.gov.ru',
+        'desc'  => 'Подготовительный маршрут до подачи заявки: электронная подпись, регистрация и настройка рабочего места без технической спешки.',
+      ],
+      [
+        'slug'  => 'chek-list-proverki',
+        'img'   => '/assets/materials/chek-list-proverki.webp',
+        'title' => 'Чек-лист проверки участка',
+        'desc'  => 'Лист для распечатки и выезда на осмотр с полями под адрес, кадастровый номер, площадь и ключевые пункты проверки на месте.',
+      ],
+    ];
+    ?>
 
-      <article class="mat-free-item" id="free-zemlya-bez-torgov">
-        <button class="mat-free-item__thumb" type="button" data-zoom="/assets/materials/zemlya-bez-torgov.webp" data-zoom-title="Земля у государства без торгов от 2 500 ₽: короткий маршрут (PDF, 1 стр.)" aria-label="Увеличить превью: Земля у государства без торгов от 2 500 ₽">
-          <img src="/assets/materials/zemlya-bez-torgov.webp" width="260" height="367" loading="lazy" alt="Земля у государства без торгов от 2 500 ₽: короткий маршрут (PDF)">
+    <div class="mat-free-grid">
+      <?php foreach ($free_items as $fi): ?>
+      <article class="mat-free-item" id="free-<?= htmlspecialchars($fi['slug'], ENT_QUOTES, 'UTF-8') ?>">
+        <button class="mat-free-item__thumb" type="button" data-zoom="<?= htmlspecialchars($fi['img'], ENT_QUOTES, 'UTF-8') ?>" data-zoom-title="<?= htmlspecialchars($fi['title'] . ' (PDF, 1 стр.)', ENT_QUOTES, 'UTF-8') ?>" aria-label="Увеличить превью: <?= htmlspecialchars($fi['title'], ENT_QUOTES, 'UTF-8') ?>">
+          <img src="<?= htmlspecialchars($fi['img'], ENT_QUOTES, 'UTF-8') ?>" width="260" height="367" loading="lazy" alt="<?= htmlspecialchars($fi['title'] . ' (PDF)', ENT_QUOTES, 'UTF-8') ?>">
         </button>
         <div class="mat-free-item__body">
           <span class="mat-free-item__tag">Бесплатно, PDF 1 стр.</span>
-          <h3>Земля у государства без торгов от 2&nbsp;500&nbsp;₽: короткий маршрут</h3>
-          <p>Пошаговый ориентир по предварительному согласованию: кому подходит механизм, с чего начать и где чаще всего спотыкаются.</p>
+          <h3><?= htmlspecialchars($fi['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+          <p><?= htmlspecialchars($fi['desc'], ENT_QUOTES, 'UTF-8') ?></p>
           <div class="mat-free-item__foot">
-            <button class="btn btn--primary btn--sm" type="button" data-free-slug="zemlya-bez-torgov" data-free-title="Земля у государства без торгов от 2 500 ₽: короткий маршрут">Получить бесплатно на почту</button>
+            <?php if ($free_open): ?>
+              <button class="btn btn--primary btn--sm" type="button" data-free-slug="<?= htmlspecialchars($fi['slug'], ENT_QUOTES, 'UTF-8') ?>" data-free-title="<?= htmlspecialchars($fi['title'], ENT_QUOTES, 'UTF-8') ?>">Получить бесплатно на почту</button>
+            <?php else: ?>
+              <span class="mat-free-soon">Скоро можно будет скачать</span>
+            <?php endif; ?>
           </div>
         </div>
       </article>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
