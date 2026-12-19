@@ -41,6 +41,7 @@ foreach ($catalog as $code => $g) {
         'format' => (string)($g['format'] ?? ''),
         'price' => (int)($g['price_rub'] ?? 0),
         'price_fmt' => tn_rub((int)($g['price_rub'] ?? 0)),
+        'old_fmt' => !empty($g['old_price_rub']) ? tn_rub((int)$g['old_price_rub']) : '',
     ];
 }
 
@@ -824,6 +825,15 @@ header('Content-Type: text/html; charset=utf-8');
 .mat-tool-card__link{ color:#B2622D; }
 .mat-tool-card__link:hover{ color:#8C491A; }
 .mat-buy{ background:#FFFFFF; }
+
+.mat-promo{display:inline-flex;align-items:center;gap:12px;margin:22px 0 0;padding:10px 18px 10px 10px;background:#F4EAE1;border:1px solid #E2C4A8;border-radius:999px;font-size:15px;line-height:1.4;color:#6E3A17;max-width:100%}
+.mat-promo__tag{flex:0 0 auto;padding:4px 10px;border-radius:999px;background:#B2622D;color:#FFFFFF;font-weight:600;font-size:13px}
+.mat-price-group{display:inline-flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mat-old-price{font-size:16px;color:#7A8277;text-decoration:line-through}
+.mat-disc{display:inline-block;padding:2px 8px;border-radius:999px;background:#F4EAE1;border:1px solid #E2C4A8;color:#9B5020;font-size:12px;font-weight:600;align-self:center}
+.mat-sep-note{flex-basis:100%;margin:-6px 0 0;font-size:13px;color:#7A8277}
+.mat-selected-box__prices{display:inline-flex;align-items:baseline;gap:10px}
+@media (max-width:640px){.mat-promo{border-radius:14px;align-items:flex-start}}
 </style>
 
 <style>
@@ -887,6 +897,7 @@ header('Content-Type: text/html; charset=utf-8');
     <p class="mat-hero__eyebrow">8 готовых материалов для самостоятельной работы</p>
     <h1>Рабочие материалы Terra Nova</h1>
     <p class="mat-hero__sub">Пособия, схема и рабочие инструменты для тех, кто разбирается с землей самостоятельно</p>
+    <p class="mat-promo"><span class="mat-promo__tag">-27%</span><span>Новогоднее предложение: скидка 27% на все материалы в честь 2027 года. Цены на странице уже указаны со скидкой</span></p>
 
     <div class="mat-preamble">
       <p class="mat-preamble__lead">
@@ -929,7 +940,7 @@ header('Content-Type: text/html; charset=utf-8');
         </a>
         <a class="mat-route" href="#bundles" data-select="full-system">
           <span class="mat-route__q">Нужна вся система целиком</span>
-          <span class="mat-route__a">Полный комплект с выгодой 7&nbsp;000&nbsp;₽</span>
+          <span class="mat-route__a">Полный комплект со скидкой 27%</span>
         </a>
       </div>
     </div>
@@ -942,7 +953,7 @@ header('Content-Type: text/html; charset=utf-8');
     <div class="mat-sec-head">
       <p class="eyebrow">Выгодные наборы</p>
       <h2>Комплекты материалов</h2>
-      <p class="lead">Собрали ключевые пособия, схему и таблицы в два набора, чтобы закрыть задачу целиком и сэкономить до 7&nbsp;000&nbsp;₽.</p>
+      <p class="lead">Собрали ключевые пособия, схему и таблицы в два набора, чтобы закрыть задачу целиком. В полном комплекте экономия до 14&nbsp;300&nbsp;₽ от покупки по отдельности без скидки.</p>
     </div>
 
     <div class="mat-bundle-grid">
@@ -968,8 +979,10 @@ header('Content-Type: text/html; charset=utf-8');
             <span class="mat-price"><?= tn_h(tn_rub((int)$full['price_rub'])) ?></span>
             <?php if (!empty($full['old_price_rub'])): ?>
             <span class="mat-old-price"><?= tn_h(tn_rub((int)$full['old_price_rub'])) ?></span>
+            <span class="mat-disc">-27%</span>
             <?php endif; ?>
           </div>
+          <?php if (!empty($full['separate_rub'])): ?><p class="mat-sep-note">по отдельности без скидки — <?= tn_h(tn_rub((int)$full['separate_rub'])) ?></p><?php endif; ?>
           <button class="btn btn--primary" type="button" data-buy="full-system">Купить за <?= tn_h(tn_rub((int)$full['price_rub'])) ?></button>
         </div>
       </article>
@@ -993,8 +1006,10 @@ header('Content-Type: text/html; charset=utf-8');
             <span class="mat-price"><?= tn_h(tn_rub((int)$start['price_rub'])) ?></span>
             <?php if (!empty($start['old_price_rub'])): ?>
             <span class="mat-old-price"><?= tn_h(tn_rub((int)$start['old_price_rub'])) ?></span>
+            <span class="mat-disc">-27%</span>
             <?php endif; ?>
           </div>
+          <?php if (!empty($start['separate_rub'])): ?><p class="mat-sep-note">по отдельности без скидки — <?= tn_h(tn_rub((int)$start['separate_rub'])) ?></p><?php endif; ?>
           <button class="btn btn--outline" type="button" data-buy="start-bundle">Купить за <?= tn_h(tn_rub((int)$start['price_rub'])) ?></button>
         </div>
       </article>
@@ -1027,7 +1042,7 @@ header('Content-Type: text/html; charset=utf-8');
           <?php endforeach; ?>
         </ul>
         <div class="mat-card-foot-dark">
-          <span class="mat-price-light"><?= tn_h(tn_rub((int)$scheme['price_rub'])) ?></span>
+          <span class="mat-price-group"><span class="mat-price-light"><?= tn_h(tn_rub((int)$scheme['price_rub'])) ?></span><?php if (!empty($scheme['old_price_rub'])): ?><span class="mat-old-price"><?= tn_h(tn_rub((int)$scheme['old_price_rub'])) ?></span><span class="mat-disc">-27%</span><?php endif; ?></span>
           <button class="btn btn--primary" type="button" data-buy="land-scheme">Купить за <?= tn_h(tn_rub((int)$scheme['price_rub'])) ?></button>
         </div>
       </div>
@@ -1081,7 +1096,7 @@ header('Content-Type: text/html; charset=utf-8');
           <?php endforeach; ?>
         </ul>
         <div class="mat-manual-card__foot">
-          <span class="mat-price-light"><?= tn_h(tn_rub((int)$m['price_rub'])) ?></span>
+          <span class="mat-price-group"><span class="mat-price-light"><?= tn_h(tn_rub((int)$m['price_rub'])) ?></span><?php if (!empty($m['old_price_rub'])): ?><span class="mat-old-price"><?= tn_h(tn_rub((int)$m['old_price_rub'])) ?></span><span class="mat-disc">-27%</span><?php endif; ?></span>
           <button class="btn btn--primary btn--sm" type="button" data-buy="<?= tn_h($mCode) ?>">Купить за <?= tn_h(tn_rub((int)$m['price_rub'])) ?></button>
         </div>
       </article>
@@ -1156,7 +1171,7 @@ header('Content-Type: text/html; charset=utf-8');
             <p class="mat-selected-box__kicker">Выбранный материал</p>
             <div class="mat-selected-box__row">
               <p class="mat-selected-box__title" id="sel-title"><?= tn_h((string)($selectedItem['title'] ?? '')) ?></p>
-              <span class="mat-selected-box__price" id="sel-price"><?= tn_h(tn_rub((int)($selectedItem['price_rub'] ?? 0))) ?></span>
+              <span class="mat-selected-box__prices"><span class="mat-old-price" id="sel-old"><?= !empty($selectedItem['old_price_rub']) ? tn_h(tn_rub((int)$selectedItem['old_price_rub'])) : '' ?></span><span class="mat-selected-box__price" id="sel-price"><?= tn_h(tn_rub((int)($selectedItem['price_rub'] ?? 0))) ?></span></span>
             </div>
             <p class="mat-selected-box__fmt" id="sel-format">Формат: <?= tn_h((string)($selectedItem['format'] ?? '')) ?></p>
           </div>
@@ -1286,6 +1301,7 @@ header('Content-Type: text/html; charset=utf-8');
   var sel = document.getElementById('guide-select');
   var titleEl = document.getElementById('sel-title');
   var priceEl = document.getElementById('sel-price');
+  var oldEl = document.getElementById('sel-old');
   var fmtEl = document.getElementById('sel-format');
   var payBtn = document.getElementById('pay-btn');
   var buySection = document.getElementById('buy');
@@ -1297,6 +1313,7 @@ header('Content-Type: text/html; charset=utf-8');
     if (sel) sel.value = code;
     if (titleEl) titleEl.textContent = item.title;
     if (priceEl) priceEl.textContent = item.price_fmt;
+    if (oldEl) oldEl.textContent = item.old_fmt || '';
     if (fmtEl) fmtEl.textContent = 'Формат: ' + item.format;
     if (payBtn) payBtn.textContent = 'Оплатить ' + item.price_fmt;
   }

@@ -7,8 +7,8 @@
       "category": "bundle",
       "title": "Полный комплект «Вся система Terra Nova»",
       "kicker": "Полный комплект",
-      "badge": "Выгода 7 000 ₽",
-      "old_price_rub": 19500,
+      "badge": "Новогодняя скидка -27%",
+      "old_price_rub": 17100,
       "description": "Полная рабочая библиотека практика на все этапы: от выбора стратегии и проверки участка до торгов, расчетов и отработки отказов администрации.",
       "inside": [
         "Полная схема работы с землей (PDF, 12 блоков) и «Карманный навигатор по земле» (39 стр., 150+ ответов)",
@@ -19,7 +19,9 @@
       "format": "ZIP-архив (PDF и XLSX)",
       "pages": 114,
       "price_rub": 12500,
-      "file": "terranova-full-system.zip"
+      "file": "terranova-full-system.zip",
+      "discount_label": "-27%",
+      "separate_rub": 26800
     },
     {
       "code": "start-bundle",
@@ -27,8 +29,8 @@
       "category": "bundle",
       "title": "Комплект «Старт и подбор»",
       "kicker": "Базовый комплект",
-      "badge": "Выгода 1 500 ₽",
-      "old_price_rub": 8000,
+      "badge": "Новогодняя скидка -27%",
+      "old_price_rub": 8900,
       "description": "Для тех, кто только заходит в тему земли от государства и хочет сразу получить полную карту маршрутов и справочник с ответами на все рабочие вопросы.",
       "inside": [
         "Полная схема работы с землей на одном большом листе (12 блоков, все стратегии)",
@@ -38,7 +40,9 @@
       "format": "ZIP-архив (PDF)",
       "pages": 41,
       "price_rub": 6500,
-      "file": "terranova-start-bundle.zip"
+      "file": "terranova-start-bundle.zip",
+      "discount_label": "-27%",
+      "separate_rub": 11000
     },
     {
       "code": "land-scheme",
@@ -56,7 +60,9 @@
       "format": "PDF (1 большой лист)",
       "pages": 1,
       "price_rub": 3500,
-      "file": "terranova-land-scheme.pdf"
+      "file": "terranova-land-scheme.pdf",
+      "old_price_rub": 4800,
+      "discount_label": "-27%"
     },
     {
       "code": "pocket-navigator",
@@ -74,7 +80,9 @@
       "format": "PDF (39 страниц)",
       "pages": 39,
       "price_rub": 4500,
-      "file": "terranova-pocket-navigator.pdf"
+      "file": "terranova-pocket-navigator.pdf",
+      "old_price_rub": 6200,
+      "discount_label": "-27%"
     },
     {
       "code": "refusals-guide",
@@ -92,7 +100,9 @@
       "format": "PDF (30 страниц)",
       "pages": 30,
       "price_rub": 5500,
-      "file": "terranova-refusals-guide.pdf"
+      "file": "terranova-refusals-guide.pdf",
+      "old_price_rub": 7500,
+      "discount_label": "-27%"
     },
     {
       "code": "bankruptcy-auctions",
@@ -110,7 +120,9 @@
       "format": "ZIP-архив (2 PDF: 21 и 5 стр.)",
       "pages": 26,
       "price_rub": 4500,
-      "file": "terranova-bankruptcy-auctions.zip"
+      "file": "terranova-bankruptcy-auctions.zip",
+      "old_price_rub": 6200,
+      "discount_label": "-27%"
     },
     {
       "code": "auction-psychology",
@@ -127,7 +139,9 @@
       "format": "ZIP-архив (PDF 17+1 стр. и XLSX)",
       "pages": 18,
       "price_rub": 1500,
-      "file": "terranova-auction-psychology.zip"
+      "file": "terranova-auction-psychology.zip",
+      "old_price_rub": 2100,
+      "discount_label": "-27%"
     }
   ]
 }
